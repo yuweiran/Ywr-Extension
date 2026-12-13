@@ -1,0 +1,30 @@
+/* Iconfont project 2691375, revision rhuyt90isv (at.alicdn.com/t/c). */
+@font-face {
+  font-family: "iconfont";
+  src: url("../base/font_2691375_rhuyt90isv.woff2") format("woff2");
+}
+
+[class|="icon"],
+.iconfont {
+  font-family: "iconfont" !important;
+  font-style: normal;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.icon-theme::before { content: "\e67c"; }
+.icon-setting::before { content: "\e691"; }
+.icon-baidu::before { content: "\e63f"; }
+.icon-google::before { content: "\e61b"; }
+.icon-bing::before { content: "\eb4c"; }
+.icon-search::before { content: "\e601"; }
+.icon-fold::before { content: "\e647"; }
+.icon-favicon::before { content: "\e613"; }
+.icon-close::before { content: "\e7a2"; }
+.icon-plus::before { content: "\e829"; }
+.icon-add::before,
+.icon-jia::before { content: "\e631"; }
+.icon-edit-fill::before { content: "\e86d"; }
+.icon-delete::before { content: "\e844"; }
+.icon-fill-edit::before { content: "\e663"; }
+.icon-fill-delete::before { content: "\e638"; }

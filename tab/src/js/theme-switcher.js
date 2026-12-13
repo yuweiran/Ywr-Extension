@@ -1,12 +1,10 @@
-/**
- * 主题切换器
- * 支持 5 套主题：default, purple-gold, forest-green, cyber-neon, caramel-warm
- */
+/** 主题切换器 */
 const ThemeSwitcher = (function () {
   const STORAGE_KEY = 'ywr-extension-theme';
-  const THEMES = ['slate-light', 'midnight-ink', 'coral-amber', 'indigo-mint', 'violet-amber', 'rose-sky'];
+  const DEFAULT_THEME = 'orbit';
+  const THEMES = [DEFAULT_THEME, 'slate-light', 'midnight-ink', 'coral-amber', 'indigo-mint', 'violet-amber', 'rose-sky'];
 
-  let currentTheme = 'slate-light';
+  let currentTheme = DEFAULT_THEME;
   let themeSwitcherEl = null;
   let themeBtn = null;
 
@@ -49,7 +47,7 @@ const ThemeSwitcher = (function () {
    */
   const applyTheme = (theme) => {
     if (!THEMES.includes(theme)) {
-      theme = 'slate-light';
+      theme = DEFAULT_THEME;
     }
     document.documentElement.setAttribute('data-theme', theme);
     currentTheme = theme;
@@ -145,7 +143,5 @@ const ThemeSwitcher = (function () {
   };
 })();
 
-// DOM 加载完成后初始化
-document.addEventListener('DOMContentLoaded', () => {
-  ThemeSwitcher.init();
-});
+// 脚本在顶栏之后加载，首帧即使用已保存的主题。
+ThemeSwitcher.init();

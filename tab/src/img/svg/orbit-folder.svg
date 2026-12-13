@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="132" viewBox="0 0 200 132" fill="none">
+  <defs>
+    <radialGradient id="halo">
+      <stop stop-color="#7161ff" stop-opacity=".54"/>
+      <stop offset="1" stop-color="#4542ed" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="spine" x2=".2" y2="1">
+      <stop stop-color="#bdaeff"/>
+      <stop offset=".25" stop-color="#796aff"/>
+      <stop offset=".7" stop-color="#4432ac"/>
+      <stop offset="1" stop-color="#241865"/>
+    </linearGradient>
+    <linearGradient id="inset" x2="1" y2=".2">
+      <stop stop-color="#311988" stop-opacity="0"/>
+      <stop offset="1" stop-color="#2f188d"/>
+    </linearGradient>
+    <linearGradient id="sheet" x2=".3" y2="1">
+      <stop stop-color="#f5ffff"/>
+      <stop offset=".39" stop-color="#cee7ff"/>
+      <stop offset=".58" stop-color="#9097ff"/>
+    </linearGradient>
+    <linearGradient id="cover" x2=".75" y2="1">
+      <stop stop-color="#92eaff"/>
+      <stop offset=".24" stop-color="#55aeff"/>
+      <stop offset=".56" stop-color="#6376ff"/>
+      <stop offset=".85" stop-color="#7654f6"/>
+      <stop offset="1" stop-color="#5032cb"/>
+    </linearGradient>
+    <linearGradient id="bevel" x2=".25" y2="1">
+      <stop stop-color="#e5ffff"/>
+      <stop offset=".3" stop-color="#81c6ff"/>
+      <stop offset=".85" stop-color="#9995ff"/>
+      <stop offset="1" stop-color="#8b77ff"/>
+    </linearGradient>
+    <linearGradient id="gloss" x2=".4" y2="1">
+      <stop stop-color="#fff" stop-opacity=".54"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="rim" cx=".9" cy="1" r=".8">
+      <stop stop-color="#fa8dff" stop-opacity=".53"/>
+      <stop offset="1" stop-color="#af84ff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="enamel" x2=".28" y2="1">
+      <stop stop-color="#fff"/>
+      <stop offset=".48" stop-color="#efffff"/>
+      <stop offset="1" stop-color="#c3e0ff"/>
+    </linearGradient>
+    <radialGradient id="blue" cx=".28" cy=".17" r=".9">
+      <stop stop-color="#eeffff"/>
+      <stop offset=".3" stop-color="#84dbff"/>
+      <stop offset=".7" stop-color="#3a76fa"/>
+      <stop offset=".87" stop-color="#25318b"/>
+      <stop offset="1" stop-color="#6376ff"/>
+    </radialGradient>
+    <radialGradient id="violet" cx=".3" cy=".2" r=".9">
+      <stop stop-color="#ffeaff"/>
+      <stop offset=".32" stop-color="#dda2ff"/>
+      <stop offset=".72" stop-color="#8548ed"/>
+      <stop offset=".9" stop-color="#3d1d99"/>
+      <stop offset="1" stop-color="#976aff"/>
+    </radialGradient>
+    <linearGradient id="track">
+      <stop stop-color="#8ca5ff"/>
+      <stop offset=".5" stop-color="#e7f8ff" stop-opacity=".38"/>
+      <stop offset="1" stop-color="#a590ff"/>
+    </linearGradient>
+    <path id="star" d="M0-12 3.9-4 12-2.8 6 3 7.5 11 0 7-7.5 11-6 3-12-2.8-3.9-4Z"/>
+    <path id="spark" d="M0-8Q.8-.9 6 0 .8.9 0 8-.8.9-6 0-.8-.9 0-8"/>
+  </defs>
+
+  <ellipse cx="100" cy="68" rx="97" ry="64" fill="url(#halo)"/>
+  <ellipse cx="97" cy="116" rx="60" ry="7" fill="url(#halo)" opacity=".65"/>
+  <path d="M-88 0a88 33 0 0 1 176 0" transform="translate(100 66) rotate(-18)" stroke="url(#track)" opacity=".55" stroke-width=".85"/>
+  <circle cx="165" cy="25.5" r="8.5" fill="url(#blue)"/>
+
+  <!-- Raised tab, open spine and two bookmarks. -->
+  <path d="M56 106 49 42Q48 36 54 35L72 32Q77 31 80 34L85 38 129 30Q135 29 136 35L142 93 64 111Q58 112 56 106Z" fill="url(#spine)" stroke="#ae92ff" stroke-width="1.5"/>
+  <path d="M55 85 50 42Q49.5 37 54 36L73 33Q76 33 78 34" stroke="url(#gloss)" stroke-width="2"/>
+  <path d="M51 46 57 100 76 58 67 40Z" fill="url(#inset)"/>
+  <rect width="61" height="55" rx="5" transform="translate(57 43) rotate(-24)" fill="#99baff" stroke="#e4ffff"/>
+  <g transform="translate(62 41) rotate(-11)">
+    <rect width="69" height="59" rx="5" fill="url(#sheet)" stroke="#fff"/>
+    <path d="M51 0h11v16l-5.5-4L51 16Z" fill="#7475ff"/>
+    <path d="M10 8h18m-18 6h30" stroke="#8db9ff" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+
+  <!-- The front cover tilts towards the viewer. -->
+  <g transform="matrix(1 -.17 -.23 1 67 61)">
+    <rect y="2" width="87" height="50" rx="7" fill="#432393" stroke="#8077ff"/>
+    <rect width="87" height="50" rx="7" fill="url(#cover)" stroke="url(#bevel)" stroke-width="1.6"/>
+    <rect width="87" height="50" rx="7" fill="url(#rim)"/>
+    <rect x="1.3" y="1.3" width="84.4" height="47.4" rx="6" stroke="url(#bevel)" stroke-opacity=".38"/>
+    <path d="M2 37V8Q2 2 8 2H79C51 6 39 28 2 37Z" fill="url(#gloss)" opacity=".63"/>
+    <path d="M3 23V8Q3 3 8 3H56" stroke="url(#gloss)" stroke-linecap="round"/>
+    <g stroke-linejoin="round" stroke-width="2.5">
+      <use href="#star" x="43" y="27" fill="#4637bb" stroke="#4637bb" opacity=".5"/>
+      <use href="#star" x="43" y="25.5" fill="#99acff" stroke="#99acff"/>
+      <use href="#star" x="43" y="24" fill="url(#enamel)" stroke="url(#enamel)"/>
+    </g>
+  </g>
+
+  <path d="M-88 0a88 33 0 0 0 176 0" transform="translate(100 66) rotate(-18)" stroke="url(#track)" stroke-width=".85"/>
+  <circle cx="34" cy="105.5" r="6.6" fill="url(#violet)"/>
+  <circle cx="174" cy="62" r="2.3" fill="url(#blue)"/>
+  <circle cx="45" cy="55" r="2" fill="#b7acff"/>
+  <use href="#spark" x="29" y="35" fill="#9cdcff"/>
+  <use href="#spark" x="158" y="90" fill="#b1bcff"/>
+  <use href="#spark" transform="translate(124 15) scale(.63)" fill="#e0edff"/>
+  <use href="#spark" transform="translate(43 81) scale(.5)" fill="#c3cfff"/>
+</svg>

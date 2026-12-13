@@ -1,3 +1,10 @@
+// MV3 禁止内联 onerror。捕获动态收藏图标的加载错误，沿用默认图标。
+$collections.collectionsContainer.addEventListener('error', ({ target }) => {
+  if (target.matches('img.collection-link-icon')) {
+    target.outerHTML = '<span class="icon-favicon collection-link-icon"></span>'
+  }
+}, true)
+
 $collections.collectionsContainer.addEventListener('click', async (event) => {
   const currentClassName = event.target.className
   if (currentClassName.indexOf($collections.btnLinkDelete) !== -1) {

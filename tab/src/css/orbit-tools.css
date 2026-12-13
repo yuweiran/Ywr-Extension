@@ -1,0 +1,37 @@
+/* Only the eight default URLs replace the inline letter background. */
+html[data-theme="orbit"] .tools-item {
+  --orbit-tools: url("../img/svg/orbit-tools.svg") no-repeat;
+
+  &[href="https://github.com"] .tools-letter {
+    background: var(--orbit-tools) 0 / 800% 100% !important;
+    color: transparent;
+  }
+  &[href="https://www.zhihu.com"] .tools-letter {
+    background: var(--orbit-tools) calc(100% / 7) / 800% 100% !important;
+    color: transparent;
+  }
+  &[href="https://mail.google.com"] .tools-letter {
+    background: var(--orbit-tools) calc(200% / 7) / 800% 100% !important;
+    color: transparent;
+  }
+  &[href="https://www.bilibili.com"] .tools-letter {
+    background: var(--orbit-tools) calc(300% / 7) / 800% 100% !important;
+    color: transparent;
+  }
+  &[href="https://juejin.cn"] .tools-letter {
+    background: var(--orbit-tools) calc(400% / 7) / 800% 100% !important;
+    color: transparent;
+  }
+  &[href="https://mail.163.com"] .tools-letter {
+    background: var(--orbit-tools) calc(500% / 7) / 800% 100% !important;
+    color: transparent;
+  }
+  &[href="https://maps.google.com"] .tools-letter {
+    background: var(--orbit-tools) calc(600% / 7) / 800% 100% !important;
+    color: transparent;
+  }
+  &[href="https://translate.google.com"] .tools-letter {
+    background: var(--orbit-tools) 100% / 800% 100% !important;
+    color: transparent;
+  }
+}

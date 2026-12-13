@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <defs>
+    <radialGradient id="sphere" cx=".23" cy=".14" r=".9">
+      <stop stop-color="#fff"/><stop offset=".3" stop-color="#8feaff"/>
+      <stop offset=".7" stop-color="#6589ff"/><stop offset="1" stop-color="#8460ff"/>
+    </radialGradient>
+    <linearGradient id="belt">
+      <stop stop-color="#82e5ff"/><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#d9bdff"/>
+    </linearGradient>
+  </defs>
+  <g transform="rotate(-32 24 24)">
+    <ellipse cx="24" cy="24" rx="23" ry="6.8" fill="none" stroke="url(#belt)" stroke-width="2.6"/>
+    <circle cx="24" cy="24" r="15" fill="url(#sphere)"/>
+    <path d="M2 24c0 12 44 12 44 0" stroke="#354dcb" stroke-width="3" opacity=".55" fill="none"/>
+    <path d="M1 24c0 9 46 9 46 0" stroke="url(#belt)" stroke-width="2.6" fill="none"/>
+  </g>
+  <path d="M37 1q.5 6 6 6-5.5.5-6 6-.5-5.5-6-6 5.5 0 6-6" fill="#e1feff"/>
+</svg>

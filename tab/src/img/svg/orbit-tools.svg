@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="384" height="48" viewBox="0 0 384 48">
+  <defs>
+    <linearGradient id="ink" x2=".3" y2="1">
+      <stop stop-color="#38435c"/><stop offset="1" stop-color="#080c17"/>
+    </linearGradient>
+    <linearGradient id="blue" x2=".25" y2="1">
+      <stop stop-color="#319cff"/><stop offset="1" stop-color="#0453ee"/>
+    </linearGradient>
+    <linearGradient id="paper" x2=".25" y2="1">
+      <stop stop-color="#fff"/><stop offset=".45" stop-color="#fcfdff"/><stop offset="1" stop-color="#d6e0f4"/>
+    </linearGradient>
+    <linearGradient id="pink" x2=".2" y2="1">
+      <stop stop-color="#ff9bbe"/><stop offset="1" stop-color="#f04282"/>
+    </linearGradient>
+    <linearGradient id="coral" x2=".3" y2="1">
+      <stop stop-color="#ff8b72"/><stop offset="1" stop-color="#e92f4b"/>
+    </linearGradient>
+    <radialGradient id="shine" cx=".36" cy="-.15" r=".8">
+      <stop stop-color="#fff" stop-opacity=".4"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+    <rect id="tile" width="48" height="48"/>
+    <g id="gloss">
+      <use href="#tile" fill="url(#shine)"/>
+      <path d="M0 .65h48" stroke="#fff" stroke-opacity=".45" stroke-width="1.3"/>
+      <path d="M0 47h48" stroke="#101b48" stroke-opacity=".13" stroke-width="2"/>
+    </g>
+  </defs>
+
+  <!-- GitHub -->
+  <g>
+    <use href="#tile" fill="url(#ink)"/>
+    <path fill="url(#paper)" d="M14 17q-1.4-4.3.3-8 3.5.5 6.6 3.1 4.7-1.1 9.1.1 3.7-2.9 6.5-3.1 1.5 3.7.2 7.6 3 3.1 2 8-.9 6.3-10 7.5 2 1.5 1.9 5v2.1q-5.5 2-11 0v-3.2q-6.7 1.8-9-3.1-1.1-2.2-3.3-3.7c-1.6-1.2 1.6-1.6 3.5-.3 2.6 1.6 3 5.4 9.2 3.8l1-1q-9.6-1-10-9-.2-3.3 3-5.8Z"/>
+    <use href="#gloss"/>
+  </g>
+
+  <!-- 知乎 -->
+  <g transform="translate(48)">
+    <use href="#tile" fill="url(#blue)"/>
+    <path fill="#fff" d="m12 7 3.5 1-1.2 3.6H23l-1 3h-4.5l-.3 7.7H24l-.7 3H17l-.4 2 2-1.2 5.9 9.2-3 2.3-5.2-9.4Q14 38 6.9 40l4.4-7.3q1.4-3 2-7.4H6.7l1.2-3h5.9l.3-7.7h-1.4q-1.6 3.2-5.7 4.8Q10.4 13.7 12 7Zm13.5 5h15v23h-6.4l-5.8 4.1.4-4.1h-3.2Zm3.3 3.2v16.6h2.5l-.3 2.5 3.4-2.5h2.8V15.2Z" fill-rule="evenodd"/>
+    <use href="#gloss"/>
+  </g>
+
+  <!-- Gmail -->
+  <g transform="translate(96)">
+    <use href="#tile" fill="url(#paper)"/>
+    <path fill="#4285f4" d="M7 15v19q0 2.5 2.5 2.5H14V15Z"/>
+    <path fill="#34a853" d="M41 15v19q0 2.5-2.5 2.5H34V15Z"/>
+    <path fill="#ea4335" d="M14 12.5 24 20l10-7.5V21L24 28.5 14 21Z"/>
+    <path fill="#c5221f" d="M7 15a4.2 4.2 0 0 1 7-2.5V21l-7-5Z"/>
+    <path fill="#fbbc04" d="M41 15a4.2 4.2 0 0 0-7-2.5V21l7-5Z"/>
+    <use href="#gloss"/>
+  </g>
+
+  <!-- B 站 -->
+  <g transform="translate(144)">
+    <use href="#tile" fill="url(#pink)"/>
+    <g fill="none" stroke="#fff" stroke-width="3.7" stroke-linecap="round">
+      <path d="m15 9 5 5m13-5-5 5"/>
+      <rect x="8.6" y="15.2" width="30.8" height="22.1" rx="6"/>
+      <path d="M18 23v5.8M30 23v5.8"/>
+    </g>
+    <use href="#gloss"/>
+  </g>
+
+  <!-- 掘金 -->
+  <g transform="translate(192)">
+    <use href="#tile" fill="url(#blue)"/>
+    <path fill="#fff" d="m24 7 5.5 4.2-5.5 4.3-5.5-4.3Zm-9.2 7.3 9.2 7 9.2-7 4.2 3.3L24 28l-13.4-10.4Zm-5.7 8L24 33.6l14.9-11.3 4.1 3.2L24 40 5 25.5Z"/>
+    <use href="#gloss"/>
+  </g>
+
+  <!-- 邮箱 -->
+  <g transform="translate(240)">
+    <use href="#tile" fill="url(#coral)"/>
+    <rect x="7" y="13" width="34" height="24" rx="4.5" fill="#952940" opacity=".3"/>
+    <rect x="7" y="12" width="34" height="24" rx="4.5" fill="url(#paper)"/>
+    <path d="m8 34 14-12q2-2 4 0l14 12q-1 2-4 2H12q-3 0-4-2Z" fill="#fff"/>
+    <path d="m7 15 14 11q3 2.4 6 0l14-11" fill="#fff" stroke="#ff645c" stroke-width="2.5"/>
+    <use href="#gloss"/>
+  </g>
+
+  <!-- 地图 -->
+  <g transform="translate(288)">
+    <use href="#tile" fill="url(#paper)"/>
+    <path fill="#34a853" d="M14 29Q20.3 36 22.5 41q1.5 2.5 3 0c3-7 12-13.7 11.9-22a13.4 13.4 0 0 0-26.8 0Q10.6 24.5 14 29Z"/>
+    <path fill="#ea4335" d="M14 29q-3.4-4.5-3.4-10A13.4 13.4 0 0 1 33 9Z"/>
+    <path fill="#4285f4" d="M14 10.1Q10.6 14 10.6 19q0 5.5 3.4 10l10-10Z"/>
+    <path fill="#fbbc04" d="M14 29q-2.5-3.5-3-6.5L20 13l6 4Z"/>
+    <circle cx="24" cy="19.3" r="5.4" fill="#fff"/>
+    <use href="#gloss"/>
+  </g>
+
+  <!-- 翻译 -->
+  <g transform="translate(336)">
+    <use href="#tile" fill="url(#blue)"/>
+    <rect x="6" y="7" width="24" height="27" rx="4" fill="#1c56d4" opacity=".45"/>
+    <path d="M18 17h20q4 0 4 4v17q0 3-3 3H24Z" fill="url(#paper)"/>
+    <path d="M6 11q0-4 4-4h11l7 27H10q-4 0-4-4Z" fill="#2668e8"/>
+    <path d="M20.5 15.5a6.5 6.5 0 1 0 1.6 5H16" fill="none" stroke="#fff" stroke-width="2.8"/>
+    <path d="M27 25h12.5M32 21l1 4m3.8 0q-1 7-8.5 11m1-11q1.3 7 10 11" fill="none" stroke="#2863cc" stroke-width="2.2" stroke-linejoin="round"/>
+    <use href="#gloss"/>
+  </g>
+</svg>

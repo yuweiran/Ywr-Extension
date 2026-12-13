@@ -55,7 +55,7 @@ const $collections = (function () {
         <div class="collections-empty-state">
           <div class="collections-empty-icon">✦</div>
           <div class="collections-empty-title">还没有任何收藏分组</div>
-          <div class="collections-empty-desc">点击右上角「新建分组」创建你的第一个常用网站集合，或从右侧活跃标签页拖入链接</div>
+          <div class="collections-empty-desc">点击「新建分组」，再添加链接或拖入活跃标签页</div>
         </div>
       `;
       return;
@@ -88,7 +88,7 @@ const $collections = (function () {
             .map((link) => {
               let iconTemplate = `<span class="icon-favicon collection-link-icon"></span>`;
               if (link.icon) {
-                iconTemplate = `<img class="collection-link-icon" src="${escapeHtml(link.icon)}" alt="" onerror="this.outerHTML='<span class=\\'icon-favicon collection-link-icon\\'></span>'" />`;
+                iconTemplate = `<img class="collection-link-icon" src="${escapeHtml(link.icon)}" alt="" />`;
               }
               const subText = getDomainOrRemark(link);
               return `

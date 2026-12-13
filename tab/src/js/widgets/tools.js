@@ -27,7 +27,7 @@
   const render = (slot) => {
     $widgetStore.tools.list().then((items) => {
       slot.innerHTML = `
-        <div class="widget-head">🧭 常用工具</div>
+        <div class="widget-head"><span class="widget-symbol" aria-hidden="true">🧭</span>常用工具</div>
         <div class="tools-grid">
           ${items
             .map(

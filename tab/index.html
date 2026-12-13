@@ -7,13 +7,15 @@
     <link rel="shortcut icon" href="./src/img/icon/snow.png" />
     <title>INIT</title>
     <link rel="stylesheet" href="./src/css/home.css" />
-    <link
-      rel="stylesheet"
-      href="https://at.alicdn.com/t/c/font_2691375_rhuyt90isv.css"
-    />
+    <link rel="stylesheet" href="./src/css/orbit.css" />
   </head>
 
 <body style="height: 100vh">
+  <div class="orbit-scene" aria-hidden="true">
+    <div class="orbit-sky"></div>
+    <div class="orbit-stars"></div>
+    <div class="orbit-planet"></div>
+  </div>
   <!-- -------------------------内容区域 -------------------------------->
   <div class="content-area">
     <!-- 顶栏 -->
@@ -28,6 +30,10 @@
         <div class="ipage-aside-theme" title="切换主题">
           <span class="icon-theme"></span>
           <div class="theme-switcher dropdown" id="theme-switcher">
+            <div class="dropdown-item theme-option" data-theme="orbit">
+              <span class="dropdown-item-icon"></span>
+              <span>星环深空 3D</span>
+            </div>
             <div class="dropdown-item theme-option" data-theme="slate-light">
               <span class="dropdown-item-icon">◐</span>
               <span>石墨浅调</span>
@@ -129,6 +135,7 @@
   <!-- 自定义的一些方法 -->
   <script src="./src/js/components/input-file.js"></script>
   <script src="./src/js/theme-switcher.js"></script>
+  <script src="./src/js/orbit-scene.js"></script>
   <script src="./src/js/settings-manager.js"></script>
   <script src="../utils/color.js"></script>
   <script src="../utils/index.js"></script>

@@ -12,7 +12,7 @@
     t.list().then((items) => {
       const sorted = items.slice().sort((a, b) => a.done - b.done || a.id - b.id);
       slot.innerHTML = `
-        <div class="widget-head">✓ 待办清单 <span class="todo-count">${items.filter((i) => i.done !== 1).length}</span></div>
+        <div class="widget-head"><span class="widget-symbol" aria-hidden="true">✓</span>待办清单 <span class="todo-count">${items.filter((i) => i.done !== 1).length}</span></div>
         <ul class="todo-list">
           ${sorted
             .map(
