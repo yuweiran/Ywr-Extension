@@ -1,0 +1,147 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="230" height="146" viewBox="0 0 230 146" fill="none">
+  <defs>
+    <radialGradient id="shadow">
+      <stop stop-color="#5f3b1a" stop-opacity=".46"/>
+      <stop offset="1" stop-color="#765d38" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="silk">
+      <stop stop-color="#6c4623"/>
+      <stop offset=".14" stop-color="#f6cd85"/>
+      <stop offset=".34" stop-color="#ffefb6"/>
+      <stop offset=".63" stop-color="#c0863f"/>
+      <stop offset="1" stop-color="#774216"/>
+    </linearGradient>
+    <linearGradient id="jade">
+      <stop stop-color="#122e2b"/>
+      <stop offset=".24" stop-color="#7eafa1"/>
+      <stop offset=".46" stop-color="#316560"/>
+      <stop offset=".82" stop-color="#0f2b2c"/>
+      <stop offset="1" stop-color="#567768"/>
+    </linearGradient>
+    <linearGradient id="roll">
+      <stop stop-color="#87542b"/>
+      <stop offset=".09" stop-color="#d7b17b"/>
+      <stop offset=".32" stop-color="#fff6dd"/>
+      <stop offset=".57" stop-color="#f7ddb3"/>
+      <stop offset=".86" stop-color="#c1a06a"/>
+      <stop offset="1" stop-color="#8c6237"/>
+    </linearGradient>
+    <linearGradient id="paper">
+      <stop stop-color="#af844c"/>
+      <stop offset=".13" stop-color="#f6e6c5"/>
+      <stop offset=".55" stop-color="#fff9e8"/>
+      <stop offset=".9" stop-color="#f6e5bd"/>
+      <stop offset="1" stop-color="#93683b"/>
+    </linearGradient>
+    <linearGradient id="water" x2="0" y2="1">
+      <stop stop-color="#7da78b" stop-opacity="0"/>
+      <stop offset=".5" stop-color="#91c8b8" stop-opacity=".67"/>
+      <stop offset="1" stop-color="#e7deaf"/>
+    </linearGradient>
+    <linearGradient id="haze" x2=".2" y2="1">
+      <stop stop-color="#5b9390"/>
+      <stop offset=".7" stop-color="#8fb9ac" stop-opacity=".58"/>
+      <stop offset="1" stop-color="#b6c1a2" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="azurite" x2="0" y2="1">
+      <stop stop-color="#144e62"/>
+      <stop offset=".25" stop-color="#197988"/>
+      <stop offset=".6" stop-color="#62a793"/>
+      <stop offset="1" stop-color="#e3d499" stop-opacity=".12"/>
+    </linearGradient>
+    <linearGradient id="cliff" x2=".15" y2="1">
+      <stop stop-color="#125057"/>
+      <stop offset=".46" stop-color="#1b7264"/>
+      <stop offset="1" stop-color="#abbb79"/>
+    </linearGradient>
+    <linearGradient id="sun" x2=".1" y2="1">
+      <stop stop-color="#c2472e"/>
+      <stop offset="1" stop-color="#ffb269"/>
+    </linearGradient>
+    <filter id="wash" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".58" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+    <pattern id="brocade" width="8" height="8" patternUnits="userSpaceOnUse">
+      <path d="M0 4 4 0 8 4 4 8Z" stroke="#e9c383" stroke-width=".65"/>
+      <circle cx="4" cy="4" r=".9" fill="#e9c383"/>
+    </pattern>
+    <g id="spindle">
+      <rect x="-5" y="-8" width="10" height="108" rx="2.5" fill="url(#jade)" stroke="#574528" stroke-width=".6"/>
+      <rect x="-6" y="-5" width="12" height="2.5" rx="1" fill="url(#silk)"/>
+      <rect x="-6" y="94.5" width="12" height="2.5" rx="1" fill="url(#silk)"/>
+      <rect x="-9" width="18" height="92" rx="2.5" fill="url(#roll)" stroke="#a5793c" stroke-width=".7"/>
+      <path d="M-8 10H8V82H-8Z" fill="url(#jade)"/>
+      <path d="M-8 10H8V82H-8Z" fill="url(#brocade)" opacity=".52"/>
+      <path d="M-9 6H9V9H-9ZM-9 83H9V86H-9Z" fill="url(#silk)"/>
+      <path d="M-6 1V91M-4 11V81" stroke="#fffad8" stroke-width="1.2" opacity=".28"/>
+      <ellipse cy=".6" rx="8.6" ry="1.7" fill="#a47842" stroke="#f0d5a0" stroke-width=".8"/>
+      <rect x="-5" y="-2.5" width="10" height="3" fill="url(#jade)"/>
+    </g>
+    <g id="pine" fill="#194942">
+      <path d="M1 1 0-9-2-12 1-10 2-6Z"/>
+      <path d="M-6-4Q-4-7-2-6L1-8 6-5 3-4-1-5ZM-5-9-2-11 0-10Q3-14 5-9L2-8ZM-3-12 0-15 4-12Z"/>
+    </g>
+  </defs>
+  <ellipse cx="115" cy="120" rx="102" ry="12" transform="rotate(-4 115 120)" fill="url(#shadow)"/>
+  <g transform="translate(37 34) rotate(-5) skewX(-9)">
+    <!-- Gold-edged mounting on ivory silk. -->
+    <path d="M0 0Q68-5 168 0V92Q99 86 0 92Z" fill="url(#paper)" stroke="#ba9058" stroke-width="1.1"/>
+    <path d="M10 3Q90-1 158 3V88Q84 83 10 88Z" stroke="#b99754" stroke-width=".7"/>
+    <path d="M13 5Q90 1 155 5V86Q84 81 13 86Z" stroke="#9b7943" stroke-width=".6"/>
+    <path d="M14 56H154V85Q84 80 14 85Z" fill="url(#water)"/>
+    <!-- Distant peaks recede into the mist. -->
+    <circle cx="99" cy="24" r="13.5" fill="url(#sun)"/>
+    <path d="M14 37 20 34 27 20 32 19 36 9 43 19 49 16 55 25 63 30 71 22 77 38 83 42 90 51 94 47 96 49 101 42 112 44 124 24 131 31 136 23 142 33 154 29V66H14Z" fill="url(#haze)" opacity=".73"/>
+    <path d="M14 25Q21 20 25 15L32 16 36 29 40 32 46 16 51 11 55 13 60 26 63 29 66 41 71 46 75 44 83 55 89 59H14Z" fill="url(#azurite)"/>
+    <path d="M14 24 24 16 22 27 18 34 26 29 30 23 31 34 21 41ZM31 46 43 24 44 28 49 18 51 13 49 28 52 25 45 43 40 47 40 41Z" fill="#083e52" opacity=".64"/>
+    <path d="M27 44 36 38 45 18 51 11 55 14 59 26 63 30 68 44M46 37 54 20 56 31 61 36M18 32 26 20 30 21" stroke="#dcb65d" stroke-width=".85"/>
+    <path d="M25 24 29 18 27 24 21 32ZM50 31 53 24 54 34 58 37 56 39 55 36 53 43 52 32 48 39ZM40 35 42 28 40 32 37 40 40 37 36 45 39 42 42 34Z" fill="#f2d37d" opacity=".54"/>
+    <path d="M14 53 22 38 25 36 29 29 35 45 40 48 43 46 47 51 51 50 57 55 68 59 74 65 14 71Z" fill="url(#cliff)"/>
+    <path d="M14 57 23 42 28 38 24 52 32 48 26 58ZM34 56 38 49 46 55 41 54Z" fill="#1a5945"/>
+    <path d="M154 71 108 67 113 61 122 55 126 44 131 41 137 30 143 36 146 33 154 26Z" fill="url(#azurite)"/>
+    <path d="M154 32 143 45 138 42 134 52 127 55 121 63 154 67Z" fill="url(#cliff)"/>
+    <path d="M117 62 126 55 132 44 137 31 139 36M135 56 141 49 148 47 154 39M19 48 29 30 34 46 42 50" stroke="#eac479" stroke-width=".75"/>
+    <path d="M137 34 138 42 135 40 135 46 130 52ZM141 51 147 49 142 53 144 53 136 59ZM21 52 28 35 27 43 30 46 27 45 26 54 25 47Z" fill="#fcd169" opacity=".58"/>
+    <path d="M17 35Q31 31 39 37L30 36 23 39ZM53 47Q66 41 74 47T101 48Q85 54 77 50T53 47ZM105 58Q122 47 138 53Q127 52 120 56T105 58Z" fill="#fff8d9" opacity=".46"/>
+    <!-- Tiled pavilion and tree silhouettes on the near shore. -->
+    <path d="M46 57H60V63H46Z" fill="#f5df9b"/>
+    <path d="M44 55Q50 55 53 49 55 54 62 55L59 57H47ZM46 59H60L61 60H45Z" fill="#233d39"/>
+    <path d="M48 56V63M52 56V63M58 56V63M53 49V47" stroke="#963b20" stroke-width="1.2"/>
+    <path d="M14 66 30 63 40 64 47 61 58 62 62 65 79 67 56 68 35 68Z" fill="#295e4a"/>
+    <use href="#pine" transform="translate(34 65) scale(.85)"/>
+    <use href="#pine" transform="translate(39 64) scale(.55)"/>
+    <use href="#pine" transform="translate(62 64) scale(.45)"/>
+    <use href="#pine" transform="translate(138 65) scale(.8)"/>
+    <use href="#pine" transform="translate(144 64) scale(.44)"/>
+    <use href="#pine" transform="translate(141 64) scale(.58)"/>
+    <use href="#pine" transform="translate(20 65) scale(.51)"/>
+    <use href="#pine" transform="translate(24 65) scale(.64)"/>
+    <path d="M154 61 145 63 137 62 133 65 127 63 103 69 154 68ZM14 74 31 75 47 83 14 85ZM154 74 133 76 121 83 154 85Z" fill="url(#cliff)"/>
+    <path d="M59 68H33M20 71H54M48 74H78M116 72H144M69 79H105M77 63H110M56 43H86M64 40H77M110 31H143M114 29H130" stroke="#fff9de" stroke-width="1.2" stroke-linecap="round"/>
+    <path d="M83 73Q93 75 103 72L99 75H87ZM87 73Q92 65 97 73Z" fill="#573820"/>
+    <path d="M82 76H105M116 78H126M21 72H42" stroke="#638f80" stroke-width=".75"/>
+    <!-- Red-crowned crane in flight. -->
+    <path d="M81 30Q78 20 87 10 82 23 89 31Z" fill="#fffbec" stroke="#88734d" stroke-width=".55"/>
+    <path d="M82 17 89 9 86 15 87 13 85 19Z" fill="#263330"/>
+    <path d="M65 32 86 32M67 35 86 32" stroke="#354537" stroke-width=".85"/>
+    <path d="M77 31Q85 27 92 30 98 32 103 26L106 27Q99 35 90 33 81 36 77 31Z" fill="#fffef5" stroke="#594e39" stroke-width=".6"/>
+    <path d="M84 31Q72 21 64 11L70 13 72 11 86 22 89 32" fill="#fffef4" stroke="#a19872" stroke-width=".6"/>
+    <path d="M75 24 60 12 68 14 63 10 69 12 67 8 78 18 73 16 78 22 72 18Z" fill="#203b38"/>
+    <path d="M92 32Q99 33 103 26L107 27 114 26 107 29Q101 35 92 32" fill="#263835"/>
+    <circle cx="105" cy="26.5" r="1.6" fill="#b63521"/>
+    <path d="M112 16q4 0 5 3 1-4 6-5M122 22q3 0 4 2 1-3 4-3" stroke="#445b50" stroke-width=".9"/>
+    <!-- Abstract vermilion seal. -->
+    <rect x="141" y="11" width="9" height="13" rx="1" fill="#b33923"/>
+    <path d="M143 13H148V16H145V18H148V22H143V16M143 19H145V21" stroke="#f5d29a" stroke-width=".9"/>
+    <rect x="13" y="5" width="142" height="79" filter="url(#wash)" opacity=".17" style="mix-blend-mode:multiply"/>
+    <use href="#spindle"/>
+    <use href="#spindle" x="168"/>
+    <!-- Cinnabar silk cord and jade bead. -->
+    <path d="M168 98Q162 108 154 104T141 109" stroke="#98381e" stroke-width="1.8"/>
+    <circle cx="142" cy="108" r="3.1" fill="url(#jade)" stroke="#986a22" stroke-width=".8"/>
+    <path d="M140 111Q134 106 124 113L117 118Q124 116 130 118L124 120Q138 118 141 113Z" fill="#b33921"/>
+    <path d="M139 112Q131 110 124 115M140 113Q134 116 124 118M139 111Q131 107 123 113" stroke="#e27541" stroke-width=".85"/>
+    <path d="M138 110 141 114" stroke="#c29243" stroke-width="2"/>
+  </g>
+</svg>

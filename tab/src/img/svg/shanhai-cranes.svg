@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 270 125">
+ <defs>
+  <g id="crane" fill="#283739" stroke="#303a36" stroke-width=".8">
+   <path d="M40 28Q52 24 60 9L74 4 65 11 69 11 55 30Z" fill="#52625a"/>
+   <path d="M29 32L1 38 32 34 4 42 37 35Z"/>
+   <path d="M25 32Q43 20 61 27Q67 29 78 25Q80 21 88 24L99 25 88 26Q84 28 81 27Q55 41 25 32Z" fill="#fff8df"/>
+   <path d="M59 27Q65 31 78 25Q80 21 88 24L99 25 88 26Q84 28 81 27Q70 33 60 33Z"/>
+   <path d="M39 32Q34 31 31 26Q19 23 11 9L22 13 20 7 31 13 29 6 47 15 52 28" fill="#faf4de"/>
+   <path d="M36 30 21 25 26 24 11 15 17 16 9 8 22 13 19 6 31 13 28 5 40 12 34 12 40 17 32 15 40 22 32 20Z"/>
+   <ellipse fill="#b83122" stroke="none" cx="83" cy="23.6" rx="3" ry="1.4"/>
+  </g>
+ </defs>
+ <use href="#crane" transform="translate(152 13) rotate(-10) scale(.97)"/>
+ <use href="#crane" transform="translate(57 12) rotate(-4) scale(.59)"/>
+ <use href="#crane" transform="translate(6 43) rotate(-3) scale(.36)"/>
+ <use href="#crane" transform="translate(106 81) rotate(-13) scale(.54)"/>
+ <use href="#crane" transform="translate(55 102) rotate(-7) scale(.32)"/>
+</svg>

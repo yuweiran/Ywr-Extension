@@ -100,7 +100,7 @@ const SettingsManager = (function () {
           </div>
 
           <div class="settings-item">
-            <div class="settings-item-desc">本地图片 / 在线图库 / 随机渐变 —— 应用即设为当前壁纸，不产生记录</div>
+            <div class="settings-item-desc">随机渐变仅在「深夜墨色」和「紫罗兰柠黄」中显示。本地和在线图片适用于所有主题。</div>
             <div class="bg-upload-area" id="bg-upload-area">
               <div class="bg-upload-icon">🖼️</div>
               <div class="bg-upload-text">点击上传或拖拽本地图片</div>
@@ -440,6 +440,7 @@ themeGrid &&
     if (!btn) return;
     ThemeSwitcher.setTheme(btn.dataset.theme);
     renderThemeGrid();
+    renderCurrentInfo();
   });
 
 /* ---- 外观：当前壁纸信息 ---- */
@@ -449,10 +450,14 @@ const favCurrentLabel = document.getElementById("bg-fav-current-label");
 
 const renderCurrentInfo = () => {
   const info = WallpaperManager.getCurrentInfo();
-  if (!info) {
-    if (currentInfoEl) currentInfoEl.textContent = "使用主题背景";
-  } else {
-    if (currentInfoEl) currentInfoEl.textContent = info.icon + (info.label || info.kind);
+  if (currentInfoEl) {
+    currentInfoEl.classList.toggle("has-gradient", !!info?.gradient);
+    currentInfoEl.style.setProperty("--gradient-preview", info?.gradient || "");
+    if (info?.gradient) {
+      currentInfoEl.textContent = info.paused ? "随机渐变（场景主题中暂停）" : "随机渐变";
+    } else {
+      currentInfoEl.textContent = info ? info.icon + (info.label || info.kind) : "使用主题背景";
+    }
   }
   if (favCurrentBtn) {
     const isFav = WallpaperManager.isCurrentFavorite();
@@ -507,7 +512,7 @@ favoritesListEl &&
     if (!fid) return;
     if (btn.classList.contains("ws-use")) {
       await WallpaperManager.applyFavorite(fid);
-      $notify.success({ message: "已应用收藏壁纸", duration: 1500 });
+      $notify.success({ message: WallpaperManager.getCurrentInfo()?.paused ? "已为普通主题设置渐变" : "已应用收藏壁纸", duration: 1500 });
     } else if (btn.classList.contains("ws-del")) {
       await WallpaperManager.removeFavorite(fid);
       $notify.success({ message: "已取消收藏", duration: 1200 });
@@ -561,7 +566,7 @@ gradientBtn &&
   gradientBtn.addEventListener("click", () => {
     WallpaperManager.applyRandomGradient().then(() => {
       renderCurrentInfo();
-      $notify.success({ message: "已应用随机渐变", duration: 1500 });
+      $notify.success({ message: WallpaperManager.getCurrentInfo()?.paused ? "已为普通主题设置渐变" : "已应用随机渐变", duration: 1500 });
     });
   });
 

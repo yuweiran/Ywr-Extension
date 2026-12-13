@@ -1,0 +1,209 @@
+/* 深海鲸落 */
+.theme-option[data-theme="abyss"] .dropdown-item-icon {
+  background: url("../img/svg/abyss-mark.svg") center / contain no-repeat;
+}
+.theme-picker-item[data-theme="abyss"] {
+  --surface: #052443;
+  --borderGrey: #316f86;
+  --text: #bcfaff;
+}
+.theme-picker-swatch[data-theme="abyss"] {
+  background: url("../img/abyss-whale.webp") 5% center / auto 100% no-repeat,
+              url("../img/abyss-ocean.webp") center / cover;
+}
+
+html[data-theme="abyss"] {
+  color-scheme: dark;
+  --bg: #021628;
+  --surface: #07263f;
+  --surface-raised: #113b58;
+  --text: #edfbff;
+  --text-secondary: #aacade;
+  --primary: #73eee8;
+  --primary-hover: #b0fff4;
+  --accent: #70dcea;
+  --accent-soft: #50d1ef22;
+  --border: #8de6ef4d;
+  --border-subtle: #90daee27;
+  --focus-ring: #74f8ff;
+  --shadow-color: 0, 6, 20;
+  --shadow-lg: 0 14px 40px #00091991;
+  --shadow-glow: 0 0 0 3px #61e3ed40;
+  --bg-deep: #031830a6;
+  --on-image: #edfbff;
+  --glass-bg: #05223dcc;
+  --glass-bg-strong: #05233de8;
+  --glass-border: #9ceef442;
+  --radius-lg: 24px;
+  --radius-md: 15px;
+  --radius-sm: 10px;
+  --inset-highlight: inset 0 1px #d2feff45;
+  --scene-panel: linear-gradient(145deg, #12436299, #05213bba 72%);
+  --scene-shadow: inset 0 1px #c2f3ff33, inset 0 -2px 12px #07345477, 0 14px 34px #000f213d;
+  --scene-action: linear-gradient(125deg, #87fcdf, #53d7f7);
+
+  body:not(.has-wallpaper) .abyss-scene {
+    display: block;
+    --panorama: url("../img/abyss-ocean.webp");
+    background: radial-gradient(ellipse at 16% 5%, #159ec2, transparent 55%),
+                radial-gradient(ellipse at 83% 50%, #113975, transparent 62%),
+                linear-gradient(#075983, var(--bg) 95%);
+  }
+  .abyss-scene::before {
+    height: min(calc(var(--scene-height) * 1.53), max(40vw, 390px));
+    background-size: 100% 100%;
+    mask-image: linear-gradient(black 53%, transparent);
+  }
+  .abyss-scene::after {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: calc(var(--scene-height) * 1.15);
+    background: radial-gradient(ellipse 12% 39% at 87% 35%, #ffb6f469, transparent);
+    mix-blend-mode: screen;
+    animation: abyss-glow 5s ease-in-out infinite alternate;
+  }
+  .abyss-rays {
+    position: absolute;
+    inset: 0;
+    height: calc(var(--scene-height) * 1.35);
+    background: conic-gradient(from 125deg at 13% -3%, transparent, #70efff63 6deg, transparent 11deg,
+                #91fff980 14deg, transparent 15deg 20deg, #7afcff59 27deg, transparent 30deg 36deg,
+                #85fff854 40deg, transparent 49deg 59deg, #affff96e 66deg, transparent 77deg);
+    mask-image: linear-gradient(black, transparent 95%);
+    transform-origin: 13% 0%;
+    mix-blend-mode: screen;
+    animation: abyss-current 8s ease-in-out infinite alternate;
+  }
+  .abyss-whale {
+    position: absolute;
+    top: calc(var(--scene-height) * .09);
+    left: .6vw;
+    width: 36vw;
+    height: calc(var(--scene-height) * .88);
+    &:not(.is-ready) {
+      background: url("../img/abyss-whale.webp") center / contain no-repeat;
+    }
+  }
+  .abyss-bubbles {
+    position: absolute;
+    inset: 0;
+    height: calc(var(--scene-height) * 1.38);
+    overflow: hidden;
+    mask-image: linear-gradient(transparent, #000 17% 63%, transparent);
+    &::before, &::after {
+      content: "";
+      position: absolute;
+      inset: 0 -20px -380px;
+      background: url("../img/svg/abyss-bubbles.svg") repeat;
+      animation: abyss-rise 20s linear infinite;
+      opacity: .78;
+    }
+    &::after { background-position: 243px 50px; animation-duration: 13s; opacity: .4; }
+  }
+  .shell-logo {
+    background: url("../img/svg/abyss-mark.svg") center / contain no-repeat;
+    filter: drop-shadow(0 2px 4px #05295568);
+  }
+  .shell-brand-title { text-shadow: 0 1px 5px #002348, 0 1px 12px #067196; }
+  .ipage-aside-theme, .ipage-aside-setting {
+    border: 1px solid #c2ffff8a;
+    background: #0731549c;
+    box-shadow: var(--inset-highlight), 0 4px 16px #04123530;
+    &:hover { color: var(--primary); background: #0a3762; }
+  }
+  .clock-time {
+    color: #f2ffff;
+    font-family: "Segoe UI Light", "Helvetica Neue", sans-serif;
+    font-weight: 300;
+    text-shadow: 0 0 26px #37e2ffc2, 0 2px 8px #001f49a8;
+  }
+  .shell-zone-topbar .clock-time { font-size: clamp(68px, 10.5vh, 114px); }
+  .clock-greeting, .clock-date { color: #e0fcff; text-shadow: 0 1px 5px #00153f; }
+  .clock-greeting::after { color: var(--primary); content: "≈"; font-weight: 700; }
+  #user_input_area {
+    border: 1px solid #c2f4ffae;
+    background: linear-gradient(145deg, #225b86b8, #002b5fcc 66%);
+    box-shadow: inset 0 2px 1px #d7ffff4f, inset 0 -2px 12px #1870a55c, 0 7px 32px #02194299;
+    &:focus-within { border-color: #a2ffff; box-shadow: var(--shadow-glow), 0 0 25px #2bcaff61; }
+  }
+  #user-content::placeholder { color: #e3f6ff; }
+  #btn-retrieval-engine { color: #a8ffff; }
+  #btn-retrieval-content, #ipage-tabs .tab-btn-add-collection, .todo-add, .edit-form .edit-button.edit-confirm-button {
+    border: 1px solid #97fff4;
+    color: #032a40;
+    background: var(--scene-action);
+    border-radius: 999px;
+    box-shadow: inset 0 1px 2px #efffffa1, inset 0 -2px 6px #3884a650, 0 2px 14px #12dffa38;
+    &:hover { filter: brightness(1.13); }
+  }
+  .engine-chip {
+    background: #0629548f;
+    color: #dcf1ff;
+    border-color: #c4f4ff70;
+    &.is-active {
+      border-color: #95fff8;
+      color: #aefff9;
+      background: #053956c9;
+      box-shadow: inset 0 1px 8px #6affff4a, 0 2px 13px #22f9ff3d;
+    }
+  }
+  .shell-widgets-left .widget, .shell-workbench-center,
+  .shell-workbench .ipage-body-right:not(.is-fold) {
+    border: 1px solid #96efff50;
+  }
+  .widget-symbol, .ipage-aside-title::before, .workbench-header-title::before,
+  .section-title::before, .collection-title-group::before {
+    background: linear-gradient(#befff7, #3cddeb);
+  }
+  .todo-count, .section .section-badge, .collection-count { color: var(--primary); }
+  .todo-input { background: #031d37a6; border-radius: 22px; }
+  .todo-input::placeholder { color: var(--text-secondary); }
+  .shell-widgets-left .widget[data-widget="quote"] {
+    background: linear-gradient(115deg, #25458991, #45377e85), var(--scene-panel);
+  }
+  .quote-mark { color: #e9c4ff; }
+  .quote-text { color: #f1e6ff; }
+  .tools-name { color: #c9e7f5; }
+  .collections-empty-state {
+    background: radial-gradient(ellipse 56% 66% at 50% 35%, #1cacc923, transparent);
+  }
+  .collections-empty-icon { background: url("../img/svg/abyss-sub.svg") center / contain no-repeat; }
+  .collection-link {
+    background: linear-gradient(115deg, #2352738f, #0b395bae);
+    border-color: #97d5ff38;
+    box-shadow: inset 0 1px #cdeeff12;
+  }
+  #ipage-collections .collection .collection-links .collection-link:hover {
+    border-color: var(--primary);
+    box-shadow: 0 0 16px #40fff824;
+  }
+  @media (max-width: 900px) {
+    .abyss-whale { width: 36vw; top: 0; height: calc(var(--scene-height) * .65); }
+    .shell-zone-topbar .clock-time { font-size: min(9vw, 80px); }
+  }
+  @media (max-width: 620px) {
+    .abyss-whale { top: 38px; width: 32vw; left: 0; height: 132px; }
+    .abyss-scene::before {
+      background-size: cover;
+      background-position: 78% center;
+      filter: brightness(.79);
+    }
+    .shell-zone-topbar .clock-time { font-size: min(14vw, 60px); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .abyss-bubbles, .abyss-rays, .abyss-scene::after { display: none; }
+  }
+}
+@keyframes abyss-glow {
+  from { opacity: .04; }
+  to { opacity: .76; }
+}
+@keyframes abyss-current {
+  from { opacity: .36; transform: rotate(-6deg); }
+  to { opacity: .84; transform: rotate(4deg); }
+}
+@keyframes abyss-rise {
+  50% { transform: translate(16px, -190px); }
+  to { transform: translate(0, -380px); }
+}

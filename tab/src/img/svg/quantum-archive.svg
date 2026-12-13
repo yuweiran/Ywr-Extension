@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 180" fill="none">
+  <!-- 悬浮的档案匣 -->
+  <defs>
+    <linearGradient id="back" x1=".5" y1="0" x2=".33" y2="1">
+      <stop stop-color="#677e8b"/><stop offset=".24" stop-color="#334e5c"/><stop offset="1" stop-color="#0b2634"/>
+    </linearGradient>
+    <linearGradient id="rim">
+      <stop stop-color="#bdcfd8"/><stop offset=".05" stop-color="#f8feff"/><stop offset=".17" stop-color="#9cb5c2"/><stop offset=".72" stop-color="#8da4b1"/>
+      <stop offset=".91" stop-color="#637e8d"/><stop offset="1" stop-color="#cee3eb"/>
+    </linearGradient>
+    <linearGradient id="porcelain" x1=".07" y1=".07" x2=".7" y2="1">
+      <stop stop-color="#ffffff"/><stop offset=".38" stop-color="#f3f9fc"/><stop offset=".58" stop-color="#dce9ef"/>
+      <stop offset=".82" stop-color="#ccdee8"/><stop offset="1" stop-color="#a6bbc7"/>
+    </linearGradient>
+    <linearGradient id="inner" x1=".2" y1=".04" x2=".8" y2=".8">
+      <stop stop-color="#efffff"/><stop offset=".35" stop-color="#7efff2"/><stop offset=".55" stop-color="#0fbda9"/><stop offset=".95" stop-color="#005d67"/>
+    </linearGradient>
+    <linearGradient id="frame" x1=".3" y1="0" x2=".1" y2="1">
+      <stop stop-color="#d7efeb"/><stop offset=".2" stop-color="#96fbee"/><stop offset=".48" stop-color="#ddfefc"/>
+      <stop offset=".49" stop-color="#4ee5d2"/><stop offset="1" stop-color="#0bb9ae"/>
+    </linearGradient>
+    <linearGradient id="glass" x1=".1" y1=".25" x2=".8" y2=".6">
+      <stop stop-color="#1dd7bf"/><stop offset=".48" stop-color="#00b9ac"/><stop offset="1" stop-color="#00808b"/>
+    </linearGradient>
+    <radialGradient id="floor">
+      <stop stop-color="#577d88" stop-opacity=".64"/><stop offset="1" stop-color="#497e86" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="bead" cx=".32" cy=".22" r=".79">
+      <stop stop-color="#fff"/><stop offset=".15" stop-color="#4bd4ca"/><stop offset=".49" stop-color="#01958a"/><stop offset=".83" stop-color="#005560"/>
+      <stop offset=".98" stop-color="#6df5e8"/>
+    </radialGradient>
+    <g id="spark" stroke-width="1.7" stroke-linecap="round"><path d="M-4 0H4M0 -4V4"/></g>
+    <g id="sheet">
+      <rect x="-31" y="-39" width="62" height="78" rx="7" fill="#7f99a4" stroke="#5a8492"/>
+      <rect x="-31" y="-41" width="62" height="78" rx="7" fill="url(#porcelain)" stroke="#fff"/>
+      <path d="M-21 -28H-2M-21 -22H21M-21 -17H10" stroke="#789aaa" stroke-width="2" stroke-linecap="round"/>
+    </g>
+  </defs>
+  <g transform="translate(150 91)">
+    <ellipse cy="67" rx="88" ry="10" fill="url(#floor)"/>
+    <ellipse cy="67" rx="99" ry="11" stroke="#588f99" stroke-opacity=".54"/>
+    <ellipse cy="67" rx="119" ry="15" stroke="#7ca9b1" stroke-dasharray="2 4" opacity=".74"/>
+    <ellipse cy="67" rx="67" ry="6" stroke="#57b9b8" stroke-width="1.5"/>
+    <g transform="rotate(-5)">
+      <path d="M-69 48L-76 -35Q-77 -46 -67 -46H-30L-21 -37H56Q65 -37 65 -26V47Z" fill="url(#rim)" stroke="#688694"/>
+      <path d="M-65 45L-73 -36Q-74 -43 -66 -43H-32L-23 -34H55Q62 -34 62 -27V45Z" fill="url(#back)"/>
+      <path d="M-67 -37H-46" stroke="#93ffec" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="-40" cy="-37" r="1.3" fill="#ffc046"/>
+      <use href="#sheet" transform="translate(25 -19) rotate(13)"/>
+      <use href="#sheet" transform="translate(-23 -9) rotate(-8)"/>
+      <g transform="translate(3 -38) rotate(5)">
+        <rect x="-25" y="-39" width="50" height="67" rx="6" fill="#007f82"/>
+        <rect x="-25" y="-41" width="50" height="67" rx="6" fill="url(#frame)" stroke="#068e87"/>
+        <rect x="-22" y="-38" width="44" height="61" rx="4" fill="url(#glass)" stroke="#bcfff5"/>
+        <path d="M-19 15L16 -37H-19Z" fill="#d8fffd" opacity=".18"/>
+        <path d="M-10 -26H10V3L0 -4L-10 3Z" fill="#004e57"/>
+        <path d="M-10 -28H10V1L0 -6L-10 1Z" fill="#fff"/>
+      </g>
+      <path d="M-67 43L-68 -12Q-68 -18 -60 -18H-26L-17 -9H68Q75 -9 73 -2L64 45Q63 53 53 53H-57Q-67 53 -67 43Z" fill="url(#rim)" stroke="#708e9b"/>
+      <path d="M-64 41L-66 -12Q-66 -16 -59 -16H-27L-18 -7H68Q73 -7 71 -2L62 42Q61 49 51 49H-55Q-64 49 -64 41Z" fill="url(#porcelain)" stroke="#fff" stroke-width="1.6"/>
+      <path d="M-64 -9H-30L-21 0H70" stroke="#b1c9d4"/>
+      <path d="M-63 -8H-30L-21 1H70" stroke="#fff" opacity=".9"/>
+      <path d="M-63 33H-35L-27 41H22L30 33H64" stroke="#7392a0"/>
+      <path d="M-62 34H-35L-27 42H22L30 34H64" stroke="#effdff"/>
+      <rect x="-53" y="21" width="20" height="5" rx="2.5" fill="#66808c"/>
+      <path d="M-50 23.5H-37" stroke="#67ffdf" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M40 26L45 17M45 26L50 17M50 26L55 17" stroke="#587382" stroke-width="2"/>
+      <circle cy="20" r="16.8" fill="url(#rim)" stroke="#e6fdff" stroke-width="1.5"/>
+      <circle cy="20" r="13.5" fill="url(#back)" stroke="#193b4c" stroke-width="2"/>
+      <circle cy="20" r="9" stroke="#6dffde" stroke-width="2" stroke-dasharray="14 5"/>
+      <circle cy="20" r="5" fill="url(#inner)"/>
+      <g fill="#6f93a0"><circle cx="-55" cy="41" r="1.7"/><circle cx="51" cy="41" r="1.7"/></g>
+    </g>
+    <g stroke="#469597">
+      <use href="#spark" x="-92" y="-46"/><use href="#spark" x="106" y="20"/>
+      <use href="#spark" x="70" y="-66"/>
+      <path d="M-122 21H-97L-81 5H-75M78 -22H94L111 -39H126" stroke-opacity=".55"/>
+    </g>
+    <circle cx="-97" cy="21" r="5.5" fill="url(#bead)"/>
+    <circle cx="94" cy="-22" r="4" fill="url(#bead)"/>
+    <circle cx="-109" cy="-18" r="3" fill="#efaa3c"/>
+    <circle cx="111" cy="-39" r="2.5" fill="#ffad3f"/>
+  </g>
+</svg>

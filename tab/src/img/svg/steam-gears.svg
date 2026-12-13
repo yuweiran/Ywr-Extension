@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 126 64" width="126" height="64" fill="none">
+  <style>
+    /* 节圆半径 20.7 与 13.8，18 齿和 12 齿每 2 秒各走一齿。 */
+    @keyframes turn { to { transform: rotate(360deg); } }
+    @media (prefers-reduced-motion: no-preference) {
+      .wheel { animation: turn 36s linear infinite; }
+      .pinion { animation: turn 24s linear infinite reverse; }
+    }
+  </style>
+  <defs>
+    <linearGradient id="brass" x1=".12" y1=".07" x2=".8" y2=".89">
+      <stop stop-color="#ffedb0"/><stop offset=".2" stop-color="#d69143"/>
+      <stop offset=".37" stop-color="#ffc86f"/><stop offset=".52" stop-color="#ab5422"/>
+      <stop offset=".72" stop-color="#fcc873"/><stop offset=".84" stop-color="#fff0b0"/>
+      <stop offset="1" stop-color="#bf7029"/>
+    </linearGradient>
+    <linearGradient id="bevel" x1=".16" y1="0" x2=".58" y2="1">
+      <stop stop-color="#fff3c3"/><stop offset=".45" stop-color="#fabb64"/>
+      <stop offset=".77" stop-color="#994c22"/><stop offset="1" stop-color="#6b3016"/>
+    </linearGradient>
+    <linearGradient id="edge" x1=".12" y1="0" x2=".77" y2="1">
+      <stop stop-color="#a65528"/><stop offset=".35" stop-color="#552812"/>
+      <stop offset=".57" stop-color="#cb8446"/><stop offset=".75" stop-color="#4a2310"/>
+      <stop offset="1" stop-color="#985221"/>
+    </linearGradient>
+    <radialGradient id="jewel" cx=".35" cy=".2" r=".78">
+      <stop stop-color="#f7ffe4"/><stop offset=".18" stop-color="#7af4c8"/>
+      <stop offset=".37" stop-color="#25b99b"/><stop offset=".75" stop-color="#00483f"/>
+      <stop offset="1" stop-color="#0f997c"/>
+    </radialGradient>
+    <linearGradient id="filigree" x1=".15" y1="0" x2=".35" y2="1">
+      <stop stop-color="#ffdc98"/><stop offset=".45" stop-color="#bd732f"/>
+      <stop offset=".66" stop-color="#ffe3a1"/><stop offset="1" stop-color="#a9602b"/>
+    </linearGradient>
+
+    <!-- 缘部及齿廓 -->
+    <path id="rim" fill-rule="evenodd" d="
+      M18.03 -2.14 18.41 -1.92 21 -1.5 22.71 -0.94 22.94 -0.66 22.94 0.66 22.71 0.94 21 1.5 18.41 1.92 18.03 2.14
+      L17.68 4.16 17.96 4.49 20.24 5.77 21.66 6.88 21.78 7.22 21.33 8.47 21.02 8.65 19.22 8.59 16.64 8.1 16.22 8.18
+      L15.19 9.95 15.34 10.36 17.05 12.35 18 13.87 18 14.24 17.15 15.26 16.79 15.32 15.12 14.64 12.87 13.31 12.44 13.23
+      L10.87 14.55 10.87 14.98 11.8 17.43 12.17 19.2 12.05 19.53 10.89 20.2 10.54 20.14 9.2 18.93 7.54 16.9 7.17 16.69
+      L5.24 17.39 5.09 17.8 5.12 20.42 4.87 22.2 4.64 22.48 3.33 22.71 3.01 22.53 2.17 20.94 1.3 18.46 1.03 18.13
+      L-1.03 18.13 -1.3 18.46 -2.17 20.94 -3.01 22.53 -3.33 22.71 -4.64 22.48 -4.87 22.2 -5.12 20.42 -5.09 17.8 -5.24 17.39
+      L-7.17 16.69 -7.54 16.9 -9.2 18.93 -10.54 20.14 -10.89 20.2 -12.05 19.53 -12.17 19.2 -11.8 17.43 -10.87 14.98 -10.87 14.55
+      L-12.44 13.23 -12.87 13.31 -15.12 14.64 -16.79 15.32 -17.15 15.26 -18 14.24 -18 13.87 -17.05 12.35 -15.34 10.36 -15.19 9.95
+      L-16.22 8.18 -16.64 8.1 -19.22 8.59 -21.02 8.65 -21.33 8.47 -21.78 7.22 -21.66 6.88 -20.24 5.77 -17.96 4.49 -17.68 4.16
+      L-18.03 2.14 -18.41 1.92 -21 1.5 -22.71 0.94 -22.94 0.66 -22.94 -0.66 -22.71 -0.94 -21 -1.5 -18.41 -1.92 -18.03 -2.14
+      L-17.68 -4.16 -17.96 -4.49 -20.24 -5.77 -21.66 -6.88 -21.78 -7.22 -21.33 -8.47 -21.02 -8.65 -19.22 -8.59 -16.64 -8.1 -16.22 -8.18
+      L-15.19 -9.95 -15.34 -10.36 -17.05 -12.35 -18 -13.87 -18 -14.24 -17.15 -15.26 -16.79 -15.32 -15.12 -14.64 -12.87 -13.31 -12.44 -13.23
+      L-10.87 -14.55 -10.87 -14.98 -11.8 -17.43 -12.17 -19.2 -12.05 -19.53 -10.89 -20.2 -10.54 -20.14 -9.2 -18.93 -7.54 -16.9 -7.17 -16.69
+      L-5.24 -17.39 -5.09 -17.8 -5.12 -20.42 -4.87 -22.2 -4.64 -22.48 -3.33 -22.71 -3.01 -22.53 -2.17 -20.94 -1.3 -18.46 -1.03 -18.13
+      L1.03 -18.13 1.3 -18.46 2.17 -20.94 3.01 -22.53 3.33 -22.71 4.64 -22.48 4.87 -22.2 5.12 -20.42 5.09 -17.8 5.24 -17.39
+      L7.17 -16.69 7.54 -16.9 9.2 -18.93 10.54 -20.14 10.89 -20.2 12.05 -19.53 12.17 -19.2 11.8 -17.43 10.87 -14.98 10.87 -14.55
+      L12.44 -13.23 12.87 -13.31 15.12 -14.64 16.79 -15.32 17.15 -15.26 18 -14.24 18 -13.87 17.05 -12.35 15.34 -10.36 15.19 -9.95
+      L16.22 -8.18 16.64 -8.1 19.22 -8.59 21.02 -8.65 21.33 -8.47 21.78 -7.22 21.66 -6.88 20.24 -5.77 17.96 -4.49 17.68 -4.16Z
+      M13.65 0a13.65 13.65 0 1 1 -27.3 0a13.65 13.65 0 1 1 27.3 0Z"/>
+    <path id="rim12" fill-rule="evenodd" d="
+      M11.08 -1.98 11.47 -1.8 14.07 -1.51 15.8 -0.99 16.03 -0.7 16.03 0.7 15.8 0.99 14.07 1.51 11.47 1.8 11.08 1.98
+      L10.59 3.83 10.83 4.17 12.94 5.73 14.18 7.05 14.24 7.41 13.54 8.62 13.19 8.75 11.43 8.34 9.03 7.3 8.61 7.26
+      L7.26 8.61 7.3 9.03 8.34 11.43 8.75 13.19 8.62 13.54 7.41 14.24 7.05 14.18 5.73 12.94 4.17 10.83 3.83 10.59
+      L1.98 11.08 1.8 11.47 1.51 14.07 0.99 15.8 0.7 16.03 -0.7 16.03 -0.99 15.8 -1.51 14.07 -1.8 11.47 -1.98 11.08
+      L-3.83 10.59 -4.17 10.83 -5.73 12.94 -7.05 14.18 -7.41 14.24 -8.62 13.54 -8.75 13.19 -8.34 11.43 -7.3 9.03 -7.26 8.61
+      L-8.61 7.26 -9.03 7.3 -11.43 8.34 -13.19 8.75 -13.54 8.62 -14.24 7.41 -14.18 7.05 -12.94 5.73 -10.83 4.17 -10.59 3.83
+      L-11.08 1.98 -11.47 1.8 -14.07 1.51 -15.8 0.99 -16.03 0.7 -16.03 -0.7 -15.8 -0.99 -14.07 -1.51 -11.47 -1.8 -11.08 -1.98
+      L-10.59 -3.83 -10.83 -4.17 -12.94 -5.73 -14.18 -7.05 -14.24 -7.41 -13.54 -8.62 -13.19 -8.75 -11.43 -8.34 -9.03 -7.3 -8.61 -7.26
+      L-7.26 -8.61 -7.3 -9.03 -8.34 -11.43 -8.75 -13.19 -8.62 -13.54 -7.41 -14.24 -7.05 -14.18 -5.73 -12.94 -4.17 -10.83 -3.83 -10.59
+      L-1.98 -11.08 -1.8 -11.47 -1.51 -14.07 -0.99 -15.8 -0.7 -16.03 0.7 -16.03 0.99 -15.8 1.51 -14.07 1.8 -11.47 1.98 -11.08
+      L3.83 -10.59 4.17 -10.83 5.73 -12.94 7.05 -14.18 7.41 -14.24 8.62 -13.54 8.75 -13.19 8.34 -11.43 7.3 -9.03 7.26 -8.61
+      L8.61 -7.26 9.03 -7.3 11.43 -8.34 13.19 -8.75 13.54 -8.62 14.24 -7.41 14.18 -7.05 12.94 -5.73 10.83 -4.17 10.59 -3.83Z
+      M7.9 0a7.9 7.9 0 1 1 -15.8 0a7.9 7.9 0 1 1 15.8 0Z"/>
+    <path id="spoke" d="M-2 -5C-1.5 -10 -6 -11 -5 -15L.4 -15C-.3 -11.2 2.7 -10 2 -5Z"/>
+    <g id="frame">
+      <use href="#spoke"/><use href="#spoke" transform="rotate(60)"/>
+      <use href="#spoke" transform="rotate(120)"/><use href="#spoke" transform="rotate(180)"/>
+      <use href="#spoke" transform="rotate(240)"/><use href="#spoke" transform="rotate(300)"/>
+      <use href="#rim"/>
+    </g>
+    <g id="frame12">
+      <path d="M-1.4 -9H1.4V9H-1.4Z"/>
+      <path d="M-1.4 -9H1.4V9H-1.4Z" transform="rotate(60)"/>
+      <path d="M-1.4 -9H1.4V9H-1.4Z" transform="rotate(120)"/>
+      <use href="#rim12"/>
+    </g>
+    <g id="rivets">
+      <circle r="16" stroke="#5b2811" stroke-width="2" stroke-linecap="round" stroke-dasharray=".1 16.65"/>
+      <circle r="16" cy="-.25" stroke="#ffebb1" stroke-width="1.26" stroke-linecap="round" stroke-dasharray=".1 16.65"/>
+    </g>
+  </defs>
+
+  <!-- 涌泉纹与镶石摆杆 -->
+  <g fill="url(#filigree)">
+    <path d="M1 32 15 30 19 31H43L52 33H19L15 34Z"/>
+    <path d="M13 30C32 30 35 17 51 18 61 19 63 26 72 23 61 29 56 19 47 22 37 25 31 31 13 30Z"/>
+    <path d="M30 24C43 18 40 8 60 14 48 13 48 19 38 20Z"/>
+    <path d="M28 29C45 28 49 20 57 27 50 25 41 32 28 29Z"/>
+    <path d="M10 35C22 34 30 42 44 39 33 45 28 43 20 39Z"/>
+    <path d="M23 41C33 44 43 47 52 42 43 51 35 48 23 41Z"/>
+    <path d="M60 22C52 14 59 7 67 10 73 12 71 15 76 15 71 20 68 11 63 12 59 12 57 16 60 22Z"/>
+  </g>
+  <g stroke="#f7be69" stroke-width=".82" stroke-linecap="round">
+    <path d="M17 31C39 32 38 14 52 13M19 34C31 39 41 33 50 35 56 35 55 29 61 27"/>
+    <path d="M52 43C34 54 29 35 18 36M76 16C69 24 61 16 65 15"/>
+    <path d="M49 33 64 23 80 22M49 35 62 41" stroke="#ab6429" stroke-width="2"/>
+    <path d="M49 32 64 22 80 21M49 34 62 40"/>
+    <path d="M41 33 49 28 56 33 49 38Z" fill="#462716"/>
+    <path d="M45 33 49 30.5 53 33 49 35.5Z" fill="url(#jewel)" stroke="none"/>
+  </g>
+  <g fill="#ffe3a3">
+    <circle cx="24" cy="24" r="1.1"/><circle cx="52" cy="42" r="1.2"/>
+    <circle cx="64.5" cy="15.4" r="1.3"/><circle cx="37" cy="52" r=".8"/>
+  </g>
+
+  <!-- 同步驱动正面和错开的轮缘侧壁，轴承保持不动 -->
+  <g stroke-linejoin="round">
+    <g transform="translate(100.5 27.8)">
+      <g class="wheel"><use href="#frame" fill="url(#edge)" stroke="#3e1c0f" stroke-width=".85"/></g>
+    </g>
+    <g transform="translate(70.62 45.05)">
+      <g class="pinion"><use href="#frame12" fill="url(#edge)" stroke="#3e1c0f" stroke-width=".85"/></g>
+    </g>
+    <g transform="translate(100 26)">
+      <g class="wheel">
+        <use href="#frame" fill="url(#brass)" stroke="url(#bevel)" stroke-width=".63"/>
+        <circle r="15.9" stroke="#78421d" stroke-width="2.25"/>
+        <circle r="15.9" stroke="url(#brass)" stroke-width="1.43"/>
+        <circle r="13.75" stroke="#ffd891" stroke-width=".76"/>
+        <use href="#rivets"/>
+        <circle r="7" cy="1" fill="#4c230f"/>
+        <circle r="7" fill="url(#brass)" stroke="#fbd488" stroke-width=".7"/>
+        <circle r="5.65" fill="#452617" stroke="#b0702c" stroke-width=".6"/>
+      </g>
+      <circle r="4.25" fill="url(#jewel)" stroke="#ffdb95" stroke-width=".76"/>
+      <ellipse cx="-1.4" cy="-2" rx="1.25" ry=".68" fill="#ffffe9"/>
+      <path d="M-17 -7A18 18 0 0 1-4 -17.5" stroke="#fff0c2" stroke-width=".8"/>
+    </g>
+    <g transform="translate(70.12 43.25)">
+      <g class="pinion">
+        <use href="#frame12" fill="url(#brass)" stroke="url(#bevel)" stroke-width=".62"/>
+        <circle r="9.57" stroke="#8f4e20" stroke-width="1.32"/>
+        <circle r="9.57" stroke="#ffda90" stroke-width=".56"/>
+        <circle r="7.9" stroke="#ffe1a2" stroke-width=".48"/>
+        <circle cy="1" r="4.5" fill="#472212"/>
+        <circle r="4.52" fill="url(#brass)" stroke="#f8cc7c" stroke-width=".67"/>
+      </g>
+      <circle r="3.25" fill="#4a2916"/>
+      <circle r="2.43" fill="url(#brass)"/>
+      <path d="M-1.63 1.78 1.63 -1.78" stroke="#502913" stroke-width=".96"/>
+    </g>
+  </g>
+</svg>

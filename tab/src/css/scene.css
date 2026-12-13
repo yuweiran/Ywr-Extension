@@ -1,7 +1,23 @@
 @import "./orbit-tools.css";
 
 /* 场景主题共用布局，背景和配色由各自的样式表提供。 */
-.orbit-scene, .gothic-scene, .wasteland-scene, .scene-wallpaper-note { display: none; }
+.orbit-scene, .gothic-scene, .wasteland-scene, .scene-panorama, .scene-wallpaper-note { display: none; }
+
+/* 全景画面独立于交互区。底部渐隐，让宽屏与窄屏的工作区都有稳定的底色。 */
+.scene-panorama {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: min(calc(var(--scene-height) * 1.36), max(35vw, 340px));
+    background: var(--panorama) center / cover no-repeat;
+    mask-image: linear-gradient(#000 60%, #000d 74%, transparent);
+  }
+}
 
 html.scene-theme {
   --scene-height: clamp(268px, 40vh, 430px);
@@ -50,10 +66,6 @@ html.scene-theme {
     mask: url("../img/svg/orbit-icons.svg#palette") center / contain no-repeat;
   }
   .icon-search::before { mask-image: url("../img/svg/orbit-icons.svg#search"); }
-  .theme-switcher {
-    max-height: calc(100vh - 90px);
-    min-width: 10.5rem;
-  }
   .shell-zone-topbar {
     position: absolute;
     top: calc(var(--scene-height) * .30);
@@ -79,6 +91,8 @@ html.scene-theme {
     margin: 0;
   }
   .clock-greeting::after { content: "✦"; margin-left: .9rem; }
+  .clock-greeting { justify-self: end; }
+  .clock-date { justify-self: start; }
   .clock-time {
     grid-area: 1 / 1 / 2 / 3;
     font-size: clamp(62px, 9vh, 102px);
@@ -110,6 +124,7 @@ html.scene-theme {
   #user-content {
     font-size: 1rem;
     padding: 0 74px;
+    text-overflow: ellipsis;
     caret-color: var(--accent);
     &::placeholder { opacity: 1; }
   }

@@ -1,0 +1,149 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="230" height="146" viewBox="0 0 230 146" fill="none">
+  <defs>
+    <radialGradient id="shade">
+      <stop stop-color="#954747" stop-opacity=".6"/>
+      <stop offset="1" stop-color="#b65965" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="fur" cx=".46" cy=".32" r=".71">
+      <stop stop-color="#fffefa"/>
+      <stop offset=".64" stop-color="#fff9e9"/>
+      <stop offset=".87" stop-color="#f7ddca"/>
+      <stop offset="1" stop-color="#e4b1a0"/>
+    </radialGradient>
+    <radialGradient id="ink" cx=".4" cy=".2" r=".76">
+      <stop stop-color="#706367"/>
+      <stop offset=".61" stop-color="#51424a"/>
+      <stop offset="1" stop-color="#362b39"/>
+    </radialGradient>
+    <radialGradient id="ginger" cx=".48" cy=".2" r=".78">
+      <stop stop-color="#ffce81"/>
+      <stop offset=".6" stop-color="#f6a04f"/>
+      <stop offset="1" stop-color="#d67135"/>
+    </radialGradient>
+    <radialGradient id="blush">
+      <stop stop-color="#fd8a8c" stop-opacity=".86"/>
+      <stop offset="1" stop-color="#fa7e83" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="gold" cx=".34" cy=".21" r=".81">
+      <stop stop-color="#fffcd8"/>
+      <stop offset=".25" stop-color="#ffeb7b"/>
+      <stop offset=".59" stop-color="#fcb634"/>
+      <stop offset=".89" stop-color="#ce6c1c"/>
+      <stop offset="1" stop-color="#feb744"/>
+    </radialGradient>
+    <radialGradient id="silk" cx=".5" cy=".05" r=".94">
+      <stop stop-color="#9e1332"/>
+      <stop offset=".49" stop-color="#f9344d"/>
+      <stop offset=".74" stop-color="#f86465"/>
+      <stop offset=".96" stop-color="#a61136"/>
+      <stop offset="1" stop-color="#dc3b4a"/>
+    </radialGradient>
+    <linearGradient id="petal" x2=".15" y2="1">
+      <stop stop-color="#fff1f4"/>
+      <stop offset=".48" stop-color="#ffb3c7"/>
+      <stop offset="1" stop-color="#eb5977"/>
+    </linearGradient>
+    <filter id="paper" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".67" numOctaves="4" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+    <path id="leaf" d="M0 0C-6-1-5-11-2-10L0-8 2-10C6-10 5-2 0 0Z" fill="url(#petal)" stroke="#e97889" stroke-width=".6"/>
+    <g id="sakura">
+      <use href="#leaf"/>
+      <use href="#leaf" transform="rotate(72)"/>
+      <use href="#leaf" transform="rotate(144)"/>
+      <use href="#leaf" transform="rotate(216)"/>
+      <use href="#leaf" transform="rotate(288)"/>
+      <circle r="2.8" fill="#ffea95" stroke="#d38938" stroke-width=".8"/>
+      <path d="M0-4V-3M-4-1-3-.5M4-1 3-.5M-3 3-2 2M3 3 2 2" stroke="#ffecab" stroke-width="1.1" stroke-linecap="round"/>
+    </g>
+    <path id="face" d="M77 37Q74 6 80 7 87 6 99 18Q117 12 134 18 148 5 154 8 158 11 154 37C168 55 153 78 116 78S64 57 77 37Z"/>
+    <clipPath id="mask"><use href="#face"/></clipPath>
+    <g id="foot">
+      <path d="M-12-1Q-12-10-3-10 7-10 11-2T5 5H-6Q-13 5-12-1Z" fill="url(#fur)" stroke="#b97053"/>
+      <path d="M-6 3Q-7 0-5-2M0 4Q-1 0 1-1" stroke="#deac91" stroke-width="1.15"/>
+    </g>
+    <g id="tassel">
+      <path d="M0 0Q2 5 7 6" stroke="#b73b33" stroke-width="1.8"/>
+      <path d="M7 6Q13 4 17 12L11 13Z" fill="#e84950"/>
+      <path d="M8 7 13 12M10 7 16 12" stroke="#ffb257"/>
+      <circle cx="7" cy="6" r="2.7" fill="url(#gold)" stroke="#a55b2a" stroke-width=".65"/>
+    </g>
+  </defs>
+
+  <ellipse cx="114" cy="131" rx="89" ry="12" fill="url(#shade)"/>
+  <!-- Brocade cushion with knotted golden tassels. -->
+  <use href="#tassel" transform="translate(54 124) scale(-1 1)"/>
+  <use href="#tassel" transform="translate(176 124)"/>
+  <path d="M53 119Q47 110 73 106T154 105Q180 107 177 117C189 133 162 136 118 136S42 132 53 119Z" fill="url(#silk)" stroke="#ab2b42" stroke-width="1.3"/>
+  <path d="M52 121C76 130 156 133 179 119" stroke="#ffe19a" stroke-width="1.35"/>
+  <path d="M62 129Q72 123 81 133 89 125 99 134 109 126 118 135 127 126 137 133 145 124 153 131 160 122 169 127" stroke="#ffa05f" opacity=".69"/>
+  <path d="M58 113Q68 107 78 110M161 115Q170 111 174 115" stroke="#ffb9ac" stroke-width="2" stroke-linecap="round"/>
+  <ellipse cx="115" cy="115" rx="58" ry="10" fill="url(#shade)"/>
+  <!-- Curling tail and rounded porcelain body. -->
+  <path d="M138 106Q170 118 168 93C160 85 164 76 171 77 184 79 181 105 169 111Q153 120 137 113Z" fill="url(#ginger)" stroke="#924932" stroke-width="1.2"/>
+  <path d="M166 99Q174 101 177 97L173 105Q169 109 161 106Z" fill="url(#ink)"/>
+  <path d="M90 59C67 77 67 115 92 118H139C161 116 166 83 141 62Z" fill="url(#fur)" stroke="#b87054" stroke-width="1.4"/>
+  <path d="M78 82Q91 83 87 95T74 102Q72 93 78 82" fill="url(#ink)"/>
+  <path d="M150 76Q158 82 157 101L148 96Q140 89 150 76Z" fill="url(#ginger)"/>
+  <use href="#foot" x="87" y="114"/>
+  <use href="#foot" transform="translate(144 114) scale(-1 1)"/>
+  <g transform="translate(122 102) rotate(-22)">
+    <ellipse rx="14.5" ry="19" fill="url(#gold)" stroke="#c27824" stroke-width="1.3"/>
+    <ellipse rx="11.4" ry="15.5" stroke="#fff4a0" stroke-width="1.5"/>
+    <use href="#sakura" transform="scale(.88)"/>
+  </g>
+  <path d="M148 86C150 100 144 108 135 107S121 95 132 91L139 89" fill="url(#fur)" stroke="#bd785a" stroke-width="1.2" stroke-linecap="round"/>
+  <path d="M127 96Q129 94 133 96M127 101Q130 98 134 100" stroke="#d5a38a" stroke-width="1.1"/>
+  <path d="M87 68Q114 77 143 68L146 76Q114 88 85 76Z" fill="url(#silk)" stroke="#bb2642"/>
+  <path d="M93 77Q113 83 139 76" stroke="#ffb787" stroke-width="1.2"/>
+  <!-- Calico markings and ears. -->
+  <use href="#face" fill="url(#fur)"/>
+  <g clip-path="url(#mask)">
+    <path d="M70 44Q88 46 94 38T112 15L83 1 70 4Z" fill="url(#ginger)"/>
+    <path d="M120 14Q121 29 131 34T160 41V5H132Z" fill="url(#ink)"/>
+    <path d="M96 18Q97 24 92 32L101 17M106 17Q102 23 102 29L111 16Z" fill="#d56b3b" opacity=".7"/>
+    <path d="M125 21Q138 23 139 25" stroke="#9e8b81" stroke-width="2.5" stroke-linecap="round" opacity=".55"/>
+  </g>
+  <g clip-path="url(#mask)" style="mix-blend-mode:multiply" opacity=".13">
+    <rect x="68" y="6" width="96" height="75" filter="url(#paper)"/>
+  </g>
+  <use href="#face" stroke="#895238" stroke-width="1.45" stroke-linejoin="round"/>
+  <path d="M81 32Q78 3 94 22ZM139 23Q155 4 151 32Z" fill="#fe9e9b" stroke="#ffd5ba" stroke-width="1.35"/>
+  <path d="M80 36 85 31 84 35 90 31M151 35 148 31 147 35 141 31" stroke="#fff4ea" stroke-width="1.5" stroke-linecap="round"/>
+  <ellipse cx="89" cy="56" rx="13" ry="8.5" fill="url(#blush)"/>
+  <ellipse cx="142" cy="56" rx="13" ry="8.5" fill="url(#blush)"/>
+  <g stroke-linecap="round">
+    <path d="M90 49Q96 39 103 48M128 48Q135 39 141 49" stroke="#492526" stroke-width="3.3"/>
+    <path d="M94 38 97 37M133 38 136 39" stroke="#945842" stroke-width="1.7"/>
+    <path d="M84 57 85 55M88 57 89 55M92 57 93 55M138 57 139 55M142 57 143 55M146 57 147 55" stroke="#de6970" stroke-width="1.1"/>
+    <path d="M81 55 68 52M80 60 68 62M151 55 164 52M151 60 164 62" stroke="#a46154" stroke-width="1.1"/>
+    <path d="M111 57Q115 71 121 57" fill="#eb7e83" stroke="#7b3932" stroke-width="1.5"/>
+    <path d="M107 55Q111 61 116 54 120 61 125 55M116 54V51" stroke="#642e2d" stroke-width="1.9"/>
+    <path d="M112 50Q116 48 120 50 116 57 112 50Z" fill="#d56b69" stroke="#984543" stroke-width=".7"/>
+    <path d="M90 63 93 64M139 64 142 63" stroke="#fff8e9" stroke-width="2.2"/>
+  </g>
+  <!-- Raised paw and bell. -->
+  <path d="M79 97Q65 98 60 75C54 70 54 57 62 52S81 51 83 62Q84 69 80 74L88 86" fill="url(#fur)" stroke="#af6a4d" stroke-width="1.4" stroke-linecap="round"/>
+  <path d="M59 75Q68 80 81 73L82 77Q69 85 60 79Z" fill="#ee4250" stroke="#c13834"/>
+  <g fill="#ec8d8a" stroke="#dd6a70" stroke-width=".6">
+    <ellipse cx="62" cy="61" rx="2.3" ry="3"/>
+    <ellipse cx="68.5" cy="57.5" rx="2.5" ry="3.1"/>
+    <ellipse cx="75.5" cy="60" rx="2.3" ry="3"/>
+    <path d="M63 68Q69 58 75 67 78 73 70 71 61 74 63 68Z"/>
+  </g>
+  <circle cx="113" cy="83" r="8.7" fill="url(#gold)" stroke="#ac5927" stroke-width="1.3"/>
+  <path d="M104 82Q113 80 122 82" stroke="#a95318" stroke-width="1.5"/>
+  <path d="M104 83Q113 81 122 83" stroke="#fff695" stroke-width="1.2"/>
+  <circle cx="113" cy="86" r="1.9" fill="#72361a"/>
+  <path d="M113 86V91" stroke="#72361a" stroke-width="1.3"/>
+  <ellipse cx="110" cy="78" rx="2" ry="1.2" fill="#fffad4"/>
+  <path d="M66 84Q67 88 72 90M169 81Q173 80 174 86" stroke="#ffecd8" stroke-width="1.7" stroke-linecap="round" opacity=".84"/>
+  <use href="#sakura" transform="translate(148 32) rotate(16) scale(.91)"/>
+  <use href="#sakura" transform="translate(39 84) rotate(-19) scale(.87)"/>
+  <use href="#sakura" transform="translate(185 49) rotate(-12)"/>
+  <use href="#leaf" transform="translate(53 38) rotate(-27) scale(.93)"/>
+  <use href="#leaf" transform="translate(173 21) rotate(62) scale(.76)"/>
+  <use href="#leaf" transform="translate(191 96) rotate(58) scale(.83)"/>
+  <use href="#leaf" transform="translate(32 57) rotate(-47) scale(.61)"/>
+</svg>

@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="230" height="146" viewBox="0 0 230 146" fill="none">
+  <defs>
+    <linearGradient id="enamel" x2=".3" y2="1">
+      <stop stop-color="#b7a7ff"/>
+      <stop offset=".11" stop-color="#6d48e8"/>
+      <stop offset=".45" stop-color="#3a268c"/>
+      <stop offset=".82" stop-color="#321764"/>
+      <stop offset="1" stop-color="#180929"/>
+    </linearGradient>
+    <linearGradient id="trim" x2=".4" y2="1">
+      <stop stop-color="#5cffff"/>
+      <stop offset=".25" stop-color="#4799ff"/>
+      <stop offset=".54" stop-color="#ae64ff"/>
+      <stop offset=".8" stop-color="#ff40a8"/>
+      <stop offset="1" stop-color="#ce63ff"/>
+    </linearGradient>
+    <linearGradient id="glass" x2="0" y2="1">
+      <stop stop-color="#130c3e"/>
+      <stop offset=".46" stop-color="#442790"/>
+      <stop offset=".68" stop-color="#fc419c"/>
+      <stop offset=".71" stop-color="#45126b"/>
+      <stop offset="1" stop-color="#120a3e"/>
+    </linearGradient>
+    <linearGradient id="sun" x2="0" y2="1">
+      <stop stop-color="#fff582"/>
+      <stop offset=".44" stop-color="#ff8a4d"/>
+      <stop offset="1" stop-color="#ff208e"/>
+    </linearGradient>
+    <linearGradient id="lid" x2="1" y2=".3">
+      <stop stop-color="#368cff"/>
+      <stop offset=".35" stop-color="#90d9ff"/>
+      <stop offset=".66" stop-color="#8750ed"/>
+      <stop offset="1" stop-color="#d260fc"/>
+    </linearGradient>
+    <radialGradient id="ball" cx=".32" cy=".17" r=".87">
+      <stop stop-color="#fff6ff"/>
+      <stop offset=".17" stop-color="#ffbccc"/>
+      <stop offset=".47" stop-color="#ff2181"/>
+      <stop offset=".82" stop-color="#9e055e"/>
+      <stop offset="1" stop-color="#ff49eb"/>
+    </radialGradient>
+    <radialGradient id="flare">
+      <stop stop-color="#ffafeb"/>
+      <stop offset=".25" stop-color="#ff23c0" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#ce12ff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="aura">
+      <stop stop-color="#4522ff" stop-opacity=".94"/>
+      <stop offset="1" stop-color="#783bff" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="scan" width="1" height="2" patternUnits="userSpaceOnUse">
+      <path d="M0 .5H1" stroke="#170632" stroke-opacity=".23"/>
+    </pattern>
+    <path id="spark" d="M0-8Q.8-.8 5 0 .8.8 0 8-.8.8-5 0-.8-.8 0-8"/>
+    <path id="bolt" d="M91 19 84 46H90L86 65 96 38H90L96 19Z"/>
+    <path id="arrows" d="M8 4 13 9 8 14M15 4 20 9 15 14M22 4 27 9 22 14"/>
+    <g id="key">
+      <ellipse cy="1.5" rx="5.5" ry="2.7" fill="#170728"/>
+      <ellipse rx="4.4" ry="2.4" fill="currentColor" opacity=".65"/>
+      <ellipse cy="-1.3" rx="4.4" ry="2.2" fill="currentColor" stroke="#ffe7ff" stroke-width=".55"/>
+      <path d="M-3-2Q-1-3 1-2.8" stroke="#fff"/>
+    </g>
+    <g id="coin">
+      <rect width="8" height="13" rx="1.4" fill="#130a30" stroke="#8159c3"/>
+      <rect x="1.5" y="2" width="5" height="5" rx="1" fill="#ff3196" stroke="#ff8bc0"/>
+      <path d="M4 3V6M2 10H6" stroke="#230838" stroke-width="1.4"/>
+    </g>
+  </defs>
+  <ellipse cx="115" cy="75" rx="100" ry="70" fill="url(#aura)" opacity=".55"/>
+  <ellipse cx="119" cy="128" rx="93" ry="18" fill="url(#aura)"/>
+  <ellipse cx="124" cy="130" rx="74" ry="11" fill="url(#flare)" opacity=".78"/>
+  <path d="M27 123H80M143 134H194M152 121H211M44 136H86" stroke="#b057ff" opacity=".73"/>
+  <g transform="translate(66 13) skewY(5)">
+    <!-- Lacquered case, extruded towards the rear. -->
+    <path d="M2 0 25-9H97L75 1Z" fill="url(#lid)" stroke="#98c7ff"/>
+    <path d="M20-2 36-8H44L28-2Zm12 0L48-8H52L36-2Z" fill="#d6fcff" opacity=".38"/>
+    <path d="M74 0 97-9Q101-10 101-5V107L74 119 70 75V65L81 59 76 18 74 17Z" fill="url(#enamel)" stroke="#e567ff" stroke-width="1.4"/>
+    <path d="M76 2 98-6V105L77 114V78L73 74 84 59 79 16 76 14Z" fill="#29145d" stroke="#fc31b5" stroke-width="1.5"/>
+    <path d="M77 4 97-4M99-4V104L77 114" stroke="#ffc3fc" stroke-width=".8"/>
+    <path d="M80 12 97 5M80 16 97 9M80 20 97 13M79 83 97 68M79 90 97 75M79 97 97 82" stroke="#7538df" stroke-width="2.5"/>
+    <ellipse cx="91" cy="40" rx="13" ry="41" fill="url(#flare)" opacity=".76"/>
+    <use href="#bolt" stroke="#f933af" stroke-width="3" stroke-linejoin="round"/>
+    <use href="#bolt" fill="#fff5fc"/>
+    <path d="M82 103 94 98M82 106 94 101" stroke="#100832" stroke-width="1.7"/>
+    <!-- Star marquee. -->
+    <rect width="74" height="18" rx="2" fill="url(#enamel)" stroke="#5fddff" stroke-width="1.5"/>
+    <rect x="3" y="2" width="68" height="14" rx="1" fill="#1e0e49" stroke="#ca71ff"/>
+    <g stroke="#4afaff" stroke-width="2.2">
+      <use href="#arrows"/>
+      <use href="#arrows" transform="translate(74) scale(-1 1)"/>
+    </g>
+    <ellipse cx="37" cy="9" rx="19" ry="12" fill="url(#flare)"/>
+    <path d="M37 1.5 39 6.5 45 7 40.5 10.5 42 16 37 13 32 16 33.5 10.5 29 7 35 6.5Z" fill="#fff7cd" stroke="#ff68b5"/>
+    <!-- Recessed CRT with an original sunset racing grid. -->
+    <g transform="translate(1 18) skewX(9)">
+      <rect width="74" height="42" fill="#180b38" stroke="url(#trim)" stroke-width="2.4"/>
+      <rect x="4" y="2" width="66" height="38" rx="5" fill="#0c062b" stroke="#614399"/>
+      <rect x="7" y="5" width="60" height="32" rx="4" fill="url(#glass)" stroke="#4786ef"/>
+      <path d="M15 10h1M25 13h1M52 9h1M62 13h1M50 15h1" stroke="#ffe2ff"/>
+      <circle cx="37" cy="21" r="11" fill="url(#sun)"/>
+      <path d="M26 19H48M26 22H48M26 25H48" stroke="#b32f86"/>
+      <path d="M7 19 16 14 23 20 28 19 37 27 42 22 46 23 57 14 67 21V28H7Z" fill="#251259"/>
+      <path d="M7 19 16 14 23 20 28 19 37 27 42 22 46 23 57 14 67 21M12 23 16 14 17 21M59 19 57 14 53 22" stroke="#af65fc" stroke-width=".8"/>
+      <path d="M7 27H67M7 29H67M7 32H67M9 35H65M30 27 12 37M34 27 25 37M37 27V37M40 27 49 37M44 27 62 37" stroke="#59edff" stroke-width=".65"/>
+      <path d="M9 8Q10 6 14 6H45L8 20Z" fill="#e8efff" opacity=".14"/>
+      <rect x="7" y="5" width="60" height="32" rx="4" fill="url(#scan)"/>
+    </g>
+    <!-- Front plinth, twin coin slots and illuminated controls. -->
+    <rect y="71" width="74" height="48" rx="2" fill="url(#enamel)" stroke="url(#trim)" stroke-width="1.5"/>
+    <path d="M3 78H71V115H3Z" fill="#150b34" stroke="#563cc4"/>
+    <path d="M4 87 25 103V110L4 94ZM70 87 49 103V110L70 94Z" fill="url(#trim)"/>
+    <path d="M4 99 21 112M70 99 53 112" stroke="#ff4cae" stroke-width="2"/>
+    <use href="#coin" x="28" y="86"/>
+    <use href="#coin" x="38" y="86"/>
+    <path d="M29 105H45M29 108H45" stroke="#47358b" stroke-width="1.6"/>
+    <path d="M-5 66 7 59H82L70 66V74H-5Z" fill="url(#lid)" stroke="#65cfff"/>
+    <path d="M-5 66H70V76L67 79H-2L-5 76Z" fill="url(#enamel)" stroke="#9f6eff"/>
+    <path d="M70 66 82 59V69L70 76Z" fill="#3a176e" stroke="#de43ed"/>
+    <path d="M-4 67H69L81 60" stroke="#89ffff" stroke-width="1.6"/>
+    <ellipse cx="32" cy="74" rx="50" ry="6" fill="url(#flare)" opacity=".72"/>
+    <path d="M-1 74H65" stroke="#ff9fef" stroke-width="1.5"/>
+    <ellipse cx="20" cy="63" rx="8" ry="2.5" fill="#150931" stroke="#d391ff"/>
+    <path d="M20 63 16 52" stroke="#211144" stroke-width="4"/>
+    <path d="M19 62 15 51" stroke="#b1f6ff" stroke-width="1.4"/>
+    <circle cx="15" cy="51" r="6.5" fill="url(#ball)" stroke="#ff78ba"/>
+    <use href="#key" x="40" y="63" color="#25e7ff"/>
+    <use href="#key" x="52" y="63" color="#ff3996"/>
+    <use href="#key" x="64" y="63" color="#ffd453"/>
+  </g>
+  <use href="#spark" x="43" y="49" fill="#66f7ff"/>
+  <use href="#spark" x="187" y="87" fill="#ff79e8"/>
+  <use href="#spark" transform="translate(181 23) scale(.58)" fill="#c691ff"/>
+  <g fill="#57faff">
+    <rect x="34" y="88" width="3" height="3"/>
+    <rect x="179" y="56" width="2" height="2"/>
+    <rect x="48" y="95" width="2" height="2"/>
+  </g>
+  <path d="M47 27H51V31H47ZM198 52H202V56H198ZM175 109H179V113H175Z" stroke="#ff55ba"/>
+</svg>

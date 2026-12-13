@@ -5,8 +5,6 @@
 (() => {
   const scene = document.querySelector(".orbit-scene");
   const planet = scene.querySelector(".orbit-planet");
-  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-  let stop;
 
   const vertex = `#version 300 es
     out vec2 point;
@@ -179,24 +177,5 @@
     return dispose;
   }
 
-  // 只为前台可见的星空分配上下文，避免多个新标签页占用显存。
-  function sync() {
-    const enabled = !document.hidden && document.documentElement.dataset.theme === "orbit"
-      && !document.body.classList.contains("has-wallpaper") && !reduced.matches;
-    if (enabled && !stop) stop = start();
-    if (!enabled && stop) {
-      stop();
-      stop = null;
-    }
-  }
-
-  // 首屏先显示静态行星，纹理加载不阻塞页面原有的 onload。
-  window.addEventListener("load", () => {
-    const observer = new MutationObserver(sync);
-    observer.observe(document.documentElement, { attributeFilter: ["data-theme"] });
-    observer.observe(document.body, { attributeFilter: ["class"] });
-    reduced.addEventListener("change", sync);
-    document.addEventListener("visibilitychange", sync);
-    sync();
-  }, { once: true });
+  ThemeSwitcher.registerScene("orbit", start);
 })();

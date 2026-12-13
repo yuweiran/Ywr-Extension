@@ -1,0 +1,240 @@
+/* 山海绘卷。书法字体只包含固定标题和钟面用到的字符。 */
+@font-face {
+  font-family: "Ma Shan Zheng";
+  font-weight: 400;
+  font-display: swap;
+  src: url("../base/mashanzheng-titles.woff2") format("woff2");
+}
+.theme-option[data-theme="shanhai"] .dropdown-item-icon {
+  background: url("../img/svg/shanhai-seal.svg") center / contain no-repeat;
+}
+.theme-picker-item[data-theme="shanhai"] {
+  --surface: #fff5db;
+  --borderGrey: #cfb78c;
+  --text: #2a514a;
+}
+.theme-picker-swatch[data-theme="shanhai"] {
+  background: url("../img/shanhai-panorama.webp") center / cover;
+}
+
+html[data-theme="shanhai"] {
+  color-scheme: light;
+  --bg: #f3e6cd;
+  --surface: #fff9ec;
+  --surface-raised: #f3ecd7;
+  --text: #233c37;
+  --text-secondary: #665d4d;
+  --primary: #9d3421;
+  --primary-hover: #782719;
+  --accent: #15695c;
+  --accent-soft: #ad4d2815;
+  --border: #ba97698c;
+  --border-subtle: #ac8b564c;
+  --focus-ring: #156c5d;
+  --shadow-color: 90, 61, 27;
+  --shadow-lg: 0 12px 35px #4d331d2b;
+  --shadow-glow: 0 0 0 3px #bc4e2729;
+  --bg-deep: #31291e82;
+  --on-image: #1d3d32;
+  --glass-bg: #fff8e1da;
+  --glass-bg-strong: #fff9ebed;
+  --glass-border: #c79a5f80;
+  --radius-lg: 8px;
+  --radius-md: 6px;
+  --radius-sm: 4px;
+  --inset-highlight: inset 0 1px #fffcf0;
+  --scene-panel: linear-gradient(135deg, #fffaf0f5, #fff6e3ef);
+  --scene-shadow: inset 0 0 0 4px #fff8e8a6, inset 0 0 0 5px #c7a56252, 0 6px 24px #51310b12;
+  --scene-action: linear-gradient(125deg, #b84627, #972918);
+  --brush: "Ma Shan Zheng", "Kaiti", "STKaiti", serif;
+  --paper: url("../img/svg/shanhai-paper.svg");
+
+  body:not(.has-wallpaper) .shanhai-scene {
+    display: block;
+    --panorama: url("../img/shanhai-panorama.webp");
+    background: var(--paper), radial-gradient(ellipse at 85% 110%, #aec1ae8c, transparent 64%),
+                linear-gradient(#fee6c8, var(--bg));
+  }
+  .shanhai-mist {
+    position: absolute;
+    top: calc(var(--scene-height) * .67);
+    left: -9%;
+    width: 112%;
+    height: calc(var(--scene-height) * .52);
+    background: radial-gradient(ellipse 38% 18% at 20% 54%, #fffaefb8, transparent),
+                radial-gradient(ellipse 24% 19% at 70% 31%, #fff8e9cc, transparent),
+                radial-gradient(ellipse 16% 26% at 90% 52%, #fffcf0ba, transparent);
+    animation: shanhai-drift 16s ease-in-out infinite alternate;
+  }
+  .shanhai-cranes {
+    position: absolute;
+    width: min(12vw, 180px);
+    aspect-ratio: 270 / 125;
+    left: 65%;
+    top: calc(var(--scene-height) * .13);
+    background: url("../img/svg/shanhai-cranes.svg") center / contain no-repeat;
+    animation: shanhai-flight 24s ease-in-out infinite alternate;
+  }
+  .shell-logo { background: url("../img/svg/shanhai-seal.svg") center / contain no-repeat; }
+  .shell-brand-title { font-family: "Cinzel", serif; text-shadow: 0 1px 3px #fffbe8, 0 1px 9px #fff; }
+  .ipage-aside-theme, .ipage-aside-setting {
+    background: #fffaeae8;
+    color: var(--text);
+    border: 1px solid #8b643c87;
+    box-shadow: inset 0 0 0 3px #fff9eb, inset 0 0 0 4px #bc975f61, 0 2px 6px #52371521;
+    &:hover { color: var(--primary); border-color: var(--primary); }
+  }
+  .clock-time {
+    color: #203c37;
+    font-family: var(--brush);
+    font-weight: 400;
+    letter-spacing: .045em;
+    text-shadow: 0 2px 0 #fdf4e0;
+  }
+  .shell-zone-topbar .clock-time {
+    font-size: clamp(72px, 10.8vh, 118px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    &::before, &::after {
+      content: "";
+      width: clamp(58px, 6.2vw, 96px);
+      aspect-ratio: 156 / 54;
+      background: url("../img/svg/shanhai-cloud.svg") center / contain no-repeat;
+    }
+    &::after { transform: scaleX(-1); }
+  }
+  .clock-greeting, .clock-date {
+    font-family: "Kaiti", "STKaiti", "Songti SC", serif;
+    font-size: 16px;
+    letter-spacing: .09em;
+    color: #3f4233;
+    text-shadow: 0 1px 3px #fff5df;
+  }
+  .clock-greeting::after { content: "◆"; color: var(--primary); font-size: 10px; }
+
+  /* 象牙色纸面、细金线与朱砂主操作 */
+  #user_input_area {
+    background: #fffbf0e6;
+    border-radius: 8px;
+    border: 1px solid #b38b55;
+    box-shadow: var(--scene-shadow);
+    &:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px #23877533, var(--scene-shadow); }
+  }
+  #user-content::placeholder { color: #665a44; }
+  #btn-retrieval-engine { color: var(--accent); }
+  #btn-retrieval-content, #ipage-tabs .tab-btn-add-collection, .todo-add {
+    color: #fff7df;
+    background: var(--scene-action);
+    border-radius: 5px;
+    box-shadow: inset 0 0 0 2px #a4351d, inset 0 0 0 3px #ffe1a775, 0 2px 4px #77391022;
+    &:hover { filter: brightness(1.12); }
+  }
+  #btn-retrieval-content { height: calc(100% - 16px); right: 8px; }
+  .engine-chip {
+    color: #244d45;
+    background: #fffaebcf;
+    border: 1px solid #aa875c9c;
+    border-radius: 5px;
+    &.is-active {
+      color: #fffbed;
+      background: linear-gradient(135deg, #26665c, #144d45);
+      border-color: #195547;
+      box-shadow: inset 0 0 0 2px #205950, inset 0 0 0 3px #ffdfa578;
+    }
+  }
+  .shell-widgets-left .widget, .shell-workbench-center, .shell-workbench .ipage-body-right:not(.is-fold) {
+    border: 1px solid #bda270;
+    background: var(--paper), var(--scene-panel);
+  }
+  .widget-head, .ipage-aside-title, .workbench-header-title, .collections-empty-title {
+    font-family: var(--brush);
+    font-size: 21px;
+    font-weight: 400;
+    letter-spacing: .04em;
+    color: #174f46;
+  }
+  .widget-symbol, .ipage-aside-title::before, .workbench-header-title::before, .section-title::before {
+    background: var(--primary);
+  }
+  .section .section-title { font: 400 18px/1.2 var(--brush); }
+  .todo-count, .section .section-badge, .collection-count {
+    font: 500 12px/1.6 "Segoe UI", sans-serif;
+    color: var(--primary);
+    background: var(--accent-soft);
+    border-radius: 4px;
+  }
+  .todo-input { background: #fffcf4; border-color: var(--border); }
+  .todo-input::placeholder { color: var(--text-secondary); }
+  .shell-widgets-left .widget[data-widget="quote"] {
+    background: var(--paper), linear-gradient(110deg, #e0eddc, #fbf4db);
+  }
+  .quote-mark { color: var(--accent); }
+  .quote-text { color: #294d46; font: 500 16px/1.55 "Kaiti", "STKaiti", "Songti SC", serif; }
+  .tools-icon { border-radius: 8px; box-shadow: 0 2px 6px #41281124; }
+  .tools-name { color: #4f5041; }
+  .collections-empty-state { background: none; }
+  .collections-empty-icon {
+    width: 246px;
+    background: url("../img/svg/shanhai-scroll.svg") center / contain no-repeat;
+    animation: none;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .collections-empty-icon {
+      mask-image: radial-gradient(ellipse, black 34%, transparent 53%);
+      mask-position: center;
+      mask-size: 310% 310%;
+      mask-repeat: no-repeat;
+      animation: shanhai-ink .85s ease-out;
+    }
+  }
+  .collection-title-group::before { height: 10px; width: 10px; border-radius: 2px; background: var(--primary); }
+  .collection-link { background: #fffcf3c4; border-color: #dbcbab; box-shadow: 0 2px 3px #41281107; }
+  #ipage-collections .collection .collection-links .collection-link:hover {
+    background: #fffaf0;
+    border-color: var(--accent);
+    box-shadow: 0 2px 10px #17463819;
+  }
+  body.has-wallpaper .widget[data-widget="clock"] {
+    background: radial-gradient(ellipse closest-side, #fff8e7d9 72%, transparent);
+    background-size: 130% 165%;
+    background-position: center;
+  }
+  @media (max-width: 1200px) {
+    .section .section-title { font-size: 16px; gap: 5px; }
+    .section .section-badge { font-size: 11px; padding-inline: 6px; }
+  }
+  @media (max-width: 1120px) {
+    .shanhai-cranes { left: 68%; top: 7%; width: 9vw; }
+    .shell-zone-topbar .clock-time { font-size: min(9vw, 90px); gap: 8px; }
+    .workbench-header-title, .ipage-aside-title, .widget-head { font-size: 18px; }
+  }
+  @media (max-width: 900px) {
+    .shanhai-scene::before { background-position: 26% center; }
+    .shanhai-cranes { display: none; }
+  }
+  @media (max-width: 620px) {
+    .shanhai-scene::before { background-position: 25% center; opacity: .75; }
+    .shell-zone-topbar .clock-time {
+      font-size: 64px;
+      &::before, &::after { width: 12vw; }
+    }
+    .clock-greeting, .clock-date { font-size: 13px; }
+    .workbench-header-title { font-size: 16px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .shanhai-mist, .shanhai-cranes { animation: none; }
+  }
+}
+@keyframes shanhai-drift {
+  to { transform: translateX(9%); }
+}
+@keyframes shanhai-ink {
+  from { mask-size: 24% 24%; opacity: .08; }
+  to { mask-size: 310% 310%; opacity: 1; }
+}
+@keyframes shanhai-flight {
+  from { transform: translate(-3%, 20%); }
+  to { transform: translate(36%, -16%); }
+}

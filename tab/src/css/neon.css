@@ -1,0 +1,236 @@
+/* 霓虹夜城 */
+@font-face {
+  font-family: Orbitron;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../base/orbitron-latin.woff2") format("woff2");
+}
+.theme-option[data-theme="neon"] .dropdown-item-icon {
+  background: url("../img/svg/neon-mark.svg") center / contain no-repeat;
+}
+.theme-picker-item[data-theme="neon"] {
+  --surface: #180f30;
+  --borderGrey: #733875;
+  --text: #9eecff;
+}
+.theme-picker-swatch[data-theme="neon"] {
+  background: url("../img/neon-city.webp") center / cover;
+}
+
+html[data-theme="neon"] {
+  color-scheme: dark;
+  --bg: #08091d;
+  --surface: #171431;
+  --surface-raised: #28204b;
+  --text: #f8f4ff;
+  --text-secondary: #beb8db;
+  --primary: #5df1ff;
+  --primary-hover: #aeffff;
+  --accent: #ff6acb;
+  --accent-soft: #ad7dff25;
+  --border: #917bdb73;
+  --border-subtle: #a18cf137;
+  --focus-ring: #71ffff;
+  --shadow-color: 3, 2, 18;
+  --shadow-lg: 0 12px 36px #04001bca;
+  --shadow-glow: 0 0 0 3px #46d5ff47;
+  --bg-deep: #040724c9;
+  --on-image: #fcf3ff;
+  --glass-bg: #0e0c26bd;
+  --glass-bg-strong: #110f2bea;
+  --glass-border: #b794ff47;
+  --radius-lg: 12px;
+  --radius-md: 7px;
+  --radius-sm: 5px;
+  --inset-highlight: inset 0 1px #e3ddff21;
+  --scene-panel: linear-gradient(120deg, #1e193ed9, #100e29e8 78%);
+  --scene-shadow: inset 0 1px #c4adff24, 0 8px 36px #03001369;
+  --scene-action: linear-gradient(115deg, #ff3fa4, #b01ed6 68%, #8737ff);
+  --display-font: Orbitron, "Segoe UI", sans-serif;
+
+  /* 楼顶雨幕和全息灯牌 */
+  body:not(.has-wallpaper) .neon-scene {
+    display: block;
+    --panorama: url("../img/neon-city.webp");
+    background: radial-gradient(ellipse at 3% 38%, #9c086989, transparent 46%),
+                radial-gradient(ellipse at 98% 48%, #1051b471, transparent 45%),
+                linear-gradient(#220e44, #151236 46%, var(--bg));
+  }
+  .neon-scene::before {
+    height: calc(var(--scene-height) * 1.2);
+    background-size: 100% clamp(100%, 33.33vw, 116%);
+    background-position: center 77%;
+    mask-image: linear-gradient(black 72%, transparent);
+  }
+  .neon-scene::after {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: calc(var(--scene-height) * 1.2);
+    background: radial-gradient(ellipse at 12% 29%, #ff15a75c, transparent 16%),
+                radial-gradient(ellipse at 86% 42%, #49efff77, transparent 18%);
+    mix-blend-mode: screen;
+    animation: neon-sign 8s ease-in-out infinite;
+  }
+  .neon-rain {
+    position: absolute;
+    inset: 0 0 auto;
+    height: calc(var(--scene-height) * 1.15);
+    overflow: hidden;
+    mask-image: linear-gradient(black 73%, transparent);
+    &::before, &::after {
+      content: "";
+      position: absolute;
+      inset: -248px -40px 0 0;
+      background: url("../img/svg/neon-rain.svg") repeat;
+      opacity: .25;
+      animation: neon-rain .81s linear infinite;
+    }
+    &::after { background-position: 103px 47px; animation-duration: .53s; opacity: .17; }
+  }
+
+  .shell-logo {
+    background: url("../img/svg/neon-mark.svg") center / contain no-repeat;
+    filter: drop-shadow(0 0 6px #fa119980);
+  }
+  .shell-brand-title {
+    font-family: var(--display-font);
+    font-weight: 600;
+    text-shadow: -1px 0 #0acdff, 2px 0 #ff2a97, 0 2px 6px #080423;
+  }
+  .ipage-aside-theme, .ipage-aside-setting {
+    background: #110c2dc9;
+    border-radius: 10px;
+    border: 1px solid #ccddffaa;
+    box-shadow: var(--inset-highlight);
+    &:hover { border-color: var(--primary); color: var(--primary); }
+  }
+  .clock-time {
+    font-family: var(--display-font);
+    font-weight: 600;
+    color: white;
+    letter-spacing: .045em;
+    text-shadow: -2px 0 #00dbff, 2px 1px #ff1caa, 0 0 26px #aa65ffb3;
+    animation: neon-split 14s steps(1) infinite;
+  }
+  .clock-date, .clock-greeting {
+    letter-spacing: .13em;
+    text-shadow: 0 1px 4px #030419;
+    color: #eeebff;
+  }
+  .clock-greeting::after { content: "//"; font-weight: 800; color: var(--accent); }
+  #user_input_area {
+    border: 1.5px solid transparent;
+    border-radius: 12px;
+    background: linear-gradient(105deg, #191231, #10122e) padding-box,
+                linear-gradient(110deg, #ff50bf, #b66fff 44%, #68faff) border-box;
+    box-shadow: -6px 0 21px #ff05b138, 7px 0 18px #009aff3d, 0 8px 18px #0e0323a3;
+    &:focus-within {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px #46eaff40, 0 4px 28px #0396f666;
+    }
+  }
+  #user-content { caret-color: var(--primary); }
+  #user-content::placeholder { color: #e0d9fa; }
+  #btn-retrieval-engine { color: var(--accent); border-radius: 6px; }
+  #btn-retrieval-content, .todo-add {
+    color: #060e2d;
+    background: linear-gradient(125deg, #78fff6, #4acaff);
+    box-shadow: inset 0 1px #fff9, 0 0 13px #24e8fa63;
+    border-radius: 7px;
+  }
+  #ipage-tabs .tab-btn-add-collection {
+    border-radius: 6px;
+    border: 1px solid #ff9fe9a3;
+    box-shadow: inset 0 0 12px #ffcaf01e, 0 0 14px #f531bd3b;
+  }
+  .engine-chip {
+    border-radius: 6px;
+    background: #0d0929ba;
+    color: #f7efff;
+    border-color: #cdb7ff80;
+    &.is-active {
+      color: #8effff;
+      background: #0c2443e6;
+      border-color: var(--primary);
+      box-shadow: inset 0 0 11px #0ef0ff30, 0 0 16px #13cfff4a;
+    }
+  }
+
+  /* 灯带只沿面板边缘延伸，正文区域保留纯色 */
+  .shell-widgets-left .widget, .shell-workbench-center,
+  .shell-workbench .ipage-body-right:not(.is-fold) {
+    position: relative;
+    border: 1px solid #9674df69;
+    &::before {
+      content: "";
+      position: absolute;
+      height: 2px;
+      top: -1px;
+      left: var(--scene-inset);
+      width: clamp(60px, 31%, 160px);
+      background: linear-gradient(90deg, var(--rail, var(--primary)) 65%, transparent);
+      filter: drop-shadow(0 1px 4px var(--rail, var(--primary)));
+      pointer-events: none;
+    }
+  }
+  .shell-widgets-left { --rail: var(--accent); }
+  .shell-workbench-center { --rail: #b58aff; }
+  .widget-symbol, .ipage-aside-title::before, .workbench-header-title::before, .section-title::before {
+    background: var(--rail, var(--primary));
+    filter: drop-shadow(0 0 4px #8c6bff80);
+  }
+  .ipage-aside-title, .widget-head, .workbench-header-title { letter-spacing: .055em; }
+  .todo-input { background: #0f0c24bd; }
+  .todo-input::placeholder { color: #aea8ce; }
+  .section .section-badge, .todo-count, .collection-count {
+    color: var(--primary);
+    background: #38caff1a;
+    border-radius: 4px;
+  }
+  .quote-mark { color: var(--accent); }
+  .quote-text { color: #ffdcf6; }
+  .tools-icon { border-radius: 8px; }
+  .tools-name { color: #dbd7fa; }
+  .collections-empty-state {
+    background: radial-gradient(ellipse 44% 50% at 50% 37%, #8226c824, transparent);
+  }
+  .collections-empty-icon { background: url("../img/svg/neon-arcade.svg") center / contain no-repeat; }
+  .collections-empty-title { color: #fbeaff; }
+  .collection-title-group::before { transform: skewX(-15deg); background: var(--accent); }
+  .collection-link {
+    background: linear-gradient(115deg, #29224dca, #1a193bce);
+    border-color: #856ccd66;
+    box-shadow: var(--inset-highlight);
+  }
+  #ipage-collections .collection .collection-links .collection-link:hover {
+    border-color: #65faff;
+    box-shadow: 0 0 14px #23ccff30;
+  }
+  @media (min-width: 901px) and (max-aspect-ratio: 13/10) {
+    --scene-height: min(32vw, 430px);
+    .shell-zone-topbar .clock-time { font-size: min(8vw, 90px); }
+  }
+  @media (max-width: 900px) {
+    .neon-scene::before { background-size: cover; background-position: 12% center; }
+  }
+  @media (max-width: 620px) {
+    .neon-scene::before { filter: brightness(.6); background-position: 14% center; }
+    .shell-zone-topbar .clock-time { font-size: min(13vw, 56px); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .neon-rain { display: none; }
+    .clock-time, .neon-scene::after { animation: none; }
+  }
+}
+@keyframes neon-rain {
+  to { transform: translate(-40px, 248px); }
+}
+@keyframes neon-sign {
+  0%, 100%, 69%, 73% { opacity: .22; }
+  47%, 70%, 77% { opacity: .74; }
+}
+@keyframes neon-split {
+  86%, 87.1% { text-shadow: -5px 1px #1fe4ff, 5px -1px #ff30ae, 0 0 16px #a55cfb; }
+  86.4%, 87.4% { text-shadow: -2px 0 #00dbff, 2px 1px #ff1caa, 0 0 26px #aa65ffb3; }
+}

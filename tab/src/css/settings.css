@@ -431,6 +431,15 @@
   display: flex;
   align-items: center;
 }
+.current-wallpaper-info.has-gradient::before {
+  content: "";
+  flex: 0 0 2.5rem;
+  height: 1.25rem;
+  margin-right: .6rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: 4px;
+  background: var(--gradient-preview);
+}
 #bg-fav-current-btn.is-faved{
   border-color: var(--primary);
   background: var(--muted-surface);

@@ -1,0 +1,239 @@
+/* 量子核心 · 白瓷、钛金属与液冷玻璃 */
+.theme-option[data-theme="quantum"] .dropdown-item-icon {
+  background: url("../img/svg/quantum-mark.svg") center / contain no-repeat;
+}
+.theme-picker-item[data-theme="quantum"] {
+  --surface: #f7fcfd;
+  --borderGrey: #b6ced2;
+  --text: #133745;
+}
+.theme-picker-swatch[data-theme="quantum"] {
+  background: url("../img/svg/quantum-core.svg") 80% 50% / auto 136% no-repeat,
+              linear-gradient(135deg, #eff7fa, #6ee1d3 37%, #d0edf1 39%, #b8cbcf);
+}
+
+.quantum-scene { display: none; }
+html[data-theme="quantum"] {
+  color-scheme: light;
+  --bg: #d4e1e8;
+  --surface: #fbfeff;
+  --surface-raised: #e6f4f6;
+  --text: #162f3f;
+  --text-secondary: #506674;
+  --primary: #007e7b;
+  --primary-hover: #006763;
+  --accent: #008a86;
+  --accent-soft: #02999719;
+  --border: #abc1ca;
+  --border-subtle: #c5d4da;
+  --focus-ring: #00817c;
+  --shadow-color: 49, 79, 91;
+  --shadow-lg: 0 16px 42px #30536233;
+  --shadow-glow: 0 0 0 3px #00bdaf30;
+  --bg-deep: #122c3b75;
+  --on-image: #122c3a;
+  --glass-bg: #f4fbfedb;
+  --glass-bg-strong: #f2f9fdf2;
+  --glass-border: #fff;
+  --radius-lg: 16px;
+  --radius-md: 11px;
+  --radius-sm: 8px;
+  --inset-highlight: inset 0 1px #fff;
+  --scene-panel: linear-gradient(145deg, #fffffffa, #f3f9fbea 58%, #edf4f7f5);
+  --scene-shadow: inset 0 -2px 2px #0e526409, 0 2px 0 #adc0cb, 0 7px 15px #284c5a16;
+  --scene-action: linear-gradient(155deg, #234757, #112936 78%);
+
+  body:not(.has-wallpaper) {
+    background: radial-gradient(ellipse at 50% 12%, #fff 5%, transparent 53%),
+                linear-gradient(168deg, #dce8ed, #d5e7ec 34%, #c5d8e0 60%, #b0c7d2);
+    &::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background: radial-gradient(#37637a33 .85px, transparent 1px) center / 14px 14px;
+      mask-image: linear-gradient(#0008, transparent 60%, #0006);
+    }
+  }
+  body:not(.has-wallpaper) .quantum-scene {
+    display: block;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    height: var(--scene-height);
+    overflow: hidden;
+    pointer-events: none;
+    --core-x: 83%;
+    --core-y: 45%;
+    --core-size: min(22vw, calc(var(--scene-height) * .86));
+    background: radial-gradient(ellipse 28% 50% at var(--core-x) 82%, #5fdacd4f, transparent 95%),
+                radial-gradient(ellipse 70% 110% at 16% 48%, #f9ffff98, transparent 60%);
+    mask-image: linear-gradient(black 95%, transparent);
+    &::before, &::after {
+      content: "";
+      position: absolute;
+      top: var(--core-y);
+      left: var(--core-x);
+      width: var(--core-size);
+      aspect-ratio: 1;
+      transform: translate(-50%, -50%);
+    }
+    &::before {
+      width: calc(var(--core-size) * 1.45);
+      transform: translate(-50%, -47%);
+      background: url("../img/svg/quantum-stage.svg") center / contain no-repeat;
+    }
+    &::after { background: url("../img/svg/quantum-core.svg") center / contain no-repeat; }
+    @media (min-width: 621px) {
+      &:empty { background: url("../img/svg/quantum-wave.svg") left center / 40% 90% no-repeat; }
+    }
+    &:has(canvas)::after { visibility: hidden; }
+    canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  }
+
+  /* 指示灯、抛光旋钮和时钟 */
+  .shell-logo {
+    background: url("../img/svg/quantum-mark.svg") center / contain no-repeat;
+    filter: drop-shadow(0 2px 2px #12344829);
+  }
+  .shell-brand-title {
+    font-family: Bahnschrift, "Segoe UI", sans-serif;
+    letter-spacing: .16em;
+    text-shadow: 0 1px #fff;
+  }
+  .ipage-aside-theme, .ipage-aside-setting, .engine-chip {
+    border: 1px solid white;
+    background: linear-gradient(#fff, #e6eef1);
+    box-shadow: 0 1px 0 #b4c8d0, 0 3px 7px #1235491f;
+    &:hover { color: var(--primary); background: #fff; }
+  }
+  .ipage-aside-setting { color: #34505e; }
+  .clock-time {
+    color: #142b38;
+    font-family: Bahnschrift, "Segoe UI", sans-serif;
+    font-weight: 600;
+    letter-spacing: .015em;
+    text-shadow: 0 1px #fff, 0 4px 8px #31526814;
+  }
+  .shell-zone-topbar .clock-time {
+    font-size: clamp(66px, 9.8vh, 112px);
+    line-height: .92;
+  }
+  .clock-greeting, .clock-date { color: #395361; font-weight: 500; }
+  .clock-greeting::after {
+    content: "";
+    display: inline-block;
+    vertical-align: .15em;
+    height: 6px;
+    width: 6px;
+    border-radius: 50%;
+    background: #04aa9c;
+    box-shadow: 0 0 0 3px #0db4a321;
+  }
+  #user_input_area {
+    background: linear-gradient(175deg, #fff, #f6fbfd);
+    border-color: white;
+    box-shadow: 0 1px #b2c7d2, inset 0 -3px 3px #113d4d0c, 0 8px 24px #20435526;
+    &:hover { border-color: #86c3c8; }
+    &:focus-within {
+      border-color: var(--primary);
+      box-shadow: var(--shadow-glow), 0 8px 28px #008d8b26;
+    }
+  }
+  #user-content {
+    text-overflow: ellipsis;
+    &::placeholder { color: #586f7f; }
+  }
+  #btn-retrieval-engine { color: var(--primary); }
+  #btn-retrieval-content, #ipage-tabs .tab-btn-add-collection,
+  .todo-add, .edit-form .edit-button.edit-confirm-button, .engine-chip.is-active {
+    color: #f8ffff;
+    border: 1px solid #143040;
+    background: var(--scene-action);
+    box-shadow: inset 0 1px #ffffff38, 0 2px 5px #0f253535;
+  }
+  #btn-retrieval-content {
+    color: #69f9eb;
+    &:hover { color: #fff; }
+  }
+  .engine-chip.is-active span, .add-collection-icon { color: #74f3e5; }
+
+  /* 工作区 */
+  .shell-widgets-left { scrollbar-color: #5f7c8840 transparent; }
+  .shell-widgets-left .widget, .shell-workbench-center,
+  .shell-workbench .ipage-body-right:not(.is-fold) {
+    border: 1px solid #ffffffed;
+  }
+  .widget-symbol, .ipage-aside-title::before, .workbench-header-title::before, .section-title::before {
+    background: var(--primary);
+  }
+  .todo-input {
+    background: #edf4f6;
+    box-shadow: inset 0 1px 3px #15314610;
+    &::placeholder { color: var(--text-secondary); }
+  }
+  .widget[data-widget="quote"] {
+    background: linear-gradient(125deg, #e4fffa, #d1f1f0 78%, #c8eeed);
+  }
+  .quote-text { color: #18414a; }
+  .quote-mark { color: var(--primary); }
+  .tools-icon { box-shadow: inset 0 1px 1px #fff9, 0 2px 5px #17314422; }
+  .tools-name { color: #3d5664; }
+  .collections-empty-state { background: radial-gradient(ellipse closest-side,#d5eeef80,transparent 90%); }
+  .collections-empty-icon {
+    width: 252px;
+    background: url("../img/svg/quantum-archive.svg") center / contain no-repeat;
+  }
+  .collection-title-group::before { background: linear-gradient(#2bd3bd, #00887f); }
+  .collection-count, .section .section-badge, .todo-count { color: #006966; }
+  .collection-link {
+    background: linear-gradient(135deg, #fff, #f6fafc);
+    box-shadow: inset 0 1px #fff, 0 2px 3px #143a5010;
+    border-color: #cfdee5;
+  }
+  #ipage-collections .collection .collection-links .collection-link:hover {
+    border-color: #64b5b4;
+    background: #f8fffe;
+    box-shadow: 0 4px 12px #1645521c;
+  }
+  .section .section-tab-item, .section .section-history-item { color: #263e4d; }
+  .section .section-history-pagination .history-page-btn { color: var(--text); }
+  body.has-wallpaper .widget[data-widget="clock"] {
+    position: relative;
+    isolation: isolate;
+    text-shadow: 0 1px 3px #fff;
+    &::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset: -26px -54px;
+      background: radial-gradient(ellipse closest-side, #fff9 56%, transparent);
+      pointer-events: none;
+    }
+  }
+
+  @media (max-width: 900px) {
+    body:not(.has-wallpaper) .quantum-scene {
+      --core-x: 81%;
+      --core-y: 31%;
+      --core-size: min(23vw, calc(var(--scene-height) * .42));
+    }
+    .shell-zone-topbar .clock-time { font-size: clamp(58px, 11vw, 86px); }
+  }
+  @media (max-width: 620px) {
+    --scene-height: 340px;
+    .shell-zone-topbar .clock-time { font-size: clamp(44px, 13vw, 60px); }
+    .content-area:has(.shell-zone-topbar .clock-time) .shell-hero { padding-top: 134px; }
+    body:not(.has-wallpaper) .shell-zone-topbar { top: 126px; left: 33%; }
+    body.has-wallpaper .shell-zone-topbar { top: 126px; }
+    body:not(.has-wallpaper):not(:has(.shell-zone-topbar .clock-time)) .shell-hero {
+      justify-content: flex-start;
+      padding-top: 134px;
+    }
+    body:not(.has-wallpaper) .quantum-scene {
+      --core-x: 79%;
+      --core-y: 35%;
+      --core-size: min(36vw, 142px);
+    }
+  }
+}

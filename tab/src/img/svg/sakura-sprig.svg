@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 112 64">
+  <defs>
+    <radialGradient id="rose">
+      <stop stop-color="#bf2859"/>
+      <stop offset=".45" stop-color="#ef6495"/>
+      <stop offset="1" stop-color="#ffe2ee"/>
+    </radialGradient>
+    <g id="bloom">
+      <path fill="url(#rose)" stroke="#bd4168" stroke-width=".7" d="M0-2Q-10-12-3-16L0-13 3-16Q10-12 3-2Q9-12 15-7L13-4 17-2Q15 5 4 2Q16 5 13 12L9 11 8 15Q0 16 0 4Q-1 16-8 15L-9 11-13 12Q-16 5-4 2Q-15 5-17-2L-13-4-15-7Q-9-12 0-2Z"/>
+      <path stroke="#fffacb" stroke-linecap="round" d="M0-7V7M-7 0H7M-5-5 5 5M-5 5 5-5"/>
+      <circle r="2.4" fill="#efaf44"/>
+    </g>
+  </defs>
+  <path fill="#813b51" d="M108 39Q69 33 54 25Q34 13 5 20Q41 15 52 27Q67 35 108 43ZM81 37Q52 41 36 56Q55 44 87 37ZM43 21Q25 10 23 2Q24 14 43 24Z"/>
+  <path fill="#749987" d="M39 19Q27 22 19 32Q38 29 39 19M45 17Q44 9 55 2Q55 15 45 17M80 31Q82 20 96 19Q89 30 80 31M65 40Q62 49 71 56Q74 44 65 40"/>
+  <use href="#bloom" transform="translate(67 28) rotate(24)"/>
+  <use href="#bloom" transform="translate(34 16) scale(.6)"/>
+  <use href="#bloom" transform="translate(47 47) rotate(-25) scale(.66)"/>
+  <path fill="#d24c73" d="M27 48Q16 52 13 46Q21 40 27 48M8 18Q1 23 2 17Q5 14 8 18M83 12Q73 8 78 2Q86 5 83 12"/>
+</svg>

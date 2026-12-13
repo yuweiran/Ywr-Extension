@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-24 -24 48 48">
+  <defs>
+    <linearGradient id="ice" x1="0" x2=".15" y2="1">
+      <stop stop-color="white"/><stop offset=".4" stop-color="#94ffde"/>
+      <stop offset=".74" stop-color="#44d5ee"/><stop offset="1" stop-color="#9b99ff"/>
+    </linearGradient>
+    <g id="arm">
+      <path d="M0-23 3-18 0-13-3-18Z"/>
+      <path fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" d="M0-18V0M-6-15 0-10 6-15M-5-9 0-5 5-9"/>
+    </g>
+    <mask id="crystal"><g fill="#fff" color="#fff">
+      <use href="#arm"/><use href="#arm" transform="rotate(60)"/><use href="#arm" transform="rotate(120)"/>
+      <use href="#arm" transform="rotate(180)"/><use href="#arm" transform="rotate(240)"/><use href="#arm" transform="rotate(300)"/>
+    </g></mask>
+  </defs>
+  <circle r="22.5" fill="#063557" stroke="#8ffaff" stroke-width=".7"/>
+  <circle r="24" mask="url(#crystal)" fill="url(#ice)"/>
+  <path d="M0-6 5-3 5 3 0 6-5 3-5-3Z" fill="#f4ffff"/>
+  <path d="M0-4 3 0 0 4-3 0Z" fill="#54c6ec"/>
+</svg>

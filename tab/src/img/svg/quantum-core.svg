@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 330" fill="none">
+  <!-- WebGL 不可用或系统已关闭动态效果时的磁悬浮芯体 -->
+  <defs>
+    <radialGradient id="shell" cx=".31" cy=".19" r=".83">
+      <stop stop-color="#fff"/>
+      <stop offset=".43" stop-color="#f0faff"/><stop offset=".6" stop-color="#ccdce6"/>
+      <stop offset=".85" stop-color="#758d9c"/><stop offset=".94" stop-color="#495f6e"/>
+      <stop offset=".99" stop-color="#83e2d5"/><stop offset="1" stop-color="#153941"/>
+    </radialGradient>
+    <linearGradient id="ceramic" x2=".1" y2="1">
+      <stop stop-color="#fff"/><stop offset=".22" stop-color="#bed3df"/><stop offset=".56" stop-color="#eceef5"/>
+      <stop offset=".71" stop-color="#557888"/><stop offset=".91" stop-color="#12313c"/><stop offset="1" stop-color="#219b97"/>
+    </linearGradient>
+    <linearGradient id="ring" x1=".1" y1="0" x2=".8" y2=".7">
+      <stop stop-color="#153645"/><stop offset=".17" stop-color="#c5dce8"/>
+      <stop offset=".4" stop-color="#f2ffff"/><stop offset=".67" stop-color="#546f7b"/>
+      <stop offset=".85" stop-color="#2c4650"/><stop offset="1" stop-color="#96aeb8"/>
+    </linearGradient>
+    <radialGradient id="glint" cx=".36" cy=".21" r=".71">
+      <stop stop-color="#d8fbff"/>
+      <stop offset=".16" stop-color="#527080"/><stop offset=".31" stop-color="#23464d"/>
+      <stop offset=".9" stop-color="#082531"/><stop offset="1" stop-color="#02908d"/>
+    </radialGradient>
+    <radialGradient id="light">
+      <stop stop-color="#fff"/><stop offset=".14" stop-color="#72fae8"/>
+      <stop offset=".28" stop-color="#038883"/><stop offset=".46" stop-color="#062e34"/>
+      <stop offset=".55" stop-color="#185667"/><stop offset=".7" stop-color="#109896"/>
+      <stop offset=".8" stop-color="#37ffe8"/><stop offset=".9" stop-color="#1a6a78"/>
+      <stop offset="1" stop-color="#102932"/>
+    </radialGradient>
+    <radialGradient id="shine"><stop stop-color="#fff"/><stop offset=".35" stop-color="#fff" stop-opacity=".86"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+    <clipPath id="sphere"><circle r="100"/></clipPath>
+    <g id="hoop">
+      <path d="M-150 0A150 120 0 0 0 150 0" stroke="#183540" stroke-width="9"/>
+      <path d="M-150 0A150 120 0 0 0 150 0" stroke="#61fff4" stroke-width="3"/>
+      <path d="M-150 -3A150 120 0 0 0 150 -3" stroke="#103f49" stroke-width="7"/>
+      <path d="M-150 -3A150 120 0 0 0 150 -3" stroke="url(#ring)" stroke-width="6" stroke-dasharray="60 8 134 8 134 8 134"/>
+      <path d="M-150 -3A150 120 0 0 0 150 -3" stroke="#ffb72c" stroke-width="6" stroke-dasharray="0 62 4 138 4 138 4 135"/>
+    </g>
+    <g id="gimbal">
+      <path d="M-123 5A123 73 0 0 0 123 5" stroke="#071f28" stroke-width="18"/>
+      <path d="M-123 9A123 73 0 0 0 123 9" stroke="#31ded0" stroke-width="2"/>
+      <path d="M-123 -3A123 73 0 0 0 123 -3" stroke="#213e4c" stroke-width="16"/>
+      <path d="M-123 -3A123 73 0 0 0 123 -3" stroke="url(#ring)" stroke-width="14" stroke-dasharray="54 8 96 8 100 8 70"/>
+      <path d="M-123 -3A123 73 0 0 0 123 -3" stroke="#ffc438" stroke-width="14" stroke-dasharray="0 56 4 100 4 104 4 70"/>
+    </g>
+  </defs>
+  <g transform="translate(165 165)">
+    <use href="#hoop" transform="rotate(144)"/>
+    <use href="#gimbal" transform="rotate(210)"/>
+    <circle r="100" fill="url(#shell)" stroke="#143443"/>
+    <g clip-path="url(#sphere)" transform="rotate(28)">
+      <path d="M-26 -93L-13 -119M-11 86L-3 112M-8 95L6 91M-9 98L7 94M-4 79L-1 89M17 29L95 31M6 -37L89 -63" stroke="#263947" stroke-width="3"/>
+      <ellipse rx="53" ry="98" fill="none" stroke="#122d3b" stroke-width="24" transform="translate(26 -9)"/>
+      <ellipse rx="53" ry="98" stroke="#42ffe6" stroke-width="3" transform="translate(27 -9)"/>
+      <ellipse rx="53" ry="98" stroke="#1ad0bc" stroke-width="2" transform="translate(34 -9)"/>
+      <ellipse cx="61" cy="-32" rx="15" ry="20" fill="url(#shine)"/>
+    </g>
+    <g transform="translate(-38 -19) rotate(26) scale(.93 1)">
+      <circle r="79" fill="url(#ceramic)" stroke="#143142" stroke-width="2"/>
+      <circle r="72" fill="#112f3a" stroke="#63ffe9" stroke-width="3"/>
+      <circle r="66" stroke="url(#ring)" stroke-width="12" stroke-dasharray="53 6"/>
+      <circle r="65" stroke="#ffc244" stroke-width="3" stroke-dasharray="15 44"/>
+      <circle r="55" stroke="#66e3dc" stroke-width="2"/>
+      <circle r="49" stroke="#c6e4e4" stroke-width="6" stroke-dasharray="3 3"/>
+      <circle r="44" fill="url(#glint)" stroke="#96adbe" stroke-width="2"/>
+      <circle r="39" fill="url(#light)"/>
+      <circle r="33" stroke="#3bfff1" stroke-width="5"/>
+      <circle r="24" stroke="#46e6de" stroke-width="1.6"/>
+      <circle r="15" stroke="#53fcf1" stroke-width="2"/>
+    </g>
+    <use href="#gimbal" transform="rotate(30)"/>
+    <use href="#hoop" transform="rotate(-36)"/>
+  </g>
+</svg>

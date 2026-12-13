@@ -96,12 +96,20 @@
 ============================================================ */
 .theme-switcher {
   position: absolute;
-  min-width: 9.5rem;
-  max-height: calc(100vh - 2rem);
+  min-width: 10rem;
+  max-height: calc(100dvh - 90px);
   overflow-y: auto;
   opacity: 0;
   visibility: hidden;
   transition: opacity 160ms ease, transform 160ms ease, visibility 160ms ease;
+}
+/* 与设置面板保持相同顺序，窄窗口沿用单列。 */
+@media (min-width: 540px) {
+  .theme-switcher {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(8rem, 1fr));
+    column-gap: .35rem;
+  }
 }
 .theme-switcher.is-visible {
   opacity: 1;

@@ -62,6 +62,7 @@ const ThemeSwitcher = (function () {
     }
 
     updateActiveState();
+    document.dispatchEvent(new Event('themechange'));
   };
 
   /**
@@ -135,11 +136,39 @@ const ThemeSwitcher = (function () {
     applyTheme(theme);
   };
 
+  // 三维场景按需启动，所有主题共用一组监听器。切换场景前先释放上一张画布。
+  const scenes = new Map();
+  const registerScene = (theme, start) => scenes.set(theme, start);
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  let activeScene;
+  let stopScene;
+
+  const syncScene = () => {
+    const visible = !document.hidden && !reducedMotion.matches &&
+      !document.body.classList.contains('has-wallpaper');
+    const next = visible ? scenes.get(currentTheme) : undefined;
+    if (next === activeScene) return;
+    stopScene?.();
+    activeScene = next;
+    stopScene = next?.();
+  };
+
+  window.addEventListener('load', () => {
+    // 初始壁纸和主题都就绪后才需要分配 WebGL 上下文。
+    const observer = new MutationObserver(syncScene);
+    observer.observe(document.body, { attributeFilter: ['class'] });
+    document.addEventListener('themechange', syncScene);
+    reducedMotion.addEventListener('change', syncScene);
+    document.addEventListener('visibilitychange', syncScene);
+    syncScene();
+  }, { once: true });
+
   return {
     init,
     getTheme,
     getThemes,
     setTheme,
+    registerScene,
   };
 })();
 

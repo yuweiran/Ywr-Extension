@@ -39,10 +39,9 @@
 }
 
 /* ============================================================
-   主题 1：石墨浅调 slate-light（浅色基础款，同时作为 :root 默认值）
+   跨页面基础色（选项页及弹窗也使用这些默认值）
 ============================================================ */
-:root,
-[data-theme="slate-light"] {
+:root {
   --bg:             #f4f5f7;
   --surface:        #ffffff;
   --surface-raised: #f8f9fb;
@@ -80,7 +79,7 @@
 }
 
 /* ============================================================
-   主题 2：深夜墨色 midnight-ink（深色基础款）
+   普通主题：深夜墨色 midnight-ink（深色基础款）
 ============================================================ */
 [data-theme="midnight-ink"] {
   --bg:             #0d0f14;
@@ -124,85 +123,7 @@
 }
 
 /* ============================================================
-   主题 3：珊瑚×金橙 coral-amber（暖调彩色）
-============================================================ */
-[data-theme="coral-amber"] {
-  --bg:             #faf6f3;
-  --surface:        #ffffff;
-  --surface-raised: #fdf3ee;
-  --text:           #2c1810;
-  --text-secondary: #8c5a44;
-  --primary:        #e85d44;
-  --primary-hover:  #d9482f;
-  --accent:         #f59f00;
-  --border:         #f2dcd2;
-  --border-subtle:  #f7e9e2;
-  --focus-ring:     #e85d44;
-  --shadow-color:   120, 45, 25;
-
-  --bg-deep:        rgba(92, 34, 14, 0.30);
-  --on-image:       #2c1810;
-  --accent-soft:    rgba(232, 93, 68, 0.11);
-
-  --muted:           var(--text-secondary);
-  --borderGrey:      var(--border);
-  --muted-surface:   var(--surface-raised);
-  --greyLight-1:     var(--surface-raised);
-  --greyLight-2:     rgba(var(--shadow-color), 0.08);
-  --greyLight-3:     var(--border);
-  --greyDark:        var(--text-secondary);
-  --white:           var(--surface);
-  --black:           var(--text);
-  --deep-dark:       var(--bg);
-  --shadow-1:        var(--shadow-md);
-  --shadow-2:        var(--shadow-lg);
-  --inset-subtle:    inset 0.1rem 0.1rem 0.25rem rgba(var(--shadow-color), 0.08);
-  --inset-highlight: inset -0.1rem -0.1rem 0.25rem rgba(255,255,255,0.9);
-  --primary-light:   var(--primary-hover);
-  --primary-dark:    var(--primary);
-}
-
-/* ============================================================
-   主题 4：靛蓝×薄荷 indigo-mint（冷调彩色）
-============================================================ */
-[data-theme="indigo-mint"] {
-  --bg:             #f2f5fc;
-  --surface:        #ffffff;
-  --surface-raised: #f7f9fe;
-  --text:           #172144;
-  --text-secondary: #566594;
-  --primary:        #3b5bdb;
-  --primary-hover:  #304bc2;
-  --accent:         #12b886;
-  --border:         #d8e1f8;
-  --border-subtle:  #e6ecfc;
-  --focus-ring:     #3b5bdb;
-  --shadow-color:   30, 50, 130;
-
-  --bg-deep:        rgba(20, 33, 90, 0.32);
-  --on-image:       #101a45;
-  --accent-soft:    rgba(59, 91, 219, 0.10);
-
-  --muted:           var(--text-secondary);
-  --borderGrey:      var(--border);
-  --muted-surface:   var(--surface-raised);
-  --greyLight-1:     var(--surface-raised);
-  --greyLight-2:     rgba(var(--shadow-color), 0.08);
-  --greyLight-3:     var(--border);
-  --greyDark:        var(--text-secondary);
-  --white:           var(--surface);
-  --black:           var(--text);
-  --deep-dark:       var(--bg);
-  --shadow-1:        var(--shadow-md);
-  --shadow-2:        var(--shadow-lg);
-  --inset-subtle:    inset 0.1rem 0.1rem 0.25rem rgba(var(--shadow-color), 0.08);
-  --inset-highlight: inset -0.1rem -0.1rem 0.25rem rgba(255,255,255,0.9);
-  --primary-light:   var(--primary-hover);
-  --primary-dark:    var(--primary);
-}
-
-/* ============================================================
-   主题 5：紫罗兰×柠黄 violet-amber（分裂互补色）
+   普通主题：紫罗兰柠黄 violet-amber（分裂互补色）
 ============================================================ */
 [data-theme="violet-amber"] {
   --bg:             #f6f4fc;
@@ -221,45 +142,6 @@
   --bg-deep:        rgba(42, 12, 82, 0.32);
   --on-image:       #1c0838;
   --accent-soft:    rgba(109, 40, 217, 0.10);
-
-  --muted:           var(--text-secondary);
-  --borderGrey:      var(--border);
-  --muted-surface:   var(--surface-raised);
-  --greyLight-1:     var(--surface-raised);
-  --greyLight-2:     rgba(var(--shadow-color), 0.08);
-  --greyLight-3:     var(--border);
-  --greyDark:        var(--text-secondary);
-  --white:           var(--surface);
-  --black:           var(--text);
-  --deep-dark:       var(--bg);
-  --shadow-1:        var(--shadow-md);
-  --shadow-2:        var(--shadow-lg);
-  --inset-subtle:    inset 0.1rem 0.1rem 0.25rem rgba(var(--shadow-color), 0.08);
-  --inset-highlight: inset -0.1rem -0.1rem 0.25rem rgba(255,255,255,0.9);
-  --primary-light:   var(--primary-hover);
-  --primary-dark:    var(--primary);
-}
-
-/* ============================================================
-   主题 6：玫红×天蓝 rose-sky（分裂互补色）
-============================================================ */
-[data-theme="rose-sky"] {
-  --bg:             #fbf4f8;
-  --surface:        #ffffff;
-  --surface-raised: #faedf4;
-  --text:           #3d1227;
-  --text-secondary: #8c4f6e;
-  --primary:        #d61f69;
-  --primary-hover:  #b91859;
-  --accent:         #0ea5e9;
-  --border:         #f1d4e3;
-  --border-subtle:  #f7e5ef;
-  --focus-ring:     #d61f69;
-  --shadow-color:   131, 24, 67;
-
-  --bg-deep:        rgba(84, 8, 45, 0.30);
-  --on-image:       #380621;
-  --accent-soft:    rgba(214, 31, 105, 0.10);
 
   --muted:           var(--text-secondary);
   --borderGrey:      var(--border);

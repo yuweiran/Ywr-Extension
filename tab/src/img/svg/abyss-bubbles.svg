@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="540" height="380" viewBox="0 0 540 380">
+ <defs>
+  <radialGradient id="skin" cx=".48" cy=".42" r=".64">
+   <stop stop-color="#c2fbff" stop-opacity="0"/><stop offset=".56" stop-color="#70efff" stop-opacity=".07"/>
+   <stop offset=".76" stop-color="#96ebff" stop-opacity=".6"/><stop offset="1" stop-color="#86ccff" stop-opacity="0"/>
+  </radialGradient>
+  <g id="bubble">
+   <circle r="8" fill="url(#skin)" stroke="#b8f6ff" stroke-opacity=".4" stroke-width=".7"/>
+   <path d="M-5 -3 Q-3 -6 -1 -6" fill="none" stroke="white" stroke-width="2" stroke-linecap="round"/>
+   <circle cx="3" cy="5" r="1" fill="#e0ffff"/>
+  </g>
+ </defs>
+ <use href="#bubble" transform="translate(43 120) scale(.6)"/><use href="#bubble" transform="translate(61 155) scale(.28)"/>
+ <use href="#bubble" transform="translate(218 283) scale(.35)"/><use href="#bubble" transform="translate(225 310) scale(.17)"/>
+ <use href="#bubble" transform="translate(130 49) scale(.23)"/><use href="#bubble" transform="translate(280 130) scale(.45)"/>
+ <use href="#bubble" transform="translate(444 54) scale(.95)"/><use href="#bubble" transform="translate(431 92) scale(.43)"/>
+ <use href="#bubble" transform="translate(456 115) scale(.28)"/><use href="#bubble" transform="translate(341 354) scale(.3)"/>
+ <use href="#bubble" transform="translate(493 270) scale(.4)"/><use href="#bubble" transform="translate(95 324) scale(.7)"/>
+ <path stroke="#cdffff" stroke-width="2.1" stroke-linecap="round" opacity=".65" d="M49 211h.1M135 149h.1M63 75h.1M105 300h.1M408 43h.1M160 337h.1M348 347h.1M354 156h.1M215 97h.1M503 359h.1M191 231h.1M299 218h.1M415 234h.1M274 36h.1M481 265h.1"/>
+</svg>

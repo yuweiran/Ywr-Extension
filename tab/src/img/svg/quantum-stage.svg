@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" fill="none">
+  <defs>
+    <linearGradient id="titanium">
+      <stop stop-color="#99adb3"/>
+      <stop offset=".1" stop-color="#e1eaef"/>
+      <stop offset=".22" stop-color="#f7fdff"/>
+      <stop offset=".35" stop-color="#b7d3d9"/>
+      <stop offset=".58" stop-color="#68919c"/>
+      <stop offset=".78" stop-color="#466472"/>
+      <stop offset=".9" stop-color="#344858"/>
+      <stop offset="1" stop-color="#8ea6ad"/>
+    </linearGradient>
+    <linearGradient id="top" x2=".24" y2="1">
+      <stop stop-color="#b6cad3"/><stop offset="1" stop-color="#f6ffff"/>
+    </linearGradient>
+    <linearGradient id="field" x2="0" y2="1">
+      <stop stop-color="#14dbcc" stop-opacity="0"/>
+      <stop offset="1" stop-color="#44f4e4" stop-opacity=".68"/>
+    </linearGradient>
+    <radialGradient id="halo">
+      <stop stop-color="#59f7e0"/><stop offset="1" stop-color="#7af0f3" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="shadow">
+      <stop stop-color="#274655"/><stop offset="1" stop-color="#17505f" stop-opacity="0"/>
+    </radialGradient>
+    <path id="cross" d="M-5 0H5M0-5V5"/>
+    <g id="rail">
+      <path d="M0 -191v-13M0 -164v-6M0 -183v-3" stroke="#418a94" stroke-width="2"/>
+      <path d="M-5 -179H5L0 -174Z" fill="#1c9e9b"/>
+    </g>
+  </defs>
+  <!-- 标定刻度 -->
+  <g transform="translate(250 250)" stroke="#6b9ba7">
+    <circle r="183" stroke-opacity=".32"/>
+    <circle r="192" stroke-opacity=".5" stroke-dasharray="1 5" stroke-width="5"/>
+    <circle r="198" stroke-opacity=".54" stroke-dasharray="102 215 218 165 138 90 76 267"/>
+    <use href="#rail"/>
+    <use href="#rail" transform="rotate(90)"/>
+    <use href="#rail" transform="rotate(-90)"/>
+    <path d="M-178 -36H-196L-224 -64H-250M154 95H216L246 65H250M168 -79H190L208 -97H250" stroke-opacity=".7"/>
+    <use href="#cross" x="-204" y="-115"/><use href="#cross" x="198" y="-132"/>
+    <use href="#cross" x="-201" y="87"/>
+    <g fill="#fff" stroke-width="1.4">
+      <circle cx="-225" cy="-64" r="3.3"/>
+      <circle cx="216" cy="95" r="3.3"/>
+      <circle cx="208" cy="-97" r="3.3"/>
+    </g>
+  </g>
+  <g transform="translate(250 395)">
+    <ellipse cy="20" rx="209" ry="27" fill="url(#shadow)" opacity=".58"/>
+    <ellipse rx="218" ry="30" stroke="#78adb4" stroke-width="1.5" stroke-opacity=".56"/>
+    <ellipse rx="184" ry="25" stroke="#42959f" stroke-width="2" stroke-dasharray="1 6" opacity=".72"/>
+    <path d="M-145 0V10A145 19 0 0 0 145 10V0" fill="url(#titanium)"/>
+    <ellipse rx="145" ry="19" fill="url(#top)" stroke="#ffffff" stroke-width="1.4"/>
+    <path d="M-125 -6V0A125 15 0 0 0 125 0V-6" fill="#163a45"/>
+    <path d="M-119 -2A119 15 0 0 0 119 -2" stroke="#5cffe8" stroke-width="2" stroke-dasharray="43 3 28 7"/>
+    <ellipse cy="-6" rx="125" ry="15" fill="#89a3ae" stroke="#f5ffff" stroke-width="1.6"/>
+    <ellipse cy="-6" rx="111" ry="14" fill="#304b59"/>
+    <ellipse cy="-6" rx="99" ry="11" stroke="#adfff1" stroke-width="2"/>
+    <ellipse cy="-6" rx="112" ry="14" fill="url(#halo)"/>
+    <path d="M-87 -6L-109 -114H109L87 -6A87 9 0 0 1-87 -6" fill="url(#field)"/>
+    <path d="M-64 -3V-107M-42 0V-78M-26 1V-57M64 -6V-104M43 0V-110M21 1V-85" stroke="url(#field)" stroke-width="1.6"/>
+  </g>
+</svg>

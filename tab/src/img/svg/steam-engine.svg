@@ -1,0 +1,178 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="230" height="146" viewBox="0 0 230 146" fill="none">
+  <defs>
+    <radialGradient id="steam" cx=".5" cy="1" r=".94">
+      <stop stop-color="#8a6d63" stop-opacity=".19"/>
+      <stop offset=".64" stop-color="#f6cda1" stop-opacity=".65"/>
+      <stop offset="1" stop-color="#ffeed5" stop-opacity=".88"/>
+    </radialGradient>
+    <radialGradient id="mist">
+      <stop stop-color="#fff3cb" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#e3c29d" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="lamp">
+      <stop stop-color="#fffde4"/>
+      <stop offset=".26" stop-color="#ffe685" stop-opacity=".91"/>
+      <stop offset=".55" stop-color="#ffae46" stop-opacity=".5"/>
+      <stop offset="1" stop-color="#ff7d16" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="brass">
+      <stop stop-color="#733609"/>
+      <stop offset=".18" stop-color="#ffbe52"/>
+      <stop offset=".32" stop-color="#fff3ad"/>
+      <stop offset=".52" stop-color="#c8822b"/>
+      <stop offset=".8" stop-color="#874207"/>
+      <stop offset="1" stop-color="#ffc275"/>
+    </linearGradient>
+    <linearGradient id="gold" x2=".08" y2="1">
+      <stop stop-color="#f9a440"/>
+      <stop offset=".2" stop-color="#ffe493"/>
+      <stop offset=".38" stop-color="#ba690e"/>
+      <stop offset=".6" stop-color="#e39739"/>
+      <stop offset=".88" stop-color="#753105"/>
+      <stop offset="1" stop-color="#eaa458"/>
+    </linearGradient>
+    <linearGradient id="iron" x2=".18" y2="1">
+      <stop stop-color="#c2b895"/>
+      <stop offset=".19" stop-color="#635c53"/>
+      <stop offset=".38" stop-color="#302c2b"/>
+      <stop offset=".8" stop-color="#110f12"/>
+      <stop offset="1" stop-color="#645044"/>
+    </linearGradient>
+    <linearGradient id="enamel" x2="0" y2="1">
+      <stop stop-color="#297264"/>
+      <stop offset=".17" stop-color="#61a58c"/>
+      <stop offset=".32" stop-color="#1d745f"/>
+      <stop offset=".65" stop-color="#094635"/>
+      <stop offset=".9" stop-color="#05221c"/>
+      <stop offset="1" stop-color="#2c5844"/>
+    </linearGradient>
+    <linearGradient id="ruby" x2="0" y2="1">
+      <stop stop-color="#fc7651"/>
+      <stop offset=".24" stop-color="#c8351b"/>
+      <stop offset=".73" stop-color="#721c11"/>
+      <stop offset="1" stop-color="#3b150f"/>
+    </linearGradient>
+    <linearGradient id="pane" x2=".3" y2="1">
+      <stop stop-color="#c55613"/>
+      <stop offset=".46" stop-color="#ffbd48"/>
+      <stop offset="1" stop-color="#fff6ba"/>
+    </linearGradient>
+    <radialGradient id="steel" cx=".34" cy=".2" r=".82">
+      <stop stop-color="#8e8070"/>
+      <stop offset=".4" stop-color="#4d4237"/>
+      <stop offset=".75" stop-color="#191518"/>
+      <stop offset="1" stop-color="#383233"/>
+    </radialGradient>
+    <g id="wheel" transform="scale(.91 1)">
+      <circle cx="2" r="18" fill="#120e0d"/>
+      <circle r="17.5" fill="#171315" stroke="url(#iron)" stroke-width="2"/>
+      <circle r="15" stroke="url(#ruby)" stroke-width="3"/>
+      <path d="M-15 0H15M0-15V15M-12-8 12 8M12-8-12 8M-8-12 8 12M8-12-8 12" stroke="#bd3825" stroke-width="2.25"/>
+      <circle r="16.5" stroke="#ffca7e" stroke-width=".8"/>
+      <circle r="5.5" fill="url(#ruby)" stroke="#df784e"/>
+      <circle r="3" fill="url(#gold)" stroke="#2a160e"/>
+    </g>
+    <g id="window">
+      <path d="M0 19V6A6 6 0 0 1 12 6V19Z" fill="url(#pane)" stroke="#401908" stroke-width="2.5"/>
+      <path d="M-1 20V6A7 7 0 0 1 13 6V20ZM0 7H12M6 0V19" stroke="#e69e47" stroke-width="1.2"/>
+      <path d="M1 11 4 8V11L1 14Z" fill="#fff9e2"/>
+    </g>
+    <g id="band">
+      <path d="M0 0C-13 6-15 32-8 40H-2C-9 29-7 5 6 0Z" fill="url(#gold)" stroke="#6e390b" stroke-width=".7"/>
+      <path d="M0 1Q-7 5-9 18" stroke="#ffef99" stroke-width="1.4"/>
+    </g>
+    <g id="dome">
+      <path d="M-10 0V-12A10 9 0 0 1 10-12V0Z" fill="url(#brass)" stroke="#6e3d21"/>
+      <ellipse cy="-3" rx="12" ry="3.4" fill="url(#gold)" stroke="#825226"/>
+      <path d="M-9-13Q0-10 9-13" stroke="#694220" stroke-width="1.4"/>
+      <ellipse cy="-20" rx="5" ry="2" fill="url(#brass)" stroke="#774b2c"/>
+    </g>
+  </defs>
+  <!-- Steam curling backwards over the cab. -->
+  <path d="M140 34Q142 28 130 26C121 25 125 18 113 21S98 25 94 20Q86 25 78 18C67 20 61 13 68 9Q77 4 87 11C96 1 108 6 110 10Q126 6 130 14 148 12 145 34Z" fill="url(#steam)"/>
+  <path d="M142 30Q140 19 130 20T114 16Q105 11 98 16C80 22 82 8 96 12" stroke="#fff2d0" stroke-width="2.8" opacity=".58" stroke-linecap="round"/>
+  <path d="M77 17Q73 24 65 20T53 18Q53 10 61 11 66 5 78 13" fill="url(#steam)" opacity=".61"/>
+  <ellipse cx="66" cy="16" rx="31" ry="11" fill="url(#mist)" opacity=".48"/>
+  <ellipse cx="84" cy="23" rx="16" ry="7" fill="url(#mist)" opacity=".43"/>
+  <ellipse cx="113" cy="126" rx="104" ry="8" fill="#110e0b" opacity=".58" transform="rotate(5 113 126)"/>
+  <g transform="translate(7 5) skewY(5)">
+    <!-- Rail, underframe and angled pilot. -->
+    <path d="M10 112H173L195 103H32Z" fill="#291917" stroke="#634129"/>
+    <path d="M14 113H179M32 105H199" stroke="#a17348" stroke-width="2.3"/>
+    <path d="M24 87H172V98H24Z" fill="url(#iron)" stroke="#0f0e0d"/>
+    <path d="M158 89 180 81 201 100 170 111 157 101Z" fill="url(#ruby)" stroke="#e0793e" stroke-width="1.2"/>
+    <path d="M162 90 172 108M166 88 178 106M170 87 183 104M174 86 189 102M178 84 195 100" stroke="#281011" stroke-width="2.7"/>
+    <path d="M170 109 200 99" stroke="#ffb160" stroke-width="2"/>
+    <use href="#wheel" transform="translate(150 101) scale(.62)"/>
+    <use href="#wheel" transform="translate(43 95)"/>
+    <use href="#wheel" transform="translate(79 95)"/>
+    <use href="#wheel" transform="translate(115 95)"/>
+    <!-- Green cab with glowing arched windows. -->
+    <path d="M26 29H68V82H26Z" fill="url(#enamel)" stroke="#c98743" stroke-width="1.15"/>
+    <path d="M68 29 84 24V74L68 82Z" fill="#0d382c" stroke="#92602c"/>
+    <path d="M72 48V33Q79 23 81 30V45Z" fill="url(#pane)" stroke="#a26526" stroke-width="1.5"/>
+    <path d="M20 26 32 21H80Q88 21 89 27L72 33 19 32Z" fill="url(#iron)" stroke="#b68043"/>
+    <path d="M20 27H72L87 23M21 32H72L89 27" stroke="#f0ad58" stroke-width="1.5"/>
+    <use href="#window" x="31" y="37"/>
+    <use href="#window" x="50" y="37"/>
+    <ellipse cx="46" cy="50" rx="29" ry="17" fill="url(#lamp)" opacity=".23"/>
+    <path d="M29 61H64V75H29Z" stroke="#cd8e44" stroke-width=".9"/>
+    <path d="M33 68H61M47 63 52 68 47 73 42 68Z" stroke="#ebac59" fill="#894326" stroke-width="1.2"/>
+    <path d="M20 81H30M19 87H26M19 93H25" stroke="#db9448" stroke-width="2.5"/>
+    <path d="M20 81V94" stroke="#875c40" stroke-width="1.8"/>
+    <!-- Cylindrical boiler and brass fittings. -->
+    <use href="#dome" transform="translate(89 41)"/>
+    <use href="#dome" transform="translate(111 40) scale(.7)"/>
+    <path d="M127 44 126 32 121 24V18H149V24L144 32 143 44Z" fill="url(#iron)" stroke="#d08d3d"/>
+    <path d="M119 16H151V23H119ZM124 29H146V33H124ZM122 39H147V44H122Z" fill="url(#gold)" stroke="#835028" stroke-width=".7"/>
+    <ellipse cx="135" cy="16" rx="16" ry="3.3" fill="#1c1613" stroke="#ffcb77" stroke-width="1.6"/>
+    <path d="M79 39H154V84H76Q60 60 79 39Z" fill="url(#enamel)" stroke="#8c643b"/>
+    <path d="M80 45H144M73 73H140" stroke="#8ee7bc" stroke-width=".9" opacity=".77"/>
+    <use href="#band" x="84" y="39"/>
+    <use href="#band" x="107" y="39"/>
+    <use href="#band" x="131" y="39"/>
+    <path d="M73 67H125Q133 67 133 74V79" stroke="#462416" stroke-width="4"/>
+    <path d="M72 66H125Q134 66 134 74V78" stroke="#e2a448" stroke-width="2"/>
+    <path d="M70 55H144" stroke="#34261b" stroke-width="3.5"/>
+    <path d="M70 54H145" stroke="#ffd079" stroke-width="1.7"/>
+    <path d="M79 54H127" stroke="#542e14" stroke-width="4.8" stroke-linecap="round" stroke-dasharray=".1 23.9"/>
+    <path d="M79 53H127" stroke="#ffe092" stroke-width="3.2" stroke-linecap="round" stroke-dasharray=".1 23.9"/>
+    <path d="M24 78H154V82H24Z" fill="url(#ruby)" stroke="#f8ad4c" stroke-width=".9"/>
+    <!-- Riveted smokebox and headlamp. -->
+    <path d="M149 38H157V85H143C122 85 124 38 149 38Z" fill="url(#iron)" stroke="#9a6e42"/>
+    <g transform="translate(154 61) scale(.9 1)">
+      <circle r="24" fill="url(#gold)" stroke="#fab451"/>
+      <circle r="21" fill="url(#steel)" stroke="#382315" stroke-width="1.6"/>
+      <circle r="18.5" stroke="#fac66c" stroke-dasharray=".3 6.16" stroke-width="1.8" stroke-linecap="round"/>
+      <circle r="15" stroke="#c08f57" stroke-width="1.3"/>
+      <path d="M-14 0H14M0-14V14M-10 10 10-10M-10-10 10 10" stroke="#b58543" stroke-width="1.9"/>
+      <circle r="8.2" fill="url(#brass)" stroke="#5f3415" stroke-width="1.4"/>
+      <circle r="5.6" fill="url(#ruby)" stroke="#ffd679" stroke-width=".9"/>
+      <circle r="2.1" fill="#ffe18f"/>
+    </g>
+    <path d="M147 39V31Q148 23 158 25L163 29V40Z" fill="url(#brass)" stroke="#824b17"/>
+    <circle cx="159" cy="32" r="8.6" fill="url(#iron)" stroke="#ffc367" stroke-width="1.5"/>
+    <circle cx="161" cy="32" r="19" fill="url(#lamp)"/>
+    <circle cx="160" cy="32" r="5.4" fill="#fffed8"/>
+    <path d="M144 84 178 76 183 81 149 89Z" fill="#f4ac4d"/>
+    <path d="M149 89 183 81V88L149 96Z" fill="url(#ruby)" stroke="#ff9a48"/>
+    <circle cx="155" cy="92" r="4" fill="url(#steel)" stroke="#ffb85b"/>
+    <circle cx="180" cy="86" r="4" fill="url(#steel)" stroke="#ffb85b"/>
+    <!-- Drive rods. -->
+    <path d="M40 101H112L143 87" stroke="#1f1513" stroke-width="6" stroke-linecap="round"/>
+    <path d="M40 100H112L143 86" stroke="#cf9956" stroke-width="3" stroke-linecap="round"/>
+    <path d="M40 99H112L143 85" stroke="#ffe3a2" stroke-width="1"/>
+    <path d="M40 100H113" stroke="#f6d38e" stroke-width="5.5" stroke-linecap="round" stroke-dasharray=".1 36"/>
+    <path d="M40 100H113" stroke="#7c451c" stroke-width="2.7" stroke-linecap="round" stroke-dasharray=".1 36"/>
+    <rect x="128" y="81" width="20" height="12" rx="3" fill="url(#gold)" stroke="#74411d"/>
+    <path d="M131 82V92M144 82V92" stroke="#4f2b13" stroke-width="1.7"/>
+  </g>
+  <ellipse cx="53" cy="116" rx="37" ry="7" fill="url(#mist)" opacity=".32"/>
+  <ellipse cx="29" cy="112" rx="20" ry="7" fill="url(#mist)" opacity=".39"/>
+  <g fill="#ffc164">
+    <circle cx="33" cy="22" r="1.4"/><circle cx="56" cy="20" r=".9"/>
+    <circle cx="176" cy="21" r="1.45"/><circle cx="196" cy="63" r=".85"/>
+    <circle cx="200" cy="45" r="1.1"/><circle cx="207" cy="84" r="1.4"/>
+    <circle cx="20" cy="68" r="1.1"/>
+  </g>
+</svg>

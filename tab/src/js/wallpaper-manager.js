@@ -112,17 +112,23 @@ const WallpaperManager = (function () {
     return null;
   };
 
+  // 仅暂停渐变的显示，保留原色值和收藏状态，切回普通配色时直接恢复。
+  const isGradientPaused = () =>
+    config?.current?.kind === "gradient" && document.documentElement.classList.contains("scene-theme");
+
   const applyBackground = async () => {
     if (!config) return; // init() 前（config 仍为 null）安全跳过
     ensureBackgroundLayer();
-    const css = await itemToCss(config.current);
-    const isImage = config.current && config.current.kind === "online";
+    const item = config.current;
+    const css = await itemToCss(item);
+    if (item !== config.current) return;
+    const isImage = item?.kind === "online";
     const view = config.view || { opacity: 0.15, blur: 0, panelOpacity: 0.5, panelBlur: 8 };
     // 内容区(右栏/中间收藏容器)玻璃参数 -> CSS 变量（仅在 has-wallpaper 时被 CSS 使用）
     const root = document.documentElement.style;
     root.setProperty("--panel-glass-opacity", String(view.panelOpacity ?? 0.5));
     root.setProperty("--panel-glass-blur", (view.panelBlur ?? 0) + "px");
-    if (css) {
+    if (css && !isGradientPaused()) {
       bgEl.style.backgroundImage = css;
       // 模糊时轻微放大背景层：避免 filter:blur 在元素边缘外采样透明而产生白边/晕边
       bgEl.style.transform = view.blur > 0 ? "scale(1.06)" : "none";
@@ -184,6 +190,20 @@ const WallpaperManager = (function () {
     return { kind: "gradient", css };
   };
 
+  /** 本地壁纸最长边 1920px，逐步降低 JPEG 质量直至满足存储限制。 */
+  const compressImage = (img) => {
+    const scale = Math.min(1, 1920 / Math.max(img.naturalWidth, img.naturalHeight));
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.max(1, Math.round(img.naturalWidth * scale));
+    canvas.height = Math.max(1, Math.round(img.naturalHeight * scale));
+    canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+    for (const quality of [0.85, 0.6, 0.4, 0.2]) {
+      const data = canvas.toDataURL("image/jpeg", quality);
+      if (data.length * 0.75 <= MAX_UPLOAD_BYTES) return data;
+    }
+    throw new Error("图片过大（>1MB），请压缩后重试");
+  };
+
   /** 本地上传（压缩后入 IDB 并设为当前；不记录列表） */
   const uploadLocal = (file) =>
     new Promise((resolve, reject) => {
@@ -196,12 +216,7 @@ const WallpaperManager = (function () {
         const img = new Image();
         img.onload = async () => {
           try {
-            const data = await compressImage(img);
-            const bytes = data.length * 0.75;
-            if (bytes > MAX_UPLOAD_BYTES) {
-              reject(new Error("图片过大（>1MB），请压缩后重试"));
-              return;
-            }
+            const data = compressImage(img);
             const row = await dbAddWallpaper({ type: "local", data });
             await setCurrentItem({ kind: "local", dataId: row.id, label: file.name });
             resolve({ kind: "local", dataId: row.id, label: file.name });
@@ -308,7 +323,11 @@ const WallpaperManager = (function () {
   const getCurrentInfo = () => {
     if (!config || !config.current) return null;
     const c = config.current;
-    return { kind: c.kind, label: itemLabel(c), icon: kindIcon(c.kind), isFav: isCurrentFavorite() };
+    return {
+      kind: c.kind, label: itemLabel(c), icon: kindIcon(c.kind), isFav: isCurrentFavorite(),
+      gradient: c.kind === "gradient" ? c.css : null,
+      paused: isGradientPaused(),
+    };
   };
 
   /* ---------- 每日轮换 / 视图 ---------- */
@@ -404,6 +423,9 @@ const WallpaperManager = (function () {
     await loadConfig();
     await migrateLegacy();
     ensureBackgroundLayer();
+    document.addEventListener("themechange", () => {
+      if (config.current?.kind === "gradient") applyBackground();
+    });
     await applyBackground();
     // 响应 SW 广播：每日轮换 / 状态变化
     chrome.runtime.onMessage.addListener((message) => {

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
+ <defs>
+  <linearGradient id="water" x2=".4" y2="1"><stop stop-color="#d7fffe"/><stop offset=".5" stop-color="#54edf3"/><stop offset="1" stop-color="#007bb5"/></linearGradient>
+  <radialGradient id="sea" cx=".3" cy=".2" r=".9"><stop stop-color="#1386b3"/><stop offset="1" stop-color="#002448"/></radialGradient>
+ </defs>
+ <circle cx="24" cy="24" r="22" fill="url(#sea)" stroke="#a7faff" stroke-width="1.6"/>
+ <path d="M7 27Q9 13 24 11Q37 10 40 24C37 20 31 20 27 23Q31 15 37 20C26 7 16 31 7 27Z" fill="url(#water)"/>
+ <path d="M6 29C16 32 24 18 33 15Q23 19 21 27Q21 32 31 31L35 27Q38 27 39 29L44 28Q39 39 29 41Q13 42 6 29Z" fill="url(#water)"/>
+ <path d="M14 33Q20 37 29 36Q19 40 14 33" fill="#86ffff"/>
+ <circle cx="31" cy="8" r="2.6" fill="#fffbff"/><circle cx="38" cy="13" r="1.4" fill="#fff"/>
+</svg>

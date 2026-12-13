@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="230" height="146" viewBox="0 0 230 146" fill="none">
+  <defs>
+    <radialGradient id="halo">
+      <stop stop-color="#51cff9" stop-opacity=".58"/>
+      <stop offset="1" stop-color="#0787d7" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sky" x2=".2" y2="1">
+      <stop stop-color="#080e39"/>
+      <stop offset=".37" stop-color="#153370"/>
+      <stop offset=".63" stop-color="#7069c9"/>
+      <stop offset="1" stop-color="#d5eeff"/>
+    </linearGradient>
+    <linearGradient id="lights" x2=".15" y2=".94">
+      <stop stop-color="#22aaee" stop-opacity="0"/>
+      <stop offset=".48" stop-color="#28ceef" stop-opacity=".34"/>
+      <stop offset=".83" stop-color="#47f8c5" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#a4ffdb"/>
+    </linearGradient>
+    <radialGradient id="edge" cx=".49" cy=".44" r=".56">
+      <stop offset=".65" stop-color="#4697dd" stop-opacity="0"/>
+      <stop offset=".8" stop-color="#2478bf" stop-opacity=".25"/>
+      <stop offset=".88" stop-color="#12285b" stop-opacity=".68"/>
+      <stop offset=".94" stop-color="#62caff" stop-opacity=".58"/>
+      <stop offset="1" stop-color="#c0ffff" stop-opacity=".95"/>
+    </radialGradient>
+    <linearGradient id="shine" x2=".25" y2="1">
+      <stop stop-color="#efffff" stop-opacity=".94"/>
+      <stop offset=".5" stop-color="#cbf9ff" stop-opacity=".32"/>
+      <stop offset="1" stop-color="#adc2ff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="snow" x2=".27" y2="1">
+      <stop stop-color="#faffff"/>
+      <stop offset=".44" stop-color="#dff8ff"/>
+      <stop offset=".9" stop-color="#6898d6"/>
+      <stop offset="1" stop-color="#2764a2"/>
+    </linearGradient>
+    <radialGradient id="hearth">
+      <stop stop-color="#fffa9d"/>
+      <stop offset=".34" stop-color="#ffc745" stop-opacity=".93"/>
+      <stop offset=".75" stop-color="#ff943e" stop-opacity=".42"/>
+      <stop offset="1" stop-color="#ff6300" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="wood">
+      <stop stop-color="#361a23"/>
+      <stop offset=".15" stop-color="#8c4231"/>
+      <stop offset=".28" stop-color="#c47a4d"/>
+      <stop offset=".52" stop-color="#84412e"/>
+      <stop offset=".84" stop-color="#441d1f"/>
+      <stop offset="1" stop-color="#974e38"/>
+    </linearGradient>
+    <linearGradient id="brass">
+      <stop stop-color="#874d33"/>
+      <stop offset=".16" stop-color="#f8c874"/>
+      <stop offset=".3" stop-color="#ffedaf"/>
+      <stop offset=".55" stop-color="#cc8d40"/>
+      <stop offset=".73" stop-color="#97532a"/>
+      <stop offset="1" stop-color="#ffd982"/>
+    </linearGradient>
+    <clipPath id="globe"><circle cx="115" cy="63" r="57"/></clipPath>
+    <path id="spark" d="M0-8Q.75-.75 5 0 .75.75 0 8-.75.75-5 0-.75-.75 0-8"/>
+    <path id="ray" d="M0-8V8M-2-6 0-4 2-6M-2 6 0 4 2 6"/>
+    <g id="flake" stroke="currentColor" stroke-width="1.15" stroke-linecap="round">
+      <use href="#ray"/>
+      <use href="#ray" transform="rotate(60)"/>
+      <use href="#ray" transform="rotate(120)"/>
+    </g>
+    <g id="pine">
+      <path d="M-1 1V-5L-9-4-5-11-7-10-4-17-6-16-2-24-4-23 0-35 4-23 2-24 6-16 4-17 7-10 5-11 9-4 1-5V1Z" fill="#043457"/>
+      <path d="M0-35 3-26 0-29-3-26ZM0-24 5-18 1-20-5-17ZM0-17 6-12 1-13-7-11ZM0-10 8-5 1-7-9-5Z" fill="url(#snow)"/>
+    </g>
+  </defs>
+  <ellipse cx="115" cy="71" rx="99" ry="71" fill="url(#halo)" opacity=".6"/>
+  <ellipse cx="115" cy="136" rx="74" ry="9" fill="url(#halo)"/>
+  <ellipse cx="115" cy="132" rx="55" ry="7" fill="#080e27" opacity=".74"/>
+  <g clip-path="url(#globe)">
+    <circle cx="115" cy="63" r="57" fill="url(#sky)"/>
+    <!-- Diaphanous bands of auroral light. -->
+    <path d="M55 18H125L114 42Q90 35 78 48T55 52Z" fill="url(#lights)" opacity=".7"/>
+    <path d="M61 5H176V44C143 24 133 55 115 49S86 27 57 48Z" fill="url(#lights)"/>
+    <path d="M64 43C92 31 100 53 121 50S143 27 170 42" stroke="#99ffdb" stroke-width="1.2"/>
+    <path d="M97 16 101 40 103 24 106 44 109 20 112 46 116 18 117 49 121 20 122 47 129 12 127 45 133 23 130 43 149 20 135 41 166 25 157 40" fill="url(#lights)" opacity=".34"/>
+    <path d="M122 51Q140 27 175 42L173 57Q154 32 122 51" fill="url(#lights)" opacity=".72"/>
+    <!-- Snowy ridge and firs. -->
+    <path d="M58 70 80 48 87 56 99 52 128 70 147 45 163 64 173 58V90H58Z" fill="#44569b"/>
+    <path d="M72 56 80 48 87 56 80 53 80 57 78 54ZM129 69 147 45 163 64 150 54 151 60 145 53Z" fill="#b4dbfb"/>
+    <path d="M58 78Q116 64 171 80V118H58Z" fill="url(#snow)"/>
+    <use href="#pine" transform="translate(94 75) scale(.64)"/>
+    <use href="#pine" transform="translate(141 78) scale(.76)"/>
+    <use href="#pine" transform="translate(83 81) scale(1.12)"/>
+    <use href="#pine" transform="translate(151 86) scale(1.18)"/>
+    <path d="M54 87Q105 73 173 84V120H54Z" fill="url(#snow)"/>
+    <!-- Warm timber cottage. -->
+    <path d="M96 73 108 59 135 71V87L97 85Z" fill="#5b2423"/>
+    <path d="M96 73 108 59 120 72V87L96 85Z" fill="#a14521"/>
+    <path d="M97 77 119 79M97 81 119 83M121 78 135 77M121 82 135 81" stroke="#411927"/>
+    <path d="M126 60V52H132V63Z" fill="#923f23" stroke="#452033"/>
+    <path d="M127 54V60" stroke="#f2ac65" stroke-width="1.6"/>
+    <path d="M125 52H133" stroke="#f6fbff" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M129 50Q136 46 131 42T135 34" stroke="url(#shine)" stroke-width="3" stroke-linecap="round"/>
+    <path d="M91 75 108 57 127 58 141 74 120 76 108 63 96 77Z" fill="#41182c"/>
+    <path d="M92 73 108 55 127 56 141 71 120 73 108 60 95 75Z" fill="url(#snow)" stroke="#f3ffff" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="M119 59 123 59 127 65M124 58 130 66" stroke="#8dc3e4" stroke-width=".75"/>
+    <path d="M108 56 121 71" stroke="#75a5d4" stroke-width="1.2"/>
+    <ellipse cx="114" cy="80" rx="33" ry="15" fill="url(#hearth)" opacity=".83"/>
+    <path d="M101 73H114V84H101ZM124 76H132V83H124Z" fill="#fff892" stroke="#9f450d"/>
+    <path d="M107 73V84M101 78H114M128 76V83M124 79H132" stroke="#ac4715" stroke-width="1.2"/>
+    <circle cx="108" cy="69" r="2" fill="#ffdf52"/>
+    <path d="M57 88Q77 78 104 86T171 83V122H57Z" fill="url(#snow)"/>
+    <path d="M113 89Q138 93 116 99L103 108 144 111Q115 104 125 101T131 92Z" fill="#f5fcff"/>
+    <ellipse cx="111" cy="88" rx="23" ry="6" fill="url(#hearth)" opacity=".51"/>
+    <use href="#pine" transform="translate(75 96) scale(1.34)"/>
+    <use href="#pine" transform="translate(88 97) scale(.83)"/>
+    <use href="#pine" transform="translate(142 96) scale(.68)"/>
+    <use href="#pine" transform="translate(158 98) scale(1.04)"/>
+    <g fill="#f0ffff">
+      <circle cx="89" cy="46" r="1.25"/><circle cx="101" cy="34" r=".8"/>
+      <circle cx="121" cy="27" r="1.5"/><circle cx="111" cy="17" r="1"/>
+      <circle cx="131" cy="18" r=".8"/><circle cx="141" cy="36" r=".8"/>
+      <circle cx="123" cy="53" r=".9"/><circle cx="151" cy="45" r="1.2"/>
+      <circle cx="96" cy="62" r="1.2"/><circle cx="80" cy="67" r="1.5"/>
+      <circle cx="103" cy="97" r="1.4"/><circle cx="139" cy="71" r="1.35"/>
+      <circle cx="160" cy="66" r="1.1"/><circle cx="132" cy="99" r="1.2"/>
+      <use href="#spark" transform="translate(112 33) scale(.76)"/>
+      <use href="#spark" transform="translate(144 27) scale(.5)"/>
+    </g>
+    <circle cx="115" cy="63" r="57" fill="url(#edge)"/>
+    <path d="M65 52Q84 0 139 17C103 14 81 47 78 76Z" fill="url(#shine)" opacity=".62"/>
+    <path d="M73 36Q83 19 104 15" stroke="#efffff" stroke-width="4.5" stroke-linecap="round" opacity=".86"/>
+    <path d="M157 34Q171 55 163 75" stroke="#f6ffff" stroke-width="2.5" stroke-linecap="round" opacity=".83"/>
+    <ellipse cx="69" cy="45" rx="2.2" ry="3.6" transform="rotate(25 69 45)" fill="#fff"/>
+  </g>
+  <circle cx="115" cy="63" r="57" stroke="#bbfcff" stroke-width="1.1"/>
+  <!-- Lathed walnut plinth and gilded snowflake. -->
+  <path d="M78 105Q115 114 152 105V117L160 124V131Q115 144 70 131V124L78 117Z" fill="url(#wood)" stroke="#9f6847"/>
+  <path d="M75 104Q115 111 155 104V109Q115 118 75 109ZM70 124Q115 134 160 124V128Q115 139 70 128Z" fill="url(#brass)"/>
+  <path d="M78 114Q115 122 152 114M78 118Q115 126 152 118M72 130Q115 141 158 130" stroke="#3c191c" stroke-width="1.5" opacity=".7"/>
+  <path d="M74 121Q115 130 156 121" stroke="url(#brass)" stroke-width="1.4"/>
+  <circle cx="115" cy="121" r="11" fill="url(#brass)"/>
+  <circle cx="115" cy="121" r="8.8" fill="#582d26"/>
+  <use href="#flake" transform="translate(115 121) scale(.9)" color="#ffdf92"/>
+  <use href="#flake" transform="translate(40 46) rotate(17)" color="#7deedd"/>
+  <use href="#flake" transform="translate(189 83) rotate(-24) scale(.86)" color="#a7e1ff"/>
+  <use href="#spark" x="182" y="34" fill="#a1fff4"/>
+  <use href="#spark" x="51" y="88" fill="#b0e8ff"/>
+  <g fill="#8fdcff">
+    <circle cx="31" cy="76" r="1.5"/><circle cx="58" cy="25" r="1.3"/>
+    <circle cx="62" cy="109" r="1.1"/><circle cx="196" cy="56" r="1.4"/>
+    <circle cx="173" cy="107" r="1.7"/>
+  </g>
+</svg>
