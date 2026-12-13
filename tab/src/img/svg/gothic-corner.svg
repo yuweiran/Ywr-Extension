@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="54" height="54" viewBox="0 0 54 54">
+  <defs>
+    <linearGradient id="gold" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="48" y2="0">
+      <stop stop-color="#c99655"/>
+      <stop offset=".38" stop-color="#f3d699"/>
+      <stop offset=".7" stop-color="#b48045"/>
+      <stop offset="1" stop-color="#977042"/>
+    </linearGradient>
+    <linearGradient id="ruby" x1="0" y1="0" x2=".7" y2="1">
+      <stop stop-color="#ffae94"/>
+      <stop offset=".36" stop-color="#ed2945"/>
+      <stop offset=".78" stop-color="#9f0328"/>
+      <stop offset="1" stop-color="#50041a"/>
+    </linearGradient>
+    <g id="vine">
+      <path fill="none" stroke="url(#gold)" stroke-width=".9" d="M.5.5H54M4 4h16c6 0 5 7 1 7a2 2 0 1 1 1-3M12 9c8-1 10-9 23-4l8-4"/>
+      <path fill="url(#gold)" d="M13 9Q17 10 18 14L13 12ZM25 8q4-4 10-3l-3 2q-5-1-7 1ZM43 .5 39 4l8-3.5Z"/>
+      <circle cx="29" cy="10" r="1" fill="#cfa365"/>
+    </g>
+  </defs>
+  <use href="#vine"/>
+  <use href="#vine" transform="matrix(0 1 1 0 0 0)"/>
+  <path d="M.5.5 16 16" fill="none" stroke="#d4aa68" stroke-width=".9"/>
+  <path d="M9 3.5 14.5 9 9 14.5 3.5 9Z" fill="#352012" stroke="#eac586"/>
+  <path d="M9 5 13 9 9 13 5 9Z" fill="url(#ruby)"/>
+  <path d="m9 5-1 4H5Z" fill="#ffb5a2"/>
+  <path d="M12 12q4 2 5 5-3-1-5-5Z" fill="#f6d69e"/>
+</svg>

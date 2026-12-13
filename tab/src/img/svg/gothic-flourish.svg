@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 152 42" fill="none">
+  <defs>
+    <linearGradient id="gold">
+      <stop stop-color="#ac7237" stop-opacity=".16"/>
+      <stop offset=".54" stop-color="#ffdd98"/>
+      <stop offset="1" stop-color="#db9d59"/>
+    </linearGradient>
+    <linearGradient id="ruby" x2="0" y2="1">
+      <stop stop-color="#ffb390"/><stop offset=".26" stop-color="#e33739"/>
+      <stop offset=".66" stop-color="#a2041f"/><stop offset="1" stop-color="#fe6747"/>
+    </linearGradient>
+    <path id="leaf" d="M42 21C71 22 79 10 95 10c19 0 21 18 38 11-19 0-22-20-38-20-7 0-9 4-9 6C88 2 94 3 99 5c-16-1-25 15-57 16Z"/>
+  </defs>
+  <path d="M0 21h148" stroke="url(#gold)"/>
+  <g fill="url(#gold)">
+    <use href="#leaf"/><use href="#leaf" transform="translate(0 42) scale(1 -1)"/>
+    <path d="M20 21 29 19 42 21 29 23ZM96 21l9-4-2 4 2 4ZM141 21l5-3 6 3-6 3Z"/>
+  </g>
+  <g stroke="#d7a261">
+    <path d="M111 21c-11-2-13-10-25-6s-18 2-22 0m47 6c-11 2-13 10-25 6s-18-2-22 0" stroke-width=".8"/>
+    <path d="M112 21q10-3 15-13 4 10 14 13-10 3-14 13-5-10-15-13Z" fill="#331111"/>
+    <path d="m120 21 7-8 7 8-7 8Z" fill="url(#ruby)"/>
+  </g>
+</svg>

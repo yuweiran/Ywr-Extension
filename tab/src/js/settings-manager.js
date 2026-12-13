@@ -96,7 +96,7 @@ const SettingsManager = (function () {
           <div class="settings-item">
             <label class="settings-item-label">当前壁纸</label>
             <div class="current-wallpaper-info" id="current-wallpaper-info">使用主题背景</div>
-            <div class="settings-item-desc orbit-wallpaper-note">当前壁纸会覆盖星空。移除壁纸即可显示星环场景。</div>
+            <div class="settings-item-desc scene-wallpaper-note">移除当前壁纸即可显示主题场景。</div>
           </div>
 
           <div class="settings-item">
@@ -424,6 +424,7 @@ document.querySelectorAll(".settings-tab").forEach((tab) => {
 /* ---- 外观：主题网格 ---- */
 const THEME_LIST = [
   { id: "orbit", name: "星环深空 3D" },
+  { id: "gothic", name: "绯月古堡" },
   { id: "slate-light", name: "石墨浅调" },
   { id: "midnight-ink", name: "深夜墨色" },
   { id: "coral-amber", name: "珊瑚金橙" },

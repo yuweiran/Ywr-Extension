@@ -1,5 +1,5 @@
 /* Only the eight default URLs replace the inline letter background. */
-html[data-theme="orbit"] .tools-item {
+html:is([data-theme="orbit"], [data-theme="gothic"]) .tools-item {
   --orbit-tools: url("../img/svg/orbit-tools.svg") no-repeat;
 
   &[href="https://github.com"] .tools-letter {

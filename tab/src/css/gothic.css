@@ -1,0 +1,298 @@
+/* 绯月古堡 */
+@font-face {
+  font-family: "Cinzel";
+  font-weight: 400 900;
+  font-display: swap;
+  src: url("../base/cinzel-latin.woff2") format("woff2");
+}
+.theme-option[data-theme="gothic"] .dropdown-item-icon {
+  background: url("../img/svg/gothic-rose.svg") center / contain no-repeat;
+}
+.theme-picker-item[data-theme="gothic"] {
+  --surface: #1d1014;
+  --borderGrey: #8a5c42;
+  --text: #f7e1be;
+}
+.theme-picker-swatch[data-theme="gothic"] {
+  background: url("../img/gothic-castle.webp") center 38% / cover;
+}
+
+html[data-theme="gothic"] {
+  color-scheme: dark;
+  --bg: #0d090c;
+  --surface: #1b1216;
+  --surface-raised: #2b1a20;
+  --text: #f9ecdb;
+  --text-secondary: #c3aba0;
+  --primary: #e9bd7e;
+  --primary-hover: #ffe2ac;
+  --accent: #f47b72;
+  --accent-soft: #e3a25d1c;
+  --border: #bc8c5866;
+  --border-subtle: #c1946140;
+  --focus-ring: #f7cc89;
+  --shadow-color: 2, 0, 2;
+  --shadow-lg: 0 14px 42px #040003b0;
+  --shadow-glow: 0 0 0 3px #e489462e;
+  --bg-deep: #090306a8;
+  --on-image: #fff1dc;
+  --glass-bg: #140c11c9;
+  --glass-bg-strong: #1b1216f2;
+  --glass-border: #b3865885;
+  --radius-lg: 4px;
+  --radius-md: 5px;
+  --radius-sm: 3px;
+  --inset-highlight: inset 0 1px #ffdc8c18;
+  --scene-panel: linear-gradient(120deg, #21161ae8, #120e12f5 75%);
+  --scene-shadow: inset 0 0 0 3px #10090cb3, inset 0 0 0 4px #c99a5529, 0 8px 24px #03000370;
+  --scene-action: linear-gradient(#992735, #681222);
+  --gilt: linear-gradient(135deg, #fff0b9, #ebc181 50%, #ab703f);
+  --serif: "Cinzel", "Times New Roman", "Songti SC", "SimSun", serif;
+
+  /* 保持月亮的圆形轮廓，窄窗口优先取左侧月景。 */
+  body:not(.has-wallpaper) .gothic-scene {
+    display: block;
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    background: radial-gradient(ellipse at 43% 55%, #420d19, transparent 68%),
+                linear-gradient(160deg, #1b0c0f, var(--bg) 74%);
+  }
+  .gothic-scene::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: max(calc(var(--scene-height) * 1.22), 33.34vw);
+    background: radial-gradient(ellipse 23% 23% at 5% 1%, #0e0208ad, transparent),
+                linear-gradient(#10040887, transparent 20%),
+                url("../img/gothic-castle.webp") center top / cover;
+    mask-image: linear-gradient(#000 65%, transparent);
+  }
+  .gothic-scene::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse, #f6482015, transparent 67%) 4% 10% / 26% 35% no-repeat,
+                radial-gradient(ellipse, #f37b2117, transparent 67%) 100% 13% / 20% 34% no-repeat;
+    mix-blend-mode: screen;
+    animation: gothic-flicker 5s ease-in-out alternate infinite;
+  }
+  .gothic-petals {
+    position: absolute;
+    width: 100%;
+    height: calc(var(--scene-height) * 1.15);
+    perspective: 800px;
+  }
+  .gothic-petals i {
+    position: absolute;
+    left: var(--x);
+    top: -35px;
+    width: 18px;
+    height: 11px;
+    border-radius: 95% 15% 70% 22%;
+    background: radial-gradient(ellipse at 95% 15%, #ff9f83, #ce2838 28%, #891327 60%, #460312);
+    box-shadow: inset -1px 1px #fc6e6080, 1px 2px 6px #2c021395;
+    animation: gothic-fall var(--duration) var(--delay) linear infinite;
+  }
+  .gothic-petals i:nth-child(1) { --x: 3%; --duration: 13s; --delay: -6s; }
+  .gothic-petals i:nth-child(2) { --x: 16%; --duration: 16s; --delay: -12s; }
+  .gothic-petals i:nth-child(3) { --x: 26%; --duration: 10s; --delay: -3s; }
+  .gothic-petals i:nth-child(4) { --x: 33%; --duration: 18s; --delay: -8s; }
+  .gothic-petals i:nth-child(5) { --x: 65%; --duration: 14s; --delay: -4s; }
+  .gothic-petals i:nth-child(6) { --x: 73%; --duration: 11s; --delay: -9s; }
+  .gothic-petals i:nth-child(7) { --x: 84%; --duration: 17s; --delay: -5s; }
+  .gothic-petals i:nth-child(8) { --x: 93%; --duration: 12s; --delay: -10s; }
+  .gothic-petals i:nth-child(even) { width: 10px; height: 7px; }
+  .gothic-petals i:nth-child(3n) { filter: blur(.8px); }
+
+  .shell-logo {
+    background: url("../img/svg/gothic-rose.svg") center / contain no-repeat;
+    filter: drop-shadow(0 2px 5px #170006);
+  }
+  .shell-brand-title {
+    color: #ffe5b3;
+    font-family: var(--serif);
+    text-shadow: 0 1px 4px #100307, 0 0 15px #100307;
+  }
+  .ipage-aside-theme, .ipage-aside-setting {
+    color: #f7d9a3;
+    background: #170b10c9;
+    border: 1px solid #be8854b3;
+    box-shadow: inset 0 0 0 3px #1a0b10, inset 0 0 0 4px #c18f513d, 0 3px 12px #06010355;
+    &:hover { background: #5f1a25; border-color: var(--primary); }
+  }
+  .widget[data-widget="clock"] { text-shadow: 0 2px 14px #100205; }
+  .clock-time {
+    color: #ffe9be;
+    font-family: var(--serif);
+    font-weight: 500;
+    letter-spacing: .035em;
+    text-shadow: 0 2px 1px #783519, 0 4px 15px #060003, 0 0 32px #ed842455;
+  }
+  .shell-zone-topbar .clock-time {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    &::before, &::after {
+      content: "";
+      width: clamp(62px, 8.6vw, 150px);
+      aspect-ratio: 152 / 42;
+      background: url("../img/svg/gothic-flourish.svg") center / contain no-repeat;
+    }
+    &::after { transform: scaleX(-1); }
+  }
+  .clock-greeting, .clock-date { color: #ead9c5; letter-spacing: .13em; }
+  .clock-greeting { justify-self: end; }
+  .clock-date { justify-self: start; }
+  .clock-greeting::after { content: "◆"; font-size: 10px; color: var(--primary); }
+
+  /* 黑漆与黄铜镶边 */
+  #user_input_area {
+    background: linear-gradient(180deg, #27181ccc, #140c10ed 70%);
+    border: 1px solid #d7a56e;
+    border-radius: 8px;
+    box-shadow: inset 0 0 0 3px #170b10, inset 0 0 0 4px #b68a5959, 0 5px 20px #090103ba;
+    &:hover { border-color: #ffe1a5; }
+    &:focus-within {
+      border-color: var(--focus-ring);
+      box-shadow: inset 0 0 0 3px #170b10, inset 0 0 0 4px #dca77094, 0 0 26px #c834354c;
+    }
+  }
+  #user-content::placeholder, .todo-input::placeholder { color: var(--text-secondary); }
+  #btn-retrieval-engine { color: var(--primary); border-radius: 3px; }
+  #btn-retrieval-content, #ipage-tabs .tab-btn-add-collection, .todo-add, .edit-form .edit-button.edit-confirm-button {
+    color: #ffe8bc;
+    background: var(--scene-action);
+    border: 1px solid #bd8051;
+    border-radius: 4px;
+    box-shadow: inset 0 1px 4px #f8756238, inset 0 -2px 4px #39050b75, 0 2px 6px #0d020555;
+    &:hover { border-color: #f2cc8c; filter: brightness(1.2); }
+  }
+  #btn-retrieval-content { border-radius: 4px; right: 8px; height: calc(100% - 14px); }
+  .engine-chip {
+    color: #edd8bf;
+    border-radius: 3px;
+    border: 1px solid #ba8c5975;
+    background: #180e12b8;
+    &.is-active {
+      background: #651926e3;
+      color: #ffe7b8;
+      border-color: #d2a367;
+      box-shadow: inset 0 0 9px #b4483140, 0 0 12px #8e182238;
+    }
+  }
+
+  /* 仿古书封面和角饰，装饰不参与命中测试 */
+  .shell-widgets-left { scrollbar-color: #94694d70 transparent; }
+  .shell-widgets-left .widget,
+  .shell-workbench-center,
+  .shell-workbench .ipage-body-right:not(.is-fold) {
+    position: relative;
+    border: 1px solid #ac784f99;
+    &::before, &::after {
+      content: "";
+      position: absolute;
+      z-index: 1;
+      pointer-events: none;
+      width: 54px;
+      height: 54px;
+      top: 0;
+      left: 0;
+      background: url("../img/svg/gothic-corner.svg") center / contain no-repeat;
+    }
+    &::after { inset: auto 0 0 auto; transform: rotate(180deg); }
+  }
+  .shell-widgets-left .widget, .shell-workbench .ipage-body-right:not(.is-fold) {
+    &::before, &::after { width: 34px; height: 34px; }
+  }
+  .widget-head, .ipage-aside-title, .workbench-header-title, .collections-empty-title, .collection-title-text {
+    color: #f3d8ab;
+    font-family: var(--serif);
+    letter-spacing: .065em;
+  }
+  .widget-symbol, .ipage-aside-title::before, .workbench-header-title::before, .section-title::before {
+    background: var(--gilt);
+  }
+  .todo-count, .section .section-badge, .collection-count { color: #e7c392; border-radius: 3px; }
+  .todo-input { background: #100a0dcc; }
+  .shell-widgets-left .widget[data-widget="quote"] {
+    background: radial-gradient(ellipse at 5% 30%, #76152955, transparent 88%), var(--scene-panel);
+    &::before, &::after { content: none; }
+  }
+  .quote-mark { color: #d5a06b; }
+  .quote-text { color: #f3d5ba; font-family: var(--serif); }
+  .tools-icon {
+    border-radius: 7px;
+    filter: sepia(.54) saturate(.82);
+    box-shadow: 0 0 0 1px #96653885, 0 3px 8px #0008;
+  }
+  .tools-item:hover .tools-icon { filter: none; }
+  .tools-name { color: #e3cebb; }
+  .collections-empty-state {
+    background: radial-gradient(closest-side, #80132223, transparent);
+  }
+  .collections-empty-icon {
+    width: 245px;
+    background: url("../img/svg/gothic-tome.svg") center / contain no-repeat;
+  }
+  .collection-title-group::before {
+    width: 9px;
+    height: 9px;
+    margin: 0 4px 0 2px;
+    border: 1px solid var(--primary);
+    border-radius: 0;
+    background: linear-gradient(135deg, #f75354, #8c0719 65%);
+    transform: rotate(45deg);
+  }
+  .collection-link {
+    background: linear-gradient(145deg,#302023a8,#27191bab);
+    border-color: #986f4e60;
+    box-shadow: inset 0 1px #d2a6800a, 0 3px 5px #0004;
+  }
+  #ipage-collections .collection .collection-links .collection-link:hover {
+    background-color: #561827;
+    border-color: var(--primary);
+    box-shadow: 0 4px 18px #0005;
+  }
+  .section .section-title { color: #e9cfac; }
+  .section .section-tab-item, .section .section-history-item { color: #eddccf; }
+
+  @media (min-width: 901px) and (max-aspect-ratio: 13/10) {
+    --scene-height: min(36vh, 32vw, 430px);
+    .gothic-scene::before { height: calc(var(--scene-height) * 1.09); }
+    .shell-zone-topbar .clock-time { font-size: min(7.5vw, 90px); }
+    #user-content { text-overflow: ellipsis; }
+  }
+  @media (max-width: 900px) {
+    .gothic-scene::before { background-position: 8% top; }
+    .shell-zone-topbar .clock-time { gap: 8px; }
+    .shell-workbench-center::before, .shell-workbench-center::after { width: 36px; height: 36px; }
+  }
+  @media (max-width: 620px) {
+    .gothic-scene::before {
+      background-position: 5% center;
+      filter: brightness(.62);
+    }
+    .shell-zone-topbar .clock-time {
+      &::before, &::after { width: min(15vw, 60px); }
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .gothic-scene::after { animation: none; }
+    .gothic-petals { display: none; }
+  }
+}
+
+@keyframes gothic-flicker {
+  from { opacity: .26; }
+  to { opacity: 1; }
+}
+@keyframes gothic-fall {
+  0% { transform: translate3d(0, 0, -120px) rotateX(0) rotateY(0) rotateZ(0); opacity: 0; }
+  18% { opacity: .96; }
+  34% { transform: translate3d(26px, calc(var(--scene-height)*.39), 38px) rotateX(120deg) rotateY(65deg) rotateZ(-60deg); }
+  68% { transform: translate3d(-17px, calc(var(--scene-height)*.72), -35px) rotateX(210deg) rotateY(190deg) rotateZ(25deg); opacity: .83; }
+  100% { transform: translate3d(40px, calc(var(--scene-height)*1.13), 56px) rotateX(340deg) rotateY(340deg) rotateZ(120deg); opacity: 0; }
+}

@@ -1,0 +1,165 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="230" height="146" viewBox="0 0 230 146" fill="none">
+  <defs>
+    <radialGradient id="light">
+      <stop stop-color="#ffdf83" stop-opacity=".82"/>
+      <stop offset=".34" stop-color="#fda443" stop-opacity=".45"/>
+      <stop offset=".7" stop-color="#b3592a" stop-opacity=".18"/>
+      <stop offset="1" stop-color="#a53419" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="ember">
+      <stop stop-color="#fffac3"/>
+      <stop offset=".14" stop-color="#ff5542"/>
+      <stop offset=".43" stop-color="#f1202b" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#ef0724" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="archFade" x2="0" y2="1">
+      <stop stop-color="#be7038"/>
+      <stop offset="1" stop-color="#ba5021" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="gilt" x2=".9" y2=".1">
+      <stop stop-color="#6a310b"/>
+      <stop offset=".26" stop-color="#b5712f"/>
+      <stop offset=".55" stop-color="#f5d084"/>
+      <stop offset=".83" stop-color="#ac6528"/>
+      <stop offset="1" stop-color="#622406"/>
+    </linearGradient>
+    <linearGradient id="brass" x2=".5" y2="1">
+      <stop stop-color="#743611"/>
+      <stop offset=".22" stop-color="#d6984b"/>
+      <stop offset=".4" stop-color="#fff2b7"/>
+      <stop offset=".54" stop-color="#f8c065"/>
+      <stop offset=".7" stop-color="#945019"/>
+      <stop offset=".91" stop-color="#582609"/>
+      <stop offset="1" stop-color="#dfa05a"/>
+    </linearGradient>
+    <linearGradient id="leather" x2=".15" y2="1">
+      <stop stop-color="#e43340"/>
+      <stop offset=".23" stop-color="#5b0413"/>
+      <stop offset=".65" stop-color="#340512"/>
+      <stop offset=".86" stop-color="#af1126"/>
+      <stop offset="1" stop-color="#520715"/>
+    </linearGradient>
+    <linearGradient id="vellum" x1="1" x2="0" y1=".4" y2=".28">
+      <stop stop-color="#4c1c09"/>
+      <stop offset=".05" stop-color="#a3632c"/>
+      <stop offset=".13" stop-color="#e8ae5f"/>
+      <stop offset=".28" stop-color="#ffe6a6"/>
+      <stop offset=".53" stop-color="#fff5d5"/>
+      <stop offset=".84" stop-color="#efc37d"/>
+      <stop offset="1" stop-color="#c78b4f"/>
+    </linearGradient>
+    <linearGradient id="silk" x2=".8" y2=".3">
+      <stop stop-color="#730418"/>
+      <stop offset=".18" stop-color="#fe4843"/>
+      <stop offset=".38" stop-color="#c40a21"/>
+      <stop offset=".58" stop-color="#660015"/>
+      <stop offset=".86" stop-color="#e61b33"/>
+      <stop offset="1" stop-color="#8f031c"/>
+    </linearGradient>
+    <path id="spark" d="M0-9Q.7-.8 5 0 .8.8 0 9-.8.8-5 0-.7-.8 0-9" fill="#ffe8a4"/>
+    <path id="petal" d="M0 0Q-6-5 0-12 6-5 0 0Z"/>
+    <g id="arch" stroke="#bd7743" stroke-width=".8">
+      <path d="M115 4Q76 20 76 61M115 9Q81 23 81 58M77 61Q77 37 57 23 37 37 37 61V75M73 61Q73 40 57 28 41 40 41 61V72"/>
+      <path d="M39 64Q39 46 26 37 15 51 15 67V83M18 82V66Q18 51 26 42 36 51 36 65M26 42V30M57 23V15M26 42V72" stroke="url(#archFade)" opacity=".7"/>
+      <path d="M85 58Q85 39 96 32 96 45 114 54M115 14Q101 21 96 32" stroke="#f8c678"/>
+      <path d="M42 57Q43 44 49 40 50 49 57 52"/>
+      <path d="M57 15l2 6-2 3-2-3Z" fill="#ce8a47"/>
+    </g>
+    <g id="half">
+      <!-- Tooled leather board and gilt guards. -->
+      <path d="M115 55 49 34Q46 33 45 37L32 98 33 102 111 121 115 118Z" fill="#35050b" stroke="#b56d37"/>
+      <path d="M115 55 48 34Q46 34 45 37L32 98 111 117 115 114Z" fill="url(#leather)" stroke="#e04f3a"/>
+      <path d="M34 99 110 118M37 96 48 37M45 99 107 114M67 104q-8-6-17-4" stroke="#e49042" stroke-width=".6"/>
+      <path d="m70 104 7-1 6 4-7 1Z" fill="url(#brass)"/>
+      <path d="m46 35 12 2-7 2-5 9-2-1Zm-12 53q2 1 2 5l5-1-2 3q4-1 8 2l-3 1 4 3-2 4-14-3Z" fill="url(#brass)" stroke="#eeba67" stroke-width=".65"/>
+      <path d="m36 97 6 3-7-1Z" fill="#693111"/>
+      <circle cx="36" cy="97" r="1.1" fill="#fff3b9"/>
+      <!-- The fore edge fans out as the binding opens. -->
+      <path d="M115 115C93 104 76 103 40 94L51 35 115 59Z" fill="url(#gilt)" stroke="#472110"/>
+      <path d="M41 93Q86 100 111 112M40 90Q89 98 113 110M40 87Q86 93 113 109" stroke="#ffe9a0" stroke-width=".7"/>
+      <path d="M43 91Q88 99 112 111M40 88Q88 96 113 109" stroke="#562209" stroke-width=".5"/>
+      <path d="M40 93 51 36M43 93 55 35" stroke="#ffe898" stroke-width=".8"/>
+      <path d="M115 109C92 91 68 92 39 85L52 36Q86 35 115 57Z" fill="#b26932" stroke="#ffd88e"/>
+      <path d="M115 108C94 88 73 92 40 83L54 33C78 36 92 31 115 55Z" fill="url(#vellum)"/>
+      <path d="M115 55C92 31 78 36 54 33L40 83C73 92 94 88 115 108" stroke="#fff3b5" stroke-width="1.1"/>
+      <!-- Illuminated margins following the curl of the parchment. -->
+      <g stroke="#884020" stroke-width=".72">
+        <path d="M108 54C91 38 76 41 57 38L46 80C70 86 92 83 108 98Z"/>
+        <path d="M108 56C91 40 77 43 58 40L48 79C70 84 91 81 108 96" opacity=".65"/>
+        <path d="M52 78q7-2 8 2m30 5q8 2 11-1m-2 5q-4-4-4-8" stroke="#b27132"/>
+      </g>
+      <path d="m58 40 4 4-5 1Zm-10 39 2-5 3 5Zm59 16-5-8 5 2Z" fill="#a54d24"/>
+    </g>
+  </defs>
+
+  <!-- The tracery and rose window behind the book. -->
+  <ellipse cx="115" cy="68" rx="111" ry="67" fill="url(#light)"/>
+  <use href="#arch"/>
+  <use href="#arch" transform="translate(230) scale(-1 1)"/>
+  <g transform="translate(115 35)" stroke="#f8bd6b" stroke-width=".8">
+    <circle r="16" fill="#8f101b" fill-opacity=".68"/>
+    <circle r="14"/>
+    <use href="#petal"/>
+    <use href="#petal" transform="rotate(45)"/>
+    <use href="#petal" transform="rotate(90)"/>
+    <use href="#petal" transform="rotate(135)"/>
+    <use href="#petal" transform="rotate(180)"/>
+    <use href="#petal" transform="rotate(225)"/>
+    <use href="#petal" transform="rotate(270)"/>
+    <use href="#petal" transform="rotate(315)"/>
+    <circle r="3" fill="#ffedab"/>
+  </g>
+  <ellipse cx="115" cy="52" rx="73" ry="35" fill="url(#light)"/>
+  <ellipse cx="115" cy="126" rx="74" ry="9" fill="url(#light)" opacity=".25"/>
+  <use href="#half"/>
+  <use href="#half" transform="translate(230) scale(-1 1)"/>
+  <path d="M115 56V109" stroke="#50200d" stroke-width="1.2"/>
+  <path d="M106 112Q115 108 124 112L123 119Q115 124 107 119Z" fill="url(#leather)" stroke="url(#brass)"/>
+  <path d="M107 117Q115 120 123 117" stroke="#ebb55f"/>
+
+  <!-- Initial and manuscript lines. -->
+  <g transform="matrix(1 .09 -.23 1 61 45)">
+    <rect width="16" height="17" fill="#93241d" stroke="#9e642f"/>
+    <rect x="1" y="1" width="14" height="15" stroke="#ffd376" stroke-width=".6"/>
+    <path d="M2 14q4-2 6-11h1l4 10 1 1H9l1-1-1-3H6l-1 3 2 1Zm4-5h3L7.5 6Z" fill="#ffdf8b" fill-rule="evenodd"/>
+    <path d="M3 9Q2 3 6 3q-3 2 0 3M13 8q-4-3-2-5l2 1Z" fill="#ffd984"/>
+  </g>
+  <g stroke="#875028" stroke-linecap="round" opacity=".88">
+    <path d="M81 48Q93 49 104 57M80 52Q93 53 103 60M79 56Q92 57 99 63M78 60Q88 61 95 65M56 66Q91 69 103 79M55 70Q90 73 100 81M54 74 83 79" stroke-dasharray="4 2 2 1 7 2"/>
+    <path d="M129 56Q145 47 164 46M128 60Q141 52 152 52M127 81Q144 70 171 69M129 84Q147 74 172 73M143 82 173 77" stroke-dasharray="5 2 3 1"/>
+    <path d="M132 69Q151 64 169 60M150 55 152 69"/>
+    <g transform="translate(151 64) skewY(-12)" stroke="#931b1c" stroke-width=".8">
+      <circle r="8" fill="#f9e19d"/>
+      <circle r="6.5"/>
+      <path d="M0-6 1.6-2 5-3 3 0 5 3 1.6 2 0 6-1.6 2-5 3-3 0-5-3-1.6-2Z" fill="#93241d"/>
+    </g>
+  </g>
+
+  <!-- A loose silk bookmark over the fore edge. -->
+  <path d="M121 102 130 96Q136 107 142 111T147 137L140 130 135 136C138 118 118 118 121 102Z" fill="url(#silk)" stroke="#ff7b4c" stroke-width=".55"/>
+  <path d="M122 102C121 116 139 117 137 131M129 99Q132 107 141 113T146 132" stroke="#ff9959" stroke-width=".65"/>
+  <ellipse cx="115" cy="57" rx="34" ry="13" fill="url(#light)"/>
+  <ellipse cx="115" cy="53" rx="4" ry="20" fill="url(#light)"/>
+  <g fill="#ffe494">
+    <circle cx="20" cy="73" r=".8"/>
+    <circle cx="37" cy="37" r=".6"/>
+    <circle cx="62" cy="16" r=".8"/>
+    <circle cx="100" cy="30" r=".9"/>
+    <circle cx="147" cy="24" r=".8"/>
+    <circle cx="192" cy="53" r=".7"/>
+    <circle cx="211" cy="84" r=".9"/>
+    <circle cx="183" cy="112" r=".8"/>
+    <circle cx="159" cy="118" r=".65"/>
+    <circle cx="38" cy="109" r=".6"/>
+  </g>
+  <use href="#spark" x="28" y="60"/>
+  <use href="#spark" x="198" y="43"/>
+  <use href="#spark" transform="translate(115 54) scale(.6)"/>
+  <use href="#spark" transform="translate(79 18) scale(.55)"/>
+  <use href="#spark" transform="translate(204 96) scale(.65)"/>
+  <use href="#spark" transform="translate(51 115) scale(.55)"/>
+  <circle cx="28" cy="83" r="6" fill="url(#ember)"/>
+  <circle cx="200" cy="68" r="7" fill="url(#ember)"/>
+  <circle cx="160" cy="24" r="5" fill="url(#ember)"/>
+  <circle cx="77" cy="118" r="5" fill="url(#ember)"/>
+</svg>

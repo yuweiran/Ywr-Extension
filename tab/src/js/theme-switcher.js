@@ -2,7 +2,7 @@
 const ThemeSwitcher = (function () {
   const STORAGE_KEY = 'ywr-extension-theme';
   const DEFAULT_THEME = 'orbit';
-  const THEMES = [DEFAULT_THEME, 'slate-light', 'midnight-ink', 'coral-amber', 'indigo-mint', 'violet-amber', 'rose-sky'];
+  const THEMES = [DEFAULT_THEME, 'gothic', 'slate-light', 'midnight-ink', 'coral-amber', 'indigo-mint', 'violet-amber', 'rose-sky'];
 
   let currentTheme = DEFAULT_THEME;
   let themeSwitcherEl = null;

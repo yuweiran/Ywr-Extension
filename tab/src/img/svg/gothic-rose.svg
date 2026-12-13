@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="80" height="80">
+  <defs>
+    <linearGradient id="gilt" x1=".1" y1="0" x2=".85" y2="1">
+      <stop stop-color="#ffedaf"/>
+      <stop offset=".34" stop-color="#bb8443"/>
+      <stop offset=".6" stop-color="#ffdfa0"/>
+      <stop offset="1" stop-color="#ab783d"/>
+    </linearGradient>
+    <linearGradient id="velvet" x1=".3" y1="0" x2=".58" y2="1">
+      <stop stop-color="#ff5860"/>
+      <stop offset=".18" stop-color="#dd1235"/>
+      <stop offset=".57" stop-color="#9c0021"/>
+      <stop offset="1" stop-color="#3d0018"/>
+    </linearGradient>
+    <linearGradient id="left" x1="0" y1=".15" x2=".92" y2=".68">
+      <stop stop-color="#fa3c4e"/>
+      <stop offset=".39" stop-color="#bf0e31"/>
+      <stop offset=".88" stop-color="#540015"/>
+    </linearGradient>
+    <linearGradient id="right" x1=".94" y1="0" x2=".15" y2=".67">
+      <stop stop-color="#ff425b"/>
+      <stop offset=".28" stop-color="#c7072b"/>
+      <stop offset="1" stop-color="#4b0016"/>
+    </linearGradient>
+    <g id="finial" fill="url(#gilt)">
+      <path d="M40 0 43 7 40 12 37 7Z"/>
+      <path fill="none" stroke="#d6a65d" d="m31 9 9-5 9 5"/>
+    </g>
+    <g id="leaves" fill="url(#gilt)">
+      <path d="M26 26C13 26 14 15 8 9c9 4 17 2 20 14L15 14Z"/>
+      <path d="M20 29C12 31 8 27 4 23c6 2 10-2 16 6Z"/>
+      <path d="M27 20C24 12 29 12 26 5c5 3 6 8 1 15Z"/>
+    </g>
+  </defs>
+
+  <path d="M40 3 77 40 40 77 3 40Z" fill="none" stroke="url(#gilt)" stroke-width="1.35"/>
+  <use href="#finial"/>
+  <use href="#finial" transform="rotate(90 40 40)"/>
+  <use href="#finial" transform="rotate(180 40 40)"/>
+  <use href="#finial" transform="rotate(270 40 40)"/>
+  <use href="#leaves"/>
+  <use href="#leaves" transform="rotate(180 40 40)"/>
+  <g fill="url(#gilt)">
+    <path d="M55 23c2-9 9-6 14-13-1 10-4 14-14 15l10-10Z"/>
+    <path d="M25 57c-2 9-9 6-14 13 1-10 4-14 14-15L15 65Z"/>
+  </g>
+
+  <!-- Outer petals, then the folded cup and spiral of the bud. -->
+  <g stroke="#430117" stroke-width="1" stroke-linejoin="round">
+    <path fill="url(#velvet)" d="M22 28C20 12 33 14 37 10c6-4 20 3 22 14L45 50Z"/>
+    <path fill="url(#left)" d="M30 43C14 48 7 36 13 27c2-3 0-7 6-9 6-2 16 3 18 12Z"/>
+    <path fill="url(#right)" d="M45 28C56 12 67 21 67 30c0 4 5 7 2 13-4 8-16 9-23 6Z"/>
+    <path fill="url(#left)" d="M11 36C9 47 12 59 23 61c7 1 9 5 18-2l-7-19C27 35 16 40 11 36Z"/>
+    <path fill="url(#right)" d="M41 61C56 68 67 57 66 45c-4 5-13-4-24-1Z"/>
+    <path fill="url(#velvet)" d="M22 31C24 17 52 9 56 27c-7-3-10 6-11 11L29 44Z"/>
+    <path fill="url(#left)" d="M19 27c-3 15 1 23 20 28l10-11C36 44 36 26 19 27Z"/>
+    <path fill="url(#right)" d="M44 34c6-7 13-13 18-8-5 8 4 29-25 27Z"/>
+    <path fill="url(#velvet)" d="M28 35c-1-9 9-14 17-10 9 5 7 18-3 20Z"/>
+    <path fill="url(#right)" d="M31 35c8-10 19-7 18-1-6-4-12 6-8 10Z"/>
+    <path fill="url(#left)" d="M37 31c-2 8 9 6 8 13-12-2-15-10-8-13Z"/>
+    <path fill="url(#velvet)" d="M24 32c12 2 9 11 26 12-5 11-23 9-26-12Z"/>
+    <path fill="url(#right)" d="M56 31C56 51 31 41 28 55c13 10 32-2 28-24Z"/>
+    <path fill="url(#velvet)" d="M19 44c13-1 16 14 37 11-3 10-18 18-27 12-9-6-4-17-10-23Z"/>
+  </g>
+  <g fill="#ff8e84">
+    <path d="M24 24c8-8 23-12 29-2-7-6-19-3-29 2Z"/>
+    <path d="M20 27q7 0 11 3-7-1-11-3Z"/>
+    <path d="M44 45q10-4 12-14 0 11-12 14Z"/>
+    <path d="M21 44c9 1 17 13 32 11-19 5-23-8-32-11Z"/>
+    <path d="M31 30q8-10 17-2-9-4-17 2Z"/>
+    <path d="M43 37q1-5 6-3-3-4-6 3Z"/>
+    <path d="M37 31q-3 4 4 8-4-5-4-8Z"/>
+  </g>
+  <path d="M13 32q-1-10 7-13-6 5-7 13Zm37-4q6-6 11-2-5-1-11 2Zm-22-11q10-9 20-4-12-2-20 4Z" fill="#ff6368"/>
+</svg>
