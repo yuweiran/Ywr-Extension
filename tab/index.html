@@ -10,6 +10,7 @@
     <link rel="stylesheet" href="./src/css/scene.css" />
     <link rel="stylesheet" href="./src/css/orbit.css" />
     <link rel="stylesheet" href="./src/css/gothic.css" />
+    <link rel="stylesheet" href="./src/css/wasteland.css" />
   </head>
 
 <body style="height: 100vh">
@@ -22,6 +23,9 @@
     <div class="gothic-petals">
       <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
     </div>
+  </div>
+  <div class="wasteland-scene" aria-hidden="true">
+    <div class="wasteland-ash"></div>
   </div>
   <!-- -------------------------内容区域 -------------------------------->
   <div class="content-area">
@@ -37,13 +41,17 @@
         <div class="ipage-aside-theme" title="切换主题">
           <span class="icon-theme"></span>
           <div class="theme-switcher dropdown" id="theme-switcher">
-            <div class="dropdown-item theme-option" data-theme="orbit">
+            <div class="dropdown-item theme-option" data-theme="orbit" data-scene>
               <span class="dropdown-item-icon"></span>
               <span>星环深空 3D</span>
             </div>
-            <div class="dropdown-item theme-option" data-theme="gothic">
+            <div class="dropdown-item theme-option" data-theme="gothic" data-scene>
               <span class="dropdown-item-icon"></span>
               <span>绯月古堡</span>
+            </div>
+            <div class="dropdown-item theme-option" data-theme="wasteland" data-scene>
+              <span class="dropdown-item-icon"></span>
+              <span>末世余烬</span>
             </div>
             <div class="dropdown-item theme-option" data-theme="slate-light">
               <span class="dropdown-item-icon">◐</span>

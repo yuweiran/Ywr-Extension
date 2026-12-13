@@ -1,0 +1,293 @@
+/* 末世余烬 */
+@font-face {
+  font-family: "Barlow Condensed";
+  font-weight: 600;
+  font-display: swap;
+  src: url("../base/barlowcondensed-latin.woff2") format("woff2");
+}
+
+.theme-option[data-theme="wasteland"] .dropdown-item-icon {
+  background: url("../img/svg/wasteland-mark.svg") center / contain no-repeat;
+}
+.theme-picker-item[data-theme="wasteland"] {
+  --surface: #192122;
+  --borderGrey: #695b49;
+  --text: #ffdca0;
+}
+.theme-picker-swatch[data-theme="wasteland"] {
+  background: url("../img/wasteland-city.webp") center 42% / cover;
+}
+
+html[data-theme="wasteland"] {
+  color-scheme: dark;
+  --bg: #101515;
+  --surface: #1a2020;
+  --surface-raised: #29312f;
+  --text: #f5f2e6;
+  --text-secondary: #b2b7ad;
+  --primary: #ffb148;
+  --primary-hover: #ffd08b;
+  --accent: #ff8b27;
+  --accent-soft: #ffae381c;
+  --border: #e1d9b740;
+  --border-subtle: #d9d5bf29;
+  --focus-ring: #ffc16b;
+  --shadow-color: 1, 4, 4;
+  --shadow-lg: 0 15px 40px #070908ab;
+  --shadow-glow: 0 0 0 3px #f39b3036;
+  --bg-deep: #080b0ac4;
+  --on-image: #fff5de;
+  --glass-bg: #161d1bcc;
+  --glass-bg-strong: #171d1dec;
+  --glass-border: #bac1ae54;
+  --radius-lg: 5px;
+  --radius-md: 4px;
+  --radius-sm: 3px;
+  --inset-highlight: inset 0 1px #f3f1c922;
+  --grain: url("../img/svg/wasteland-grain.svg");
+  --stripes: repeating-linear-gradient(-57deg, #ffac3e 0 5px, #171b19 5px 9px);
+  --scene-panel: linear-gradient(120deg, #27302fba, #171e1edb 65%), var(--grain), #141919e8;
+  --scene-shadow: inset 0 1px #f1edd51f, inset 0 -3px #0003, 0 8px 22px #03080773;
+  --scene-action: linear-gradient(#ffbf50c9, #ff9313e6), var(--grain), #f4900e;
+  --dial: "Barlow Condensed", "Arial Narrow", sans-serif;
+
+  /* 废城全景和两层随风飘动的余烬 */
+  body:not(.has-wallpaper) .wasteland-scene {
+    display: block;
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    background: radial-gradient(ellipse at 20% 48%, #78492361, transparent 57%),
+                linear-gradient(#202d2e, #121816b3 65%), var(--grain), var(--bg);
+  }
+  .wasteland-scene::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: min(calc(var(--scene-height) * 1.31), max(35vw, 322px));
+    background: linear-gradient(#080e10b3, transparent 26%),
+                radial-gradient(ellipse 32% 50% at 50% 34%, #08101270, transparent),
+                url("../img/wasteland-city.webp") center 62% / cover;
+    mask-image: linear-gradient(#000 60%, #000d 74%, transparent);
+  }
+  .wasteland-ash {
+    position: absolute;
+    inset: 0 0 auto;
+    height: calc(var(--scene-height) * 1.15);
+    overflow: hidden;
+    mask-image: linear-gradient(transparent, black 32% 82%, transparent);
+  }
+  .wasteland-ash::before, .wasteland-ash::after {
+    --ash-width: 512px;
+    --ash-height: 208px;
+    content: "";
+    position: absolute;
+    inset: 0 0 calc(-1 * var(--ash-height)) calc(-1 * var(--ash-width));
+    background: url("../img/svg/wasteland-ash.svg") 0 0 / var(--ash-width) var(--ash-height) repeat;
+    animation: wasteland-wind 14s linear infinite;
+  }
+  .wasteland-ash::after {
+    --ash-width: 768px;
+    --ash-height: 312px;
+    animation-duration: 9s;
+    animation-delay: -3s;
+    opacity: .74;
+  }
+
+  /* 仪表和搜索 */
+  .shell-logo {
+    background: url("../img/svg/wasteland-mark.svg") center / contain no-repeat;
+    filter: drop-shadow(0 2px 4px #0b0e0dba);
+  }
+  .shell-brand-title {
+    font: 600 28px/1 var(--dial);
+    color: #fff1d9;
+    letter-spacing: .12em;
+    text-shadow: 0 2px 4px #060b0bd9;
+  }
+  .ipage-aside-theme, .ipage-aside-setting {
+    border-radius: 5px;
+    border: 1px solid #dad7b988;
+    background: #151d1ec9;
+    box-shadow: var(--inset-highlight), 0 2px 5px #070a0b57;
+    &:hover { color: var(--primary); border-color: currentColor; }
+  }
+  .widget[data-widget="clock"] {
+    text-shadow: 0 2px 6px #060909c4;
+  }
+  .clock-time {
+    color: #fff5da;
+    font-family: var(--dial);
+    font-weight: 600;
+    letter-spacing: .03em;
+    line-height: .9;
+    text-shadow: 0 2px 2px #111713, 0 4px 22px #091212a6;
+  }
+  .shell-zone-topbar .clock-time {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    font-size: clamp(72px, 10.8vh, 120px);
+    &::before, &::after {
+      content: "";
+      width: clamp(68px, 8vw, 136px);
+      aspect-ratio: 5;
+      background: url("../img/svg/wasteland-meter.svg") center / contain no-repeat;
+      filter: drop-shadow(0 2px 2px #06080699);
+    }
+    &::after { transform: scaleX(-1); }
+  }
+  .clock-greeting, .clock-date { color: #f1eddf; letter-spacing: .12em; }
+  .clock-greeting { justify-self: end; }
+  .clock-date { justify-self: start; }
+  .clock-greeting::after { content: "//"; color: var(--primary); font-weight: 700; }
+  #user_input_area {
+    background: linear-gradient(#1e2626ee,#0c1111e8);
+    border: 1px solid #d7d5b78a;
+    border-radius: 5px;
+    box-shadow: inset 0 0 0 3px #070a0a88, inset 0 0 0 4px #e3e3cb1a, 0 6px 18px #03070780;
+    &:hover { border-color: #fff0c1c4; }
+    &:focus-within {
+      border-color: var(--focus-ring);
+      box-shadow: inset 0 0 0 3px #070a0a88, 0 0 0 2px #ffa91d29, 0 4px 22px #06090985;
+    }
+  }
+  #user-content {
+    text-overflow: ellipsis;
+    &::placeholder { color: #c2c6ba; }
+  }
+  #btn-retrieval-engine { color: var(--primary); border-radius: var(--radius-sm); }
+  #btn-retrieval-content, #ipage-tabs .tab-btn-add-collection,
+  .todo-add, .edit-form .edit-button.edit-confirm-button {
+    color: #241c12;
+    background: var(--scene-action);
+    border: 1px solid #ffbd51;
+    border-radius: 3px;
+    box-shadow: inset 0 1px #ffdf96c4, inset 0 -2px #99431159, 0 2px 4px #050a0966;
+    &:hover { filter: brightness(1.14); }
+  }
+  #btn-retrieval-content {
+    width: 56px;
+    height: calc(100% - 14px);
+    clip-path: polygon(9px 0, 100% 0, 100% 100%, 0 100%, 0 9px);
+  }
+  .engine-chip {
+    color: #ebe9d9;
+    background: #161c1dbd;
+    border-color: #e7e7cf57;
+    border-radius: 3px;
+    box-shadow: 0 3px 8px #060b0c5c;
+    &.is-active {
+      color: var(--primary);
+      border-color: #ffad3e;
+      background: #291f13e6;
+      box-shadow: inset 0 -2px #ffaa2f;
+    }
+  }
+
+  /* 工作区的冲压面板、警示带、铆钉 */
+  .shell-widgets-left { scrollbar-color: #a0a69555 transparent; }
+  .shell-widgets-left .widget, .shell-workbench-center,
+  .shell-workbench .ipage-body-right:not(.is-fold) {
+    position: relative;
+    border: 1px solid #c5cbb148;
+    &::before, &::after {
+      content: "";
+      pointer-events: none;
+      position: absolute;
+      z-index: 1;
+    }
+    &::before {
+      top: 0;
+      left: var(--scene-inset);
+      width: 51px;
+      height: 4px;
+      background: var(--stripes);
+    }
+    &::after {
+      inset: 6px;
+      background: var(--bolt) top left, var(--bolt) top right,
+                  var(--bolt) bottom left, var(--bolt) bottom right;
+      background-size: 5px 5px;
+      background-repeat: no-repeat;
+    }
+    --bolt: radial-gradient(circle, #080e0d 22%, #62655c 28%, #252b27 55%, #050707 62%, transparent 70%);
+  }
+  .widget-head, .ipage-aside-title, .workbench-header-title {
+    font-weight: 700;
+    letter-spacing: .055em;
+  }
+  .widget-symbol, .ipage-aside-title::before, .workbench-header-title::before, .section-title::before {
+    background: var(--primary);
+  }
+  .todo-count, .section .section-badge, .collection-count {
+    border-radius: 2px;
+    color: #ffc373;
+    background: var(--accent-soft);
+  }
+  .todo-input { background: #0d1212bf; border-color: var(--border); }
+  .todo-input::placeholder { color: var(--text-secondary); }
+  .shell-widgets-left .widget[data-widget="quote"] {
+    background: linear-gradient(110deg,#503a1e7a,transparent 70%), var(--scene-panel);
+    &::before { display: none; }
+  }
+  .quote-mark { color: var(--primary); }
+  .quote-text { color: #eddfc3; }
+  .tools-icon {
+    border-radius: 6px;
+    filter: saturate(.74);
+    box-shadow: 0 0 0 1px #b8b49830, 0 3px 6px #050a0877;
+  }
+  .tools-item:hover .tools-icon { filter: none; }
+  .tools-name { color: #d3d7cd; }
+  .collections-empty-state {
+    background: radial-gradient(ellipse 48% 48% at 50% 39%, #ffb9490f, transparent);
+  }
+  .collections-empty-icon {
+    width: 252px;
+    background: url("../img/svg/wasteland-radio.svg") center / contain no-repeat;
+    animation: none;
+  }
+  .collections-empty-title { color: #f9e8ca; }
+  .collection-title-group::before { border-radius: 0; background: var(--primary); }
+  .collection-link {
+    border-color: #d6d5c033;
+    background: linear-gradient(140deg, #333d3ccc, #242c2af2);
+    box-shadow: inset 0 1px #ffffff08, 0 2px 6px #10171652;
+  }
+  #ipage-collections .collection .collection-links .collection-link:hover {
+    border-color: var(--primary);
+    background-color: #83501d;
+    box-shadow: 0 4px 16px #080d0cad;
+  }
+  .section .section-tab-item, .section .section-history-item { color: #e2e5dc; }
+  .section .section-history-pagination .history-page-btn { border-radius: 3px; }
+
+  @media (min-width: 621px) and (max-aspect-ratio: 13/10) {
+    --scene-height: clamp(288px, 32vw, 430px);
+    .shell-zone-topbar .clock-time { font-size: clamp(72px, 8.6vw, 95px); }
+  }
+  @media (max-width: 900px) {
+    .wasteland-scene::before { background-position: 20% center; }
+    .shell-zone-topbar .clock-time { gap: 8px; }
+  }
+  @media (max-width: 620px) {
+    .shell-zone-topbar .clock-time {
+      font-size: 68px;
+      &::before, &::after { width: min(15vw, 66px); }
+    }
+    .wasteland-scene::before {
+      filter: brightness(.7);
+    }
+    #btn-retrieval-content { width: 40px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .wasteland-ash { display: none; }
+  }
+}
+
+@keyframes wasteland-wind {
+  to { transform: translate(var(--ash-width), calc(-1 * var(--ash-height))); }
+}

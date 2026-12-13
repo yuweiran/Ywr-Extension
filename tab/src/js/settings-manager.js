@@ -422,21 +422,11 @@ document.querySelectorAll(".settings-tab").forEach((tab) => {
 });
 
 /* ---- 外观：主题网格 ---- */
-const THEME_LIST = [
-  { id: "orbit", name: "星环深空 3D" },
-  { id: "gothic", name: "绯月古堡" },
-  { id: "slate-light", name: "石墨浅调" },
-  { id: "midnight-ink", name: "深夜墨色" },
-  { id: "coral-amber", name: "珊瑚金橙" },
-  { id: "indigo-mint", name: "靛蓝薄荷" },
-  { id: "violet-amber", name: "紫罗兰柠黄" },
-  { id: "rose-sky", name: "玫红天蓝" },
-];
 const themeGrid = document.getElementById("theme-picker-grid");
 const renderThemeGrid = () => {
   if (!themeGrid) return;
   const current = ThemeSwitcher.getTheme();
-  themeGrid.innerHTML = THEME_LIST.map((t) => {
+  themeGrid.innerHTML = ThemeSwitcher.getThemes().map((t) => {
     const active = current === t.id ? " is-active" : "";
     return `<button class="theme-picker-item${active}" data-theme="${t.id}" title="${t.name}">
       <span class="theme-picker-swatch" data-theme="${t.id}"></span>

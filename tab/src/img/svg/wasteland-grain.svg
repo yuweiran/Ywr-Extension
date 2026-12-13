@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="224" height="160" viewBox="0 0 224 160" fill="none">
+  <defs>
+    <path id="grit" d="M2 8h1M5 36v1M7 14h1M15 3h2M17 31h1M23 23h1M27 18h1M28 44h2M33 6h1M37 31h1M38 34v1M44 39h1M49 18h1M54 24v1M57 8v1M67 37h1M70 15h1M72 5h1M63 29h1M12 40h1M46 8v1"/>
+    <g id="dust">
+      <use href="#grit"/>
+      <use href="#grit" transform="translate(150 50) rotate(180)"/>
+      <use href="#grit" transform="translate(149 3) skewX(-6)"/>
+      <use href="#grit" transform="translate(1 50) skewY(8)"/>
+      <use href="#grit" transform="translate(154 60) scale(-1 1)"/>
+      <use href="#grit" transform="translate(224 109) rotate(180)"/>
+      <use href="#grit" transform="translate(1 157) scale(1 -1)"/>
+      <use href="#grit" transform="translate(73 111)"/>
+      <use href="#grit" transform="translate(222 108) scale(-1 1)"/>
+    </g>
+  </defs>
+  <use href="#dust" stroke="#e8dfc1" opacity=".14"/>
+  <use href="#dust" stroke="#060804" stroke-width="2" opacity=".45" transform="translate(224 160) rotate(180)"/>
+  <path stroke="#ffebc4" opacity=".2" stroke-width=".7" d="m5 54 4-2m1-1 12-7m-7 6 2-1M45 92l1 2M60 24l6 1M99 74l7-10m5-7 2-3m24 61 14-2m-11-1 3-1M183 7l-2 2m-5 5-7 8M198 94l9 1M44 129l-3 3m-8 8-2 2M207 153l6-5"/>
+  <path stroke="#050404" opacity=".55" d="m10 52 10-6m83 24 3-4M176 17l-8 8m-79 95-4 2m-15 10-10 6m128-74 5 3m-55-6 4-2"/>
+</svg>

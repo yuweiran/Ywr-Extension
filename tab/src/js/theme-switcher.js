@@ -2,7 +2,8 @@
 const ThemeSwitcher = (function () {
   const STORAGE_KEY = 'ywr-extension-theme';
   const DEFAULT_THEME = 'orbit';
-  const THEMES = [DEFAULT_THEME, 'gothic', 'slate-light', 'midnight-ink', 'coral-amber', 'indigo-mint', 'violet-amber', 'rose-sky'];
+  // 顶栏是主题清单的唯一来源，设置面板沿用相同的名称和顺序。
+  const themes = new Map();
 
   let currentTheme = DEFAULT_THEME;
   let themeSwitcherEl = null;
@@ -14,15 +15,15 @@ const ThemeSwitcher = (function () {
   const init = () => {
     themeSwitcherEl = document.getElementById('theme-switcher');
     themeBtn = document.querySelector('.ipage-aside-theme');
+    themeSwitcherEl.querySelectorAll('.theme-option').forEach((option) => {
+      themes.set(option.dataset.theme, option);
+    });
 
     // 从存储中读取已保存的主题
     loadSavedTheme();
 
     // 绑定事件
     bindEvents();
-
-    // 更新选中状态
-    updateActiveState();
   };
 
   /**
@@ -31,7 +32,7 @@ const ThemeSwitcher = (function () {
   const loadSavedTheme = () => {
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
-      if (saved && THEMES.includes(saved)) {
+      if (themes.has(saved)) {
         currentTheme = saved;
       }
       // 无论是否有保存的主题，都应用当前主题
@@ -46,10 +47,11 @@ const ThemeSwitcher = (function () {
    * 应用主题
    */
   const applyTheme = (theme) => {
-    if (!THEMES.includes(theme)) {
+    if (!themes.has(theme)) {
       theme = DEFAULT_THEME;
     }
     document.documentElement.setAttribute('data-theme', theme);
+    document.documentElement.classList.toggle('scene-theme', themes.get(theme).hasAttribute('data-scene'));
     currentTheme = theme;
 
     // 保存到 localStorage
@@ -66,15 +68,8 @@ const ThemeSwitcher = (function () {
    * 更新选中状态的样式
    */
   const updateActiveState = () => {
-    if (!themeSwitcherEl) return;
-
-    const options = themeSwitcherEl.querySelectorAll('.theme-option');
-    options.forEach((option) => {
-      if (option.dataset.theme === currentTheme) {
-        option.classList.add('is-active');
-      } else {
-        option.classList.remove('is-active');
-      }
+    themes.forEach((option, id) => {
+      option.classList.toggle('is-active', id === currentTheme);
     });
   };
 
@@ -128,6 +123,10 @@ const ThemeSwitcher = (function () {
    * 获取当前主题
    */
   const getTheme = () => currentTheme;
+  const getThemes = () => Array.from(themes, ([id, option]) => ({
+    id,
+    name: option.lastElementChild.textContent.trim(),
+  }));
 
   /**
    * 设置主题（供外部调用）
@@ -139,6 +138,7 @@ const ThemeSwitcher = (function () {
   return {
     init,
     getTheme,
+    getThemes,
     setTheme,
   };
 })();
