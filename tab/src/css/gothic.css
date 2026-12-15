@@ -51,6 +51,9 @@ html[data-theme="gothic"] {
 
   /* 保持月亮的圆形轮廓，窄窗口优先取左侧月景。 */
   body:not(.has-wallpaper) .gothic-scene {
+    --castle: url("../img/gothic-castle.webp");
+    --sky-height: max(calc(var(--scene-height) * 1.22), 33.34vw);
+    --sky-anchor: 50%;
     display: block;
     position: fixed;
     inset: 0;
@@ -63,10 +66,10 @@ html[data-theme="gothic"] {
     content: "";
     position: absolute;
     inset: 0 0 auto;
-    height: max(calc(var(--scene-height) * 1.22), 33.34vw);
+    height: var(--sky-height);
     background: radial-gradient(ellipse 23% 23% at 5% 1%, #0e0208ad, transparent),
                 linear-gradient(#10040887, transparent 20%),
-                url("../img/gothic-castle.webp") center top / cover;
+                var(--castle) var(--sky-anchor) top / cover;
     mask-image: linear-gradient(#000 65%, transparent);
   }
   .gothic-scene::after {
@@ -77,6 +80,32 @@ html[data-theme="gothic"] {
                 radial-gradient(ellipse, #f37b2117, transparent 67%) 100% 13% / 20% 34% no-repeat;
     mix-blend-mode: screen;
     animation: gothic-flicker 5s ease-in-out alternate infinite;
+  }
+  /* 与 3:1 全景对齐。只在飞行时用相邻的月面纹理盖住原图中的两只鸟。 */
+  .gothic-flight {
+    position: absolute;
+    height: max(var(--sky-height), 100vw / 3);
+    aspect-ratio: 3;
+    left: var(--sky-anchor);
+    translate: calc(-1 * var(--sky-anchor));
+    &:has(canvas)::before, &:has(canvas)::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: var(--castle) 41% 30% / 90% 90% no-repeat;
+      mask-image: radial-gradient(ellipse 1.48% 3.55% at 19.36% 37.56%, black 70%, transparent);
+    }
+    &:has(canvas)::after {
+      background-position: 45% 39.4%;
+      background-size: 92% 92%;
+      mask-image: radial-gradient(ellipse 1.24% 3.1% at 16.98% 44.61%, black 70%, transparent);
+    }
+  }
+  .gothic-eagle {
+    position: absolute;
+    z-index: 1;
+    width: 34%;
+    height: 76%;
   }
   .gothic-petals {
     position: absolute;
@@ -261,20 +290,18 @@ html[data-theme="gothic"] {
 
   @media (min-width: 901px) and (max-aspect-ratio: 13/10) {
     --scene-height: min(36vh, 32vw, 430px);
-    .gothic-scene::before { height: calc(var(--scene-height) * 1.09); }
+    body:not(.has-wallpaper) .gothic-scene { --sky-height: calc(var(--scene-height) * 1.09); }
     .shell-zone-topbar .clock-time { font-size: min(7.5vw, 90px); }
     #user-content { text-overflow: ellipsis; }
   }
   @media (max-width: 900px) {
-    .gothic-scene::before { background-position: 8% top; }
+    body:not(.has-wallpaper) .gothic-scene { --sky-anchor: 8%; }
     .shell-zone-topbar .clock-time { gap: 8px; }
     .shell-workbench-center::before, .shell-workbench-center::after { width: 36px; height: 36px; }
   }
   @media (max-width: 620px) {
-    .gothic-scene::before {
-      background-position: 5% center;
-      filter: brightness(.62);
-    }
+    body:not(.has-wallpaper) .gothic-scene { --sky-anchor: 5%; }
+    .gothic-scene::before, .gothic-flight { filter: brightness(.62); }
     .shell-zone-topbar .clock-time {
       &::before, &::after { width: min(15vw, 60px); }
     }

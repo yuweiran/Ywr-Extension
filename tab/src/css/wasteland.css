@@ -61,15 +61,34 @@ html[data-theme="wasteland"] {
     background: radial-gradient(ellipse at 20% 48%, #78492361, transparent 57%),
                 linear-gradient(#202d2e, #121816b3 65%), var(--grain), var(--bg);
   }
-  .wasteland-scene::before {
-    content: "";
+  /* 全景与披风共用同一个 3:1 取景框，裁切和明暗过渡只作用一次。 */
+  .wasteland-view {
+    --view-height: min(calc(var(--scene-height) * 1.31), max(35vw, 322px));
     position: absolute;
     inset: 0 0 auto;
-    height: min(calc(var(--scene-height) * 1.31), max(35vw, 322px));
-    background: linear-gradient(#080e10b3, transparent 26%),
-                radial-gradient(ellipse 32% 50% at 50% 34%, #08101270, transparent),
-                url("../img/wasteland-city.webp") center 62% / cover;
+    height: var(--view-height);
+    overflow: hidden;
     mask-image: linear-gradient(#000 60%, #000d 74%, transparent);
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(#080e10b3, transparent 26%),
+                  radial-gradient(ellipse 32% 50% at 50% 34%, #08101270, transparent);
+    }
+  }
+  .wasteland-city {
+    position: absolute;
+    width: max(100%, calc(3 * var(--view-height)));
+    aspect-ratio: 3;
+    left: 50%;
+    top: 62%;
+    translate: -50% -62%;
+    img { display: block; width: 100%; height: 100%; }
+  }
+  .wasteland-cape {
+    position: absolute;
+    pointer-events: none;
   }
   .wasteland-ash {
     position: absolute;
@@ -77,6 +96,7 @@ html[data-theme="wasteland"] {
     height: calc(var(--scene-height) * 1.15);
     overflow: hidden;
     mask-image: linear-gradient(transparent, black 32% 82%, transparent);
+    transform: scaleX(-1);
   }
   .wasteland-ash::before, .wasteland-ash::after {
     --ash-width: 512px;
@@ -270,18 +290,27 @@ html[data-theme="wasteland"] {
     .shell-zone-topbar .clock-time { font-size: clamp(72px, 8.6vw, 95px); }
   }
   @media (max-width: 900px) {
-    .wasteland-scene::before { background-position: 20% center; }
+    .wasteland-city { left: 20%; top: 50%; translate: -20% -50%; }
     .shell-zone-topbar .clock-time { gap: 8px; }
   }
   @media (max-width: 620px) {
+    /* 小窗口也让衣摆露在搜索框上方，头部留在时钟左侧。 */
+    .wasteland-city { left: clamp(57px, 50vw - 114px, 125px); translate: -17.45% -50%; }
     .shell-zone-topbar .clock-time {
       font-size: 68px;
       &::before, &::after { width: min(15vw, 66px); }
     }
-    .wasteland-scene::before {
+    .wasteland-view {
+      --view-height: clamp(236px, 62vw, 248px);
       filter: brightness(.7);
     }
     #btn-retrieval-content { width: 40px; }
+  }
+  @media (max-width: 540px) {
+    /* 只留刻度末端的箭头，避开人物的兜帽。 */
+    .shell-zone-topbar .clock-time {
+      &::before, &::after { clip-path: inset(0 0 0 86%); }
+    }
   }
   @media (prefers-reduced-motion: reduce) {
     .wasteland-ash { display: none; }

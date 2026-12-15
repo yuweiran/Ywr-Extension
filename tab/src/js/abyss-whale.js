@@ -1,6 +1,7 @@
 // 座头鲸：以躯干、胸鳍、尾叶、背鳍的截面放样建模，顶点着色器驱动游姿。
 (() => {
-  const host = document.querySelector(".abyss-scene > .abyss-whale");
+  const host = document.querySelector(".abyss-scene > .abyss-life");
+  const whale = host.querySelector(".abyss-whale");
   const tau = Math.PI * 2;
 
   // 沿控制点插值，端点处使用单侧差分。
@@ -227,6 +228,21 @@
       color = vec4(mix(lit,vec3(.03,.29,.39),.48*mist),1.);
     }`;
 
+  function createProgram(gl, vertexSource, fragmentSource) {
+    const program = gl.createProgram();
+    for (const [type, code] of [[gl.VERTEX_SHADER, vertexSource], [gl.FRAGMENT_SHADER, fragmentSource]]) {
+      const shader = gl.createShader(type);
+      gl.shaderSource(shader, code);
+      gl.compileShader(shader);
+      if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(shader));
+      gl.attachShader(program, shader);
+      gl.deleteShader(shader);
+    }
+    gl.linkProgram(program);
+    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(program));
+    return program;
+  }
+
   function start() {
     const canvas = document.createElement("canvas");
     const gl = canvas.getContext("webgl2", { alpha:true, antialias:true, powerPreference:"low-power" });
@@ -243,19 +259,8 @@
       if (!gl.isContextLost()) gl.getExtension("WEBGL_lose_context")?.loseContext();
     }
     try {
-      canvas.style.cssText = "display:block;width:100%;height:100%";
       canvas.addEventListener("webglcontextlost", dispose, options);
-      const program = gl.createProgram();
-      for (const [type, code] of [[gl.VERTEX_SHADER, vertex],[gl.FRAGMENT_SHADER, fragment]]) {
-        const shader = gl.createShader(type);
-        gl.shaderSource(shader, code);
-        gl.compileShader(shader);
-        gl.attachShader(program, shader);
-        gl.deleteShader(shader);
-      }
-      gl.linkProgram(program);
-      if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(program));
-      gl.useProgram(program);
+      const program = createProgram(gl, vertex, fragment);
       const time = gl.getUniformLocation(program,"time");
       const look = gl.getUniformLocation(program,"look");
       const scale = gl.getUniformLocation(program,"scale");
@@ -277,9 +282,10 @@
       gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());
       gl.texImage2D(gl.TEXTURE_2D,0,gl.RG8,128,128,0,gl.RG,gl.UNSIGNED_BYTE,grain);
       gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
-      gl.enable(gl.DEPTH_TEST);
+      const drawJellyfish = $abyssJellyfish(gl, createProgram);
 
       let x = 0, y = 0, targetX = 0, targetY = 0, last = -100, elapsed = 0;
+      let left, bottom, width, height;
       window.addEventListener("pointermove", event => {
         targetX = event.clientX / innerWidth * 2 - 1;
         targetY = 1 - event.clientY / innerHeight * 2;
@@ -288,16 +294,17 @@
       function fit() {
         const { clientWidth: w, clientHeight: h } = host;
         if (!w || !h) return;
-        const dpr = Math.min(Math.max(1.65, devicePixelRatio), 1600 / w, 1000 / h);
-        const width = Math.round(w * dpr);
-        const height = Math.round(h * dpr);
-        if (canvas.width !== width || canvas.height !== height) {
-          canvas.width = width;
-          canvas.height = height;
-        }
-        gl.viewport(0, 0, canvas.width, canvas.height);
-        const aspect = w / h;
+        const dpr = Math.min(Math.max(1.4, devicePixelRatio), 2304 / w, 960 / h);
+        if (canvas.width !== Math.round(w * dpr)) canvas.width = Math.round(w * dpr);
+        if (canvas.height !== Math.round(h * dpr)) canvas.height = Math.round(h * dpr);
+        // 鲸鱼继续使用原有的取景范围，水母与它共享画布、时钟和 WebGL 上下文。
+        left = Math.round(whale.offsetLeft * dpr);
+        width = Math.round(whale.offsetWidth * dpr);
+        height = Math.round(whale.offsetHeight * dpr);
+        bottom = canvas.height - Math.round(whale.offsetTop * dpr) - height;
+        const aspect = width / height;
         const zoom = Math.min(1 / 5.6, 1 / (3.03 * aspect));
+        gl.useProgram(program);
         gl.uniform2f(scale, zoom, zoom * aspect);
       }
       function draw(now) {
@@ -307,15 +314,20 @@
         last = now;
         x += (targetX-x)*.16;
         y += (targetY-y)*.16;
+        gl.viewport(left, bottom, width, height);
+        gl.enable(gl.DEPTH_TEST);
+        gl.useProgram(program);
         gl.uniform1f(time,elapsed);
         gl.uniform2f(look,x,y);
         gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
         gl.drawElements(gl.TRIANGLES,indices.length,gl.UNSIGNED_SHORT,0);
+        drawJellyfish(elapsed, x, y);
       }
       host.appendChild(canvas);
       fit();
       observer = new ResizeObserver(fit);
       observer.observe(host);
+      observer.observe(whale);
       draw(performance.now());
       host.classList.add("is-ready");
     } catch (error) {
