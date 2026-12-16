@@ -3,6 +3,8 @@
   const sky = document.querySelector(".gothic-flight");
   const { sin, cos, PI } = Math;
   const tau = 2 * PI;
+  // 场景在后台会释放画布，保留飞行进度以便回到原位。
+  let elapsed = 0;
 
   function eagle(ctx, angle, t, span) {
     const near = sin(angle), side = cos(angle);
@@ -117,8 +119,7 @@
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
     sky.appendChild(canvas);
-    let frame, flights, last = -Infinity;
-    const epoch = performance.now();
+    let frame, flights, last;
 
     function fit() {
       const { width, height, left } = sky.getBoundingClientRect();
@@ -140,14 +141,10 @@
         { x:x+r*.24, y:y+span*1.18, r:r*.63, span:span*.46, phase:2.48, period:14.6, opacity:.82 },
         { x, y, r, span, phase:1.38, period:10.7, opacity:1 },
       ];
-      last = -Infinity;
+      paint();
     }
 
-    function draw(now) {
-      frame = requestAnimationFrame(draw);
-      if (now-last < 32) return;
-      last = now;
-      const elapsed = (now-epoch)/1000;
+    function paint() {
       ctx.clearRect(0,0,canvas.width,canvas.height);
       for (const bird of flights) {
         const {x,y,r,span,phase,period} = bird;
@@ -162,13 +159,38 @@
       }
     }
 
+    function draw(now) {
+      frame = requestAnimationFrame(draw);
+      if (last === undefined) last = now;
+      const delta = now-last;
+      if (delta < 32) return;
+      // 休眠或丢帧后只走一小步，避免瞬间追赶整段停顿时间。
+      elapsed += Math.min(delta, 50)/1000;
+      last = now;
+      paint();
+    }
+
+    function pause() {
+      cancelAnimationFrame(frame);
+      last = undefined;
+    }
+
+    function resume() {
+      // 2D 上下文恢复后缩放和描边设置会复位，先按原进度重画一帧。
+      fit();
+      frame = requestAnimationFrame(draw);
+    }
+
     const resize = new ResizeObserver(fit);
     resize.observe(sky);
     resize.observe(sky.parentElement);
-    fit();
-    draw(epoch);
+    canvas.addEventListener("contextlost",pause);
+    canvas.addEventListener("contextrestored",resume);
+    resume();
     return () => {
-      cancelAnimationFrame(frame);
+      pause();
+      canvas.removeEventListener("contextlost",pause);
+      canvas.removeEventListener("contextrestored",resume);
       resize.disconnect();
       canvas.remove();
     };

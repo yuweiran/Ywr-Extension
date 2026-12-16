@@ -5,7 +5,7 @@
  */
 const WidgetRegistry = (function () {
   const STORAGE_KEY = "ywr-widget-layout";
-  const widgets = new Map(); // id -> { id, title, icon, zones, render, refresh? }
+  const widgets = new Map(); // id -> { id, title, icon, zones, render, refresh?, dispose? }
 
   const register = (def) => {
     if (!def || !def.id) return;
@@ -54,7 +54,10 @@ const WidgetRegistry = (function () {
     // 只清除真正的 widget 挂载槽（section.widget[data-widget-id]）。
     // 不能用裸 [data-widget-id]：设置面板布局行(.widget-layout-row[data-widget-id])
     // 也带该属性，会被误删导致面板组件列表消失
-    document.querySelectorAll(".widget[data-widget-id]").forEach((el) => el.remove());
+    document.querySelectorAll(".widget[data-widget-id]").forEach((el) => {
+      widgets.get(el.dataset.widgetId)?.dispose?.(el);
+      el.remove();
+    });
     widgets.forEach((w, id) => {
       const cfg = layout[id] || { zone: "off", enabled: false };
       const zoneName = cfg.enabled === false ? "off" : cfg.zone || "off";

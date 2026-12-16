@@ -72,15 +72,6 @@ html[data-theme="gothic"] {
                 var(--castle) var(--sky-anchor) top / cover;
     mask-image: linear-gradient(#000 65%, transparent);
   }
-  .gothic-scene::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(ellipse, #f6482015, transparent 67%) 4% 10% / 26% 35% no-repeat,
-                radial-gradient(ellipse, #f37b2117, transparent 67%) 100% 13% / 20% 34% no-repeat;
-    mix-blend-mode: screen;
-    animation: gothic-flicker 5s ease-in-out alternate infinite;
-  }
   /* 与 3:1 全景对齐。只在飞行时用相邻的月面纹理盖住原图中的两只鸟。 */
   .gothic-flight {
     position: absolute;
@@ -106,12 +97,35 @@ html[data-theme="gothic"] {
     z-index: 1;
     width: 34%;
     height: 76%;
+    /* 软件绘制或上下文恢复时也单独合成画布，避免每帧重绘古堡。 */
+    contain: paint;
+    will-change: transform;
   }
   .gothic-petals {
     position: absolute;
     width: 100%;
     height: calc(var(--scene-height) * 1.15);
     perspective: 800px;
+  }
+  /* 月光和塔楼各自局部渐变，避免对整屏背景做动态混合。 */
+  .gothic-petals::before, .gothic-petals::after {
+    content: "";
+    position: absolute;
+    animation: gothic-flicker 5s ease-in-out alternate infinite;
+  }
+  .gothic-petals::before {
+    left: 3%;
+    top: 6.5vh;
+    width: 26%;
+    height: 35vh;
+    background: radial-gradient(ellipse, #ff784715, transparent 67%);
+  }
+  .gothic-petals::after {
+    right: 0;
+    top: 8.58vh;
+    width: 20%;
+    height: 34vh;
+    background: radial-gradient(ellipse, #ff953717, transparent 67%);
   }
   .gothic-petals i {
     position: absolute;
@@ -158,6 +172,8 @@ html[data-theme="gothic"] {
     font-weight: 500;
     letter-spacing: .035em;
     text-shadow: 0 2px 1px #783519, 0 4px 15px #060003, 0 0 32px #ed842455;
+    /* Cinzel 的数字宽度不一，换分钟时固定冒号与两侧花纹的位置。 */
+    time > span { display: inline-block; width: .64em; text-align: center; }
   }
   .shell-zone-topbar .clock-time {
     display: flex;
@@ -307,8 +323,8 @@ html[data-theme="gothic"] {
     }
   }
   @media (prefers-reduced-motion: reduce) {
-    .gothic-scene::after { animation: none; }
-    .gothic-petals { display: none; }
+    .gothic-petals::before, .gothic-petals::after { animation: none; }
+    .gothic-petals i { display: none; }
   }
 }
 
